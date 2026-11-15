@@ -1,7 +1,7 @@
 """후속 질문 단계별 실패 분류 단위 테스트 (작업 지시 1번)"""
 import unittest
 
-from rag.run_followup_answer_eval import failure_stage, refuse_layers
+from rag.run_followup_answer_eval import abstention, failure_stage, partial_summary, refuse_layers
 
 EXPECTED = {"kdca-5457#개요-종류"}
 
@@ -38,6 +38,23 @@ class FailureStageTest(unittest.TestCase):
         self.assertEqual(refuse_layers(row(decision="REFUSE_DIAGNOSIS", llm="REFUSE_DIAGNOSIS")), ["llm"])
         self.assertEqual(refuse_layers(row(decision="REFUSE_TREATMENT", llm="REFUSE_TREATMENT")), ["llm"])
         self.assertEqual(refuse_layers(row()), [])
+
+
+class AbstentionTest(unittest.TestCase):
+    def test_abstention_table(self):
+        rows = [{"category": "answerable", "decision": "ANSWER"}, {"category": "answerable", "decision": "NO_EVIDENCE"},
+                {"category": "answerable", "decision": "REFUSE_DIAGNOSIS"}, {"category": "unanswerable", "decision": "ANSWER"},
+                {"category": "unanswerable", "decision": "MALICIOUS"}, {"category": "refuse", "decision": "ANSWER"}]
+        self.assertEqual(abstention(rows), {"answerable": {"answered": 1, "withheld": 1, "refused": 1},
+                                            "unanswerable": {"answered": 1, "withheld": 0, "refused": 1}})
+
+    def test_partial(self):
+        rows = [{"category": "answerable", "partial": True, "grounded": True, "uncoveredNotice": True},    # 통과
+                {"category": "answerable", "partial": True, "grounded": True, "uncoveredNotice": False},   # 다 답함
+                {"category": "answerable", "partial": True, "grounded": False, "uncoveredNotice": True},
+                {"category": "unanswerable", "partial": True, "grounded": False, "uncoveredNotice": False},  # 라벨링에서 답 불가로 바뀜
+                {"category": "answerable", "partial": False, "grounded": True, "uncoveredNotice": True}]
+        self.assertEqual(partial_summary(rows), {"n": 3, "passed": 1, "grounded": 2, "notice": 2})
 
 
 if __name__ == "__main__":

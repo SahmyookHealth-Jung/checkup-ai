@@ -1,0 +1,232 @@
+{
+  "set": "followup-partial-v1",
+  "suggestedBy": "claude",
+  "unit": "section",
+  "suggestions": {
+    "fp-001": {
+      "units": [
+        "mohw-annex4-row-blood-pressure",
+        "kdca-6765#개요"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 140 이상 또는 90 이상 질환의심. 개요: 수축기 140 이상 또는 이완기 90 이상이 고혈압"
+    },
+    "fp-002": {
+      "units": [
+        "kdca-5305#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "정상 혈당·진단 기준을 '최소 8시간 이상 음식을 섭취하지 않은 상태'의 공복 혈장 포도당으로 설명"
+    },
+    "fp-003": {
+      "units": [
+        "mohw-annex4-row-triglycerides",
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 200 이상 질환의심. 비약물 치료: 중성지방이 높으면 당분과 음주 제한이 중요, 포화지방 제한·체중 감량·유산소 운동"
+    },
+    "fp-004": {
+      "units": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "혈액검사: 간세포가 손상되면 세포 안의 AST, ALT 효소가 혈액으로 유입되어 농도가 올라감"
+    },
+    "fp-005": {
+      "units": [
+        "kdca-5457#개요-종류"
+      ],
+      "noEvidence": false,
+      "reason": "사구체 여과율 단계: 3b단계 30~44. 31은 3b 범위"
+    },
+    "fp-006": {
+      "units": [
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 남 정상A 13.0~16.5, 정상B 12.0~12.9, 질환의심 12.0 미만. 9.8은 질환의심"
+    },
+    "fp-007": {
+      "units": [
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-bmi"
+      ],
+      "noEvidence": false,
+      "reason": "개요-정의: 25 이상 비만, 1단계 25.0~29.9. 판정기준표: 25~29.9 정상B"
+    },
+    "fp-008": {
+      "units": [
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-def-normal-b"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 흉부방사선 비활동성 폐결핵은 정상B. 판정 구분: 정상B는 이상은 없으나 자가관리·예방조치가 필요한 자"
+    },
+    "fp-009": {
+      "units": [
+        "kdca-5305#정기 진찰",
+        "kdca-5305#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "정기 진찰: 당화혈색소로 최근 2~3개월 평균 혈당을 알 수 있음, 공복 아니어도 검사 가능. 진단 및 검사: 5.7~6.4% 전단계, 6.5% 이상 진단기준"
+    },
+    "fp-010": {
+      "units": [
+        "kdca-5457#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "요 스틱 검사는 선별용으로 위양성·위음성이 있을 수 있어 소변 현미경 검사와 단백뇨 정량 검사가 필요할 수 있음"
+    },
+    "fp-011": {
+      "units": [
+        "kdca-6765#개요-정의",
+        "kdca-6765#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "개요-정의: 백의 고혈압·가면 고혈압 때문에 진료실 혈압만으로 진단이 어려워 가정혈압·24시간 활동혈압이 중요. 진단 및 검사: 가정혈압과 활동혈압을 활용하면 더 정확한 진단"
+    },
+    "fp-012": {
+      "units": [
+        "kdca-6765#생활습관 관리",
+        "kdca-6765#치료-비약물 치료"
+      ],
+      "noEvidence": false,
+      "reason": "하루 소금 섭취량 6 g 이하 권고, 국물 음식과 가공식품 줄이고 싱겁게 먹기"
+    },
+    "fp-013": {
+      "units": [
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-def-normal-b"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 120~139 또는 80~89 정상B. 판정 구분: 정상B는 이상은 없으나 식생활습관·환경개선 등 자가관리와 예방조치가 필요한 자"
+    },
+    "fp-014": {
+      "units": [
+        "kdca-5305#진단 및 검사",
+        "mohw-annex4-row-fasting-glucose"
+      ],
+      "noEvidence": false,
+      "reason": "진단 및 검사: 공복혈당장애 100~125 mg/dL가 당뇨병 전단계. 판정기준표: 100~125 정상B"
+    },
+    "fp-015": {
+      "units": [
+        "kdca-5305#증상"
+      ],
+      "noEvidence": false,
+      "reason": "3대 증상 다음·다식·다뇨, 체중감소·시력 저하·피로감, 증상이 없는 경우가 가장 많음"
+    },
+    "fp-016": {
+      "units": [
+        "kdca-6715#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "LDL은 동맥벽에 쌓여 죽상경화를 일으킬 수 있어 '나쁜 콜레스테롤', 심혈관질환 위험과 가장 밀접"
+    },
+    "fp-017": {
+      "units": [
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "noEvidence": false,
+      "reason": "HDL이 낮으면 금연과 규칙적인 운동이 가장 효과적, 유산소 운동이 HDL을 높이는 데 도움"
+    },
+    "fp-018": {
+      "units": [
+        "kdca-6715#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "총콜레스테롤은 혈액 속 모든 콜레스테롤의 총량. 지질검사는 총콜레스테롤·LDL·HDL·중성지방을 측정"
+    },
+    "fp-019": {
+      "units": [
+        "kdca-5310#위험요인 및 예방"
+      ],
+      "noEvidence": false,
+      "reason": "건강한 성인 남성의 1회 음주량은 알코올 20 g 이내(소주 2~3잔, 맥주 3잔, 와인 2잔), 60 g 이상은 고위험음주"
+    },
+    "fp-020": {
+      "units": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "감마-GTP는 습관성 음주자의 90%에서 상승, 음주량 증가와 관련 있어 금주 평가에 유용하나 음주로만 오르는 것은 아님"
+    },
+    "fp-021": {
+      "units": [
+        "kdca-6673#진단 및 검사",
+        "kdca-6673#합병증"
+      ],
+      "noEvidence": false,
+      "reason": "진단 및 검사: 복부 초음파·CT·MRI 영상검사로 지방 침착 확인, 다른 원인 배제. 합병증 자주하는 질문: 간기능 검사와 복부 초음파 필요"
+    },
+    "fp-022": {
+      "units": [
+        "kdca-5457#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "사구체에 병이 생기면 단백질이 빠져나가 소변으로 배출되는 단백뇨, 네프론에 문제가 생긴 신호"
+    },
+    "fp-023": {
+      "units": [
+        "mohw-annex4-row-creatinine"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 1.5 이하 정상A, 1.5 초과 질환의심. 1.55는 질환의심"
+    },
+    "fp-024": {
+      "units": [
+        "kdca-1104#위험요인 및 예방"
+      ],
+      "noEvidence": false,
+      "reason": "예방: 철분은 소고기·육류, 콩류, 철분 강화 시리얼, 짙은 녹색 잎채소, 건조과일, 견과류에 많고 비타민 C가 흡수를 도움"
+    },
+    "fp-025": {
+      "units": [
+        "kdca-5457#증상",
+        "kdca-1104#개요-종류"
+      ],
+      "noEvidence": false,
+      "reason": "만성콩팥병 증상: 콩팥 기능이 떨어지면 에리트로포이에틴 합성이 줄어 빈혈. 빈혈 종류: 신부전으로 적혈구생성인자 결핍 시 만성질환 빈혈"
+    },
+    "fp-026": {
+      "units": [
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-waist"
+      ],
+      "noEvidence": false,
+      "reason": "자주하는 질문: BMI가 정상이어도 허리둘레가 기준을 넘으면 복부비만(정상체중 복부비만). 개요-정의·판정기준표: 여 85 cm 이상 복부비만/질환의심"
+    },
+    "fp-027": {
+      "units": [
+        "kdca-6694#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "비만 단계: 2단계 30.0~34.9. 33.5는 2단계"
+    },
+    "fp-028": {
+      "units": [
+        "kdca-6694#실천 방법-일반적 실천 방법"
+      ],
+      "noEvidence": false,
+      "reason": "목표 설정: 6개월 동안 현재 체중의 5~10% 감량 후 유지"
+    },
+    "fp-029": {
+      "units": [
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic"
+      ],
+      "noEvidence": false,
+      "reason": "일반 질환의심: 추적검사나 전문 의료기관 진단·치료 필요. 고혈압·당뇨병·이상지질혈증 질환의심: 진료와 검사 필요"
+    },
+    "fp-030": {
+      "units": [
+        "mohw-annex4-def-normal-a",
+        "mohw-annex4-def-normal-b"
+      ],
+      "noEvidence": false,
+      "reason": "정상A: 건강이 양호한 자. 정상B: 이상은 없으나 식생활습관·환경개선 등 자가관리와 예방조치가 필요한 자"
+    }
+  }
+}
