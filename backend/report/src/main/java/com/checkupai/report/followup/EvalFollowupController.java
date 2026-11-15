@@ -65,6 +65,21 @@ public class EvalFollowupController {
         return service.answer(request.report(), request.question(), request.itemCodes());
     }
 
+    /** @param diagnosis 분류 호출이 실패하면 null (서비스는 이때 진단 질문으로 본다) */
+    public record IntentResponse(Boolean diagnosis, String error) {
+    }
+
+    /** 질문 분류만 (Haiku 1회). 분류 흔들림 측정용이라 report와 itemCodes는 쓰지 않는다 */
+    @PostMapping("/intent")
+    public IntentResponse intent(@RequestBody ContextRequest request) {
+        check(request);
+        try {
+            return new IntentResponse(service.classify(request.question()), null);
+        } catch (RuntimeException e) {
+            return new IntentResponse(null, e.getClass().getSimpleName());
+        }
+    }
+
     private void check(ContextRequest request) {
         if (!evalProperties.endpointsEnabled()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);

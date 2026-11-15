@@ -218,8 +218,8 @@ public class FollowupService {
                 reportLines, metrics);
     }
 
-    /** 질문 분류 (ADR 0014): 질문만 보낸다. 결과지와 근거는 보내지 않는다 */
-    private boolean classify(String question) {
+    /** 질문 분류 (ADR 0014): 질문만 보낸다. 결과지와 근거는 보내지 않는다. 실패하면 예외 (평가 API도 부른다) */
+    boolean classify(String question) {
         IntentDraft intent = chatClient.prompt()
                 .system(intentPrompt)
                 .user(user -> user.text("<질문>\n{question}\n</질문>").param("question", question))
