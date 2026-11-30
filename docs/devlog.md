@@ -1230,3 +1230,15 @@
 - 2번과 함께 보면: 답 가능 문항을 막은 것은 대부분 분류가 아니라 답 검사(ground1 selected 3건)와 규칙(fg-013, fb-009)이다. 질문 분류가 막은 fg-023은 ground1 문항이라 3번 대상에 없다.
 - Codex 리뷰: 두 문항셋의 id 충돌(P1)은 지금 없지만 assert로 막았다. HTTP 오류를 분류 실패로 기록하라는 제안(P2)은 따르지 않았다. 앱 오류를 진단으로 세면 과잉 거절이 부풀려진다.
 - 4번: 보류 지표(답 가능·답 불가 × 답함·보류·거절, 일부 근거 문항은 "정답 절 인용 + 일부 미답 안내"면 통과)를 측정 전에 정했다(사용자 결정, 거절은 별도 열). 근거가 일부만 있는 문항 `followup-partial-v1` 30개(개발 10, 시험 20)는 규칙·프롬프트·평가 결과를 보지 않은 별도 세션이 썼고, 문서에 없는 쪽은 진단·약 요청이 아닌 정보 질문으로 제한했다. 근거 절 검토에서 Claude 제안을 30문항 모두 그대로 두었다(manifest에 기록). 시험 몫 20문항은 7번 전에는 열지 않는다.
+
+## 2026-12-01: 기능 3 1단계 앞 절반 — 센터 설정, 키 인증, 결과 확인 API (지시서 001)
+
+- Claude 기획·지시서 / Gemini(Antigravity) 구현 방식(ADR 0016 결정 7)의 첫 작업으로 `task/001` 브랜치에서 구현했다.
+- Flyway V5(`center`, `center_api_key`, `center_item_mapping`)와 V6(가상 센터 A `demo-a`, 매핑 31행: 승인 30·후보 1)을 추가했다.
+- `core.center`에 `Center`, `CenterItemMapping`, `CenterApiKey`, `CenterDirectory`, `CurrentCenter`를 두고(웹 의존 없음), `app`에 Spring 컨텍스트 없이 JDBC로 키를 발급하는 `:app:issueCenterKey`와 `/api/v1/**` 전용 `CenterAuthConfig` 인터셉터를 추가했다.
+- `report.result`에 `POST /api/v1/results/check`를 구현했다. LLM 호출·결과 저장 없이 요청 검증, 승인 매핑 적용, `ExtractionValidator.PLAUSIBLE`/`isOutOfRange` 기반 범위 확인(`MAPPED`, `OTHER`, `UNMAPPED`, `OUT_OF_RANGE`)만 수행한다. 400 응답과 로그에 `value`와 원본 입력을 되풀이하지 않는다.
+- 테스트: `./gradlew build`(단위 테스트 271건)와 `./gradlew :app:integrationTest`(통합 테스트 9건: `CenterResultApiIT`, `PublicProfileCenterApiIT` 포함) 모두 통과. 로컬에서 `demo-a` 키를 발급해 `.env`에 넣고 `curl`로 확인 API 응답(`CH214` `MAPPED`, `BM101` 단위 `cm` 보완 `MAPPED`, `CH216` `UNMAPPED`)과 앱 로그 무노출을 검증했다. LLM 비용 0.
+- 막힌 점·설계 주의점:
+  - `ExtractionValidator.isOutOfRange(ReportItem)`이 기존에는 `implausible != null` 안에서만 쓰여 실제 범위 비교 없이 존재 여부만 검사하고 있었다. 외부 호출용 `isOutOfRange(ItemCode, String)`에 실제 범위 비교를 두고 기존 private 메서드가 이를 위임하도록 해 추출 경로 동작을 보존했다.
+  - `PublicDemoConfig`와 `CenterAuthConfig` 둘 다 기본 인터셉터 순서(0)면 공개 프로필에서 404보다 401이 먼저 나갈 위험이 있어 `PublicDemoConfig`에 `Ordered.HIGHEST_PRECEDENCE`를 지정하고 `PublicProfileCenterApiIT`로 고정했다.
+  - 공개 프로필(`application-public.yml`)이 `JDBC_DATABASE_URL`을 요구해 로컬 통합 테스트에서는 `@TestPropertySource`로 로컬 PostgreSQL URL을 주입했다.
