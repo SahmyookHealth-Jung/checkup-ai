@@ -1,5 +1,7 @@
 package com.checkupai.core.llm;
 
+import com.checkupai.core.center.Center;
+import com.checkupai.core.center.CurrentCenter;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Map;
@@ -37,6 +39,7 @@ public class LlmCallLoggingAdvisor implements CallAdvisor {
                 LlmCallContext.UNKNOWN_FEATURE));
         Map<String, Integer> redactions = redactions(request.context().get(LlmCallContext.REDACTIONS));
         String requestedModel = request.prompt().getOptions() == null ? null : request.prompt().getOptions().getModel();
+        String centerId = CurrentCenter.get().map(Center::id).orElse(null);
         try {
             ChatClientResponse response = chain.nextCall(request);
             long latencyMs = (System.nanoTime() - started) / 1_000_000;
@@ -48,12 +51,12 @@ public class LlmCallLoggingAdvisor implements CallAdvisor {
             Integer output = usage == null ? null : usage.getCompletionTokens();
             BigDecimal cost = pricing.cost(model, input, output);
             recorder.record(new LlmCallRecord(calledAt, feature, model, input, output, latencyMs, cost,
-                    LlmCallRecord.Status.SUCCESS, null, redactions));
+                    LlmCallRecord.Status.SUCCESS, null, redactions, centerId));
             return response;
         } catch (RuntimeException e) {
             long latencyMs = (System.nanoTime() - started) / 1_000_000;
             recorder.record(new LlmCallRecord(calledAt, feature, requestedModel, null, null, latencyMs, null,
-                    LlmCallRecord.Status.ERROR, e.getClass().getSimpleName(), redactions));
+                    LlmCallRecord.Status.ERROR, e.getClass().getSimpleName(), redactions, centerId));
             throw e;
         }
     }

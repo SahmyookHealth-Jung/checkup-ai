@@ -1,0 +1,106 @@
+{
+  "examineeRef": "H30-v3-005",
+  "sex": "M",
+  "age": 68,
+  "exams": [
+    {
+      "date": "2026-04-27",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "178.9",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "66.6",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "85",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "20.8",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "129",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "81",
+          "unit": "mmHg"
+        },
+        {
+          "code": "EY121",
+          "value": "0.9"
+        },
+        {
+          "code": "EY122",
+          "value": "1.0"
+        },
+        {
+          "code": "EA131",
+          "value": "비정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "UR402",
+          "value": "음성"
+        },
+        {
+          "code": "HE305",
+          "value": "9.8",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "123",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.17",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "98",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "45",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "84",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "30",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH271",
+          "value": "3.6",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

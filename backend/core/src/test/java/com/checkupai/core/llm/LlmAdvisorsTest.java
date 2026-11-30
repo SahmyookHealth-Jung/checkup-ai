@@ -3,6 +3,8 @@ package com.checkupai.core.llm;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.checkupai.core.center.Center;
+import com.checkupai.core.center.CurrentCenter;
 import com.checkupai.core.llm.LlmPricingProperties.Price;
 import com.checkupai.core.privacy.PersonalInfoRedactionAdvisor;
 import com.checkupai.core.privacy.PersonalInfoRedactor;
@@ -59,6 +61,22 @@ class LlmAdvisorsTest {
         assertThat(call.costUsd()).isEqualByComparingTo("0.0002");  // (1000 × 0.10 + 200 × 0.50) / 100만
         assertThat(call.status()).isEqualTo(LlmCallRecord.Status.SUCCESS);
         assertThat(call.redactions()).containsExactlyInAnyOrderEntriesOf(Map.of("NAME", 1, "RECORD_NUMBER", 1));
+        assertThat(call.centerId()).isNull();
+    }
+
+    @Test
+    @DisplayName("CurrentCenter가 설정돼 있으면 호출 기록에 centerId를 남긴다")
+    void recordsCenterIdFromCurrentCenter() {
+        var model = new FakeChatModel("claude-haiku-5-5", 100, 50);
+        Center center = new Center("demo-a", "새온길 검진센터 (가상)", "#2F6F62", "ko", new BigDecimal("0.50"));
+        try {
+            CurrentCenter.set(center);
+            client(model).prompt().user("공복혈당 131").call().content();
+        } finally {
+            CurrentCenter.clear();
+        }
+
+        assertThat(records).singleElement().satisfies(call -> assertThat(call.centerId()).isEqualTo("demo-a"));
     }
 
     @Test

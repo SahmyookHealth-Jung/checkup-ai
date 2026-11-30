@@ -2,6 +2,9 @@ package com.checkupai.report.result;
 
 import com.checkupai.core.center.Center;
 import com.checkupai.core.center.CurrentCenter;
+import com.checkupai.core.llm.LlmBudget;
+import com.checkupai.report.explanation.ExplanationResult;
+import com.checkupai.report.explanation.ExplanationService;
 import com.checkupai.report.result.ResultValidationException.FieldError;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -28,9 +31,13 @@ import tools.jackson.databind.exc.InvalidFormatException;
 public class ResultController {
 
     private final ResultCheckService checkService;
+    private final ExplanationService explanationService;
+    private final LlmBudget llmBudget;
 
-    public ResultController(ResultCheckService checkService) {
+    public ResultController(ResultCheckService checkService, ExplanationService explanationService, LlmBudget llmBudget) {
         this.checkService = checkService;
+        this.explanationService = explanationService;
+        this.llmBudget = llmBudget;
     }
 
     @PostMapping("/check")
@@ -38,6 +45,17 @@ public class ResultController {
         Center center = CurrentCenter.get()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
         return checkService.check(center, request);
+    }
+
+    @PostMapping("/explain")
+    public ResultExplainResponse explain(@RequestBody ResultCheckRequest request) {
+        Center center = CurrentCenter.get()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        llmBudget.check(center);
+        ResultCheckResponse checked = checkService.check(center, request);
+        ResultExplanationConverter.Prepared prepared = ResultExplanationConverter.convert(request, checked);
+        ExplanationResult explanation = explanationService.explain(prepared.extraction(), prepared.centerJudgments());
+        return new ResultExplainResponse(center.id(), checked.examineeRef(), prepared.examDate(), explanation);
     }
 
     @ExceptionHandler(ResultValidationException.class)

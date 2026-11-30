@@ -1,0 +1,119 @@
+{
+  "examineeRef": "H30-v2-009",
+  "sex": "F",
+  "age": 72,
+  "exams": [
+    {
+      "date": "2026-10-05",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "163.1",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "80.3",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "78",
+          "unit": "cm",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BM104",
+          "value": "30.2",
+          "unit": "kg/m²",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "BP111",
+          "value": "137",
+          "unit": "mmHg",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "BP112",
+          "value": "80",
+          "unit": "mmHg",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "UR402",
+          "value": "양성(2+)",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "HE305",
+          "value": "12.4",
+          "unit": "g/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH214",
+          "value": "96",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH251",
+          "value": "0.68",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH252",
+          "value": "116",
+          "unit": "mL/min/1.73m²",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH261",
+          "value": "48",
+          "unit": "U/L",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH262",
+          "value": "52",
+          "unit": "U/L",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "CH263",
+          "value": "40",
+          "unit": "U/L",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH281",
+          "value": "3.8",
+          "unit": "mg/L"
+        },
+        {
+          "code": "EY121",
+          "value": "0.8"
+        },
+        {
+          "code": "EY122",
+          "value": "0.5"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "RA501",
+          "value": "정상",
+          "judgment": "NORMAL_A"
+        }
+      ]
+    }
+  ]
+}

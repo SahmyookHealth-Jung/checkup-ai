@@ -25,12 +25,12 @@ public class JdbcLlmCallRecorder implements LlmCallRecorder {
         try {
             jdbc.sql("""
                             INSERT INTO llm_call_log (called_at, feature, model, input_tokens, output_tokens, latency_ms,
-                                                      cost_usd, status, error_type, redactions)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS jsonb))
+                                                      cost_usd, status, error_type, redactions, center_id)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS jsonb), ?)
                             """)
                     .params(Timestamp.from(call.calledAt()), call.feature(), call.model(), call.inputTokens(),
                             call.outputTokens(), call.latencyMs(), call.costUsd(), call.status().name(),
-                            call.errorType(), toJson(call.redactions()))
+                            call.errorType(), toJson(call.redactions()), call.centerId())
                     .update();
         } catch (RuntimeException e) {
             // 기록 실패가 사용자 요청을 실패시키면 안 된다. 경고만 남긴다

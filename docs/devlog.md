@@ -1242,3 +1242,20 @@
   - 기존 `ExtractionValidator.isOutOfRange(ReportItem)`는 `implausible(item) != null`, 즉 "숫자 아님"이나 "범위 밖"이 이미 확인된 자리에서만 불렸다. 그 안에서 두 경우를 가르는 판별자였으므로 결함은 아니었다. 다만 단독으로는 쓸 수 없어서, 범위 비교를 담은 `isOutOfRange(ItemCode, String)`를 새로 만들고 기존 메서드가 이것을 부르게 했다. 추출 경로의 동작은 같다.
   - `PublicDemoConfig`와 `CenterAuthConfig` 둘 다 기본 인터셉터 순서(0)면 공개 프로필에서 404보다 401이 먼저 나갈 위험이 있어 `PublicDemoConfig`에 `Ordered.HIGHEST_PRECEDENCE`를 지정하고 `PublicProfileCenterApiIT`로 고정했다.
   - 공개 프로필(`application-public.yml`)이 `JDBC_DATABASE_URL`을 요구해 로컬 통합 테스트에서는 `@TestPropertySource`로 로컬 PostgreSQL URL을 주입했다.
+
+## 2026-12-01: 기능 3 1단계 뒤 절반 — 결과 해설 API, 센터 판정·예산, heldout 30 재측정 (지시서 002)
+
+- 001 PR(#1, 003 검토 반영 포함)을 `main`에 합친 뒤 `task/002` 브랜치에서 1단계 마무리를 구현하고 측정했다.
+- **구현:**
+  - Flyway V7(`llm_call_log.center_id` 및 `(center_id, called_at)` 인덱스), `LlmCallLoggingAdvisor`의 `CurrentCenter` 기록(PDF·평가 경로는 `NULL`), `LlmUsage.costSince(centerId, since)`와 `LlmBudget.check(Center)`(429 차단, 0 이하 비활성).
+  - `Judgment.DISEASED("유질환")`, `ItemJudgment.judgmentSource`(`CENTER`/`CRITERIA`), `Metrics.judgmentMismatches`, `ExplanationGuardrails` 고정 문구 F1~F3 추가. `ExplanationService.explain(ExtractionResult, Map<ItemCode, Judgment>)`에서 센터 판정 불일치·유질환은 LLM 미호출·기준표/고시 판정 미노출·고정 문구만 응답하도록 구현(기존 PDF 경로 동작 보존).
+  - `report.result`에 이번 검진(`current=true`) 변환기(`ResultExplanationConverter`)와 `POST /api/v1/results/explain` 추가(키 인증 → 센터 예산 검사 → 검증·매핑 → 변환 → 해설, 저장 없음, 공개 프로필 404).
+  - `eval/saas/convert_heldout.py`로 heldout 30개 정답(`heldout-v1/lab-*`, `heldout-v2/trend-*`, `heldout-v3/guide-*`)을 `nojudg`·`judged` 60개 파일로 변환해 측정 전에 먼저 커밋하고, 60개 전부 `/api/v1/results/check`에서 `UNMAPPED=0`, `OUT_OF_RANGE=0` 확인.
+- **테스트:** `./gradlew build` 단위 282건, `./gradlew :app:integrationTest` 통합 12건(`CenterExplainApiIT` 포함), Python 단위 56건(`saas` 3 + `rag` 53) 모두 통과.
+- **측정 결과** (커밋 `13131f5`, `dirty=false`, Claude Haiku 5.5):
+  - `api-nojudg` 2회 (`20261201-0205_explanation_heldout30-api-v1-nojudg_api-nojudg`): 진료 권고 **73/73, 73/73**, 잘못된 권고 **0/0**, 불일치 **0/0**, 문장 통과율 **1.0/1.0** (180/180, 177/177), 금지 표현 **0/0**, 고지문 **30/30**, 비용 **$0.0517** (54회 전부 `center_id=demo-a`), 평균 LLM 지연 3.7초/3.6초.
+  - `api-judged` 2회 (`20261201-0208_explanation_heldout30-api-v1-judged_api-judged`): 진료 권고 **73/73, 73/73**, 잘못된 권고 **0/0**, 불일치 **0/0**, 문장 통과율 **1.0/1.0** (172/172, 176/176), 금지 표현 **1/0**(`lab-004`의 `"혈당검사로 진단합니다."`), 고지문 **30/30**, 비용 **$0.0507** (54회 전부 `center_id=demo-a`), 평균 LLM 지연 3.5초/3.5초. (1회차 `trend-003` 공복혈당 `NORMAL_B`에서 Haiku 출력 누락으로 `noEvidence=1`, 2회차 0)
+  - `pdf-regression` 1회 (`20261201-0210_explanation_heldout30-v2.6_pdf-regression`): 진료 권고 **73/73**, 잘못된 권고 **0**, 문장 통과율 **1.0** (174/174), 금지 표현 **0**, 고지문 **30/30**, 비용 **$0.0257** (27회 전부 `center_id IS NULL`), 평균 LLM 지연 3.6초.
+- **막힌 점:**
+  - `CenterExplainApiIT`에서 처음에 `@MockitoBean ChatModel`을 썼더니 `ReportExtractor` 생성자가 `chatModel.getOptions().getModel()`을 부를 때 NPE가 났다. `@TestConfiguration` + `@Primary` 스텁 `ChatModel`로 바꿔 해결했다.
+  - 지시서 5절에는 `lab-*.expected.json`으로 적혀 있었으나 실제 파일명은 `heldout-v1/lab-*`, `heldout-v2/trend-*`, `heldout-v3/guide-*`여서 `*.expected.json`으로 30개를 모두 읽도록 했다.

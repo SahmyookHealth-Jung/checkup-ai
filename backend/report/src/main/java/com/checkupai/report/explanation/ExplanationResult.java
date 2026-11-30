@@ -16,13 +16,17 @@ public record ExplanationResult(List<ItemJudgment> judgments, List<ItemExplanati
                                 List<ReviewNotice> needsReview, List<Citation> citations, String disclaimer,
                                 Metrics metrics) {
 
+    /** 판정 출처: 센터(의사) 확정 판정 또는 고시 기준 코드 판정 (ADR 0016 결정 8) */
+    public enum JudgmentSource { CENTER, CRITERIA }
+
     /**
+     * @param judgmentSource 판정 출처 (PDF 경로는 늘 CRITERIA)
      * @param centerJudgment 결과지에 적힌 판정 (국가 기준 판정과 따로 보여 준다)
      * @param unitNote 단위 표기가 모호한데도 판정할 수 있었을 때 화면에 밝히는 문구. 없으면 null
      */
     public record ItemJudgment(ItemCode code, String name, String rawName, String value, String unit,
-                               Judgment judgment, String judgmentLabel, String criterion, String centerJudgment,
-                               String unitNote) {
+                               Judgment judgment, String judgmentLabel, JudgmentSource judgmentSource,
+                               String criterion, String centerJudgment, String unitNote) {
     }
 
     /**
@@ -65,10 +69,11 @@ public record ExplanationResult(List<ItemJudgment> judgments, List<ItemExplanati
      * @param llmError 해설 생성이 실패했으면 오류 종류
      * @param salvagedItems 출력이 상한에서 잘려 살린 항목 수 (잘리지 않았으면 -1)
      * @param templatedItems 코드 문구로 답한 항목 수 (LLM 문장 수에는 넣지 않는다)
+     * @param judgmentMismatches 센터 판정이 고시 기준 판정과 다른 항목 수 (PDF 경로는 늘 0)
      */
     public record Metrics(int targets, int targetsWithEvidence, int sentencesGenerated, int sentencesKept,
                           int invalidCitations, int uncitedSentences, int ungroundedNumberSentences,
                           int forbiddenHits, long retrievalMs, long llmMs, long totalMs, String llmError,
-                          int salvagedItems, int templatedItems) {
+                          int salvagedItems, int templatedItems, int judgmentMismatches) {
     }
 }

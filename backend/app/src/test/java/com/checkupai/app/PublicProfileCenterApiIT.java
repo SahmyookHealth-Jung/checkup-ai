@@ -106,6 +106,17 @@ class PublicProfileCenterApiIT {
         mockMvc.perform(get("/api/v1/no-such"))
                 .andExpect(status().isNotFound());
 
+        // 해설 API도 공개 프로필에서는 키 여부와 무관하게 404
+        mockMvc.perform(post("/api/v1/results/explain")
+                        .header(CenterAuthConfig.HEADER_NAME, validKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(BODY))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/results/explain")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(BODY))
+                .andExpect(status().isNotFound());
+
         assertThat(CurrentCenter.get()).isEmpty();
     }
 }

@@ -4,6 +4,7 @@ import com.checkupai.core.llm.LlmCallContext;
 import com.checkupai.report.explanation.ExplanationResult.Citation;
 import com.checkupai.report.explanation.ExplanationResult.ItemExplanation;
 import com.checkupai.report.explanation.ExplanationResult.ItemJudgment;
+import com.checkupai.report.explanation.ExplanationResult.JudgmentSource;
 import com.checkupai.report.explanation.ExplanationResult.Origin;
 import com.checkupai.report.explanation.ExplanationResult.ReviewNotice;
 import com.checkupai.report.explanation.ExplanationResult.Sentence;
@@ -22,6 +23,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
@@ -29,10 +32,11 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 /**
- * 출처가 붙은 결과 해설 (ADR 0007). 추출과 같은 원칙이다: LLM은 후보 문장을 내고, 받아들일지는 코드가 정한다.
+ * 출처가 붙은 결과 해설 (ADR 0007, ADR 0016 결정 8·9). 추출과 같은 원칙이다: LLM은 후보 문장을 내고, 받아들일지는 코드가 정한다.
  * <ol>
- *   <li>판정: 코드가 국가건강검진 판정기준으로 항목마다 판정한다 ({@link ScreeningCriteria})</li>
- *   <li>대상: 정상B(경계)·질환의심 항목만 해설한다 (질환의심 먼저, 상한 {@code max-items})</li>
+ *   <li>판정: 코드가 국가건강검진 판정기준으로 항목마다 판정한다 ({@link ScreeningCriteria}). 센터 확정 판정이 있으면 그것을 따르며,
+ *       고시 기준과 다르면 LLM에 보내지 않고 고정 문구만 낸다</li>
+ *   <li>대상: 정상B(경계)·질환의심·유질환 항목만 해설한다 (질환의심·유질환 먼저, 상한 {@code max-items})</li>
  *   <li>근거: 검색하지 않고 항목 코드로 조회한다 ({@link EvidenceLookup}, ADR 0010 1절). 글 근거가 없는 항목은
  *       판정기준표 행만 근거로 두고 코드 문구로 답한다 (ADR 0008 1절)</li>
  *   <li>생성: LLM은 항목별 문장과 근거 번호만 낸다. 근거 문단은 시스템 메시지로 보낸다
@@ -43,6 +47,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ExplanationService {
+
+    private static final Logger log = LoggerFactory.getLogger(ExplanationService.class);
 
     static final String FEATURE = "report.explanation";
     /** v2 (2026-11-13): 생활습관 효과는 근거가 그 수치에 대해 말한 것만 (충실도 채점에서 부분 판정 53건의 주된 모양) */
@@ -68,54 +74,96 @@ public class ExplanationService {
         this.systemPrompt = loadPrompt("prompts/report-" + PROMPT_VERSION + ".st");
     }
 
-    /** 해설 대상 항목과 그 항목에 쓸 수 있는 근거 (근거 번호 → 근거 문단). templated면 코드 문구로 답한다 */
-    private record Target(ReportItem item, CriteriaJudgment judgment, Map<String, RetrievedChunk> sources,
-                          boolean templated) {
+    /**
+     * 해설 대상 항목과 그 항목에 쓸 수 있는 근거 (근거 번호 → 근거 문단).
+     * {@code centerOverride}가 true이면 센터 판정이 고시 기준과 달라 고정 문구만 내고 LLM에 보내지 않는다.
+     * {@code templated}가 true이면 글 청크가 없어 판정기준표 행 기반 코드 문구로 답한다.
+     */
+    private record Target(ReportItem item, Judgment judgment, CriteriaJudgment criteriaJudgment, boolean centerOverride,
+                          Map<String, RetrievedChunk> sources, boolean templated) {
     }
 
     public ExplanationResult explain(ExtractionResult extraction) {
+        return explain(extraction, Map.of());
+    }
+
+    public ExplanationResult explain(ExtractionResult extraction, Map<ItemCode, Judgment> centerJudgments) {
         long started = System.nanoTime();
+        Map<ItemCode, Judgment> providedJudgments = centerJudgments == null ? Map.of() : centerJudgments;
         CheckupReport report = extraction.report();
         List<ReportItem> reportItems = report == null || report.items() == null ? List.of() : report.items();
 
-        // 1~2. 코드가 판정하고 해설 대상을 고른다
+        // 1~2. 코드가 판정하고 센터 확정 판정을 반영해 해설 대상을 고른다
         List<ItemJudgment> judgments = new ArrayList<>();
         List<Target> targets = new ArrayList<>();
         List<ReviewNotice> unjudged = new ArrayList<>();
+        int judgmentMismatches = 0;
+
         for (ReportItem item : reportItems) {
             if (item.code() == null) {
                 continue;
             }
-            CriteriaJudgment judgment = criteria.judge(item, report);
-            if (judgment.unjudgedTarget()) {
-                // 판정 대상인데 판정하지 못했다. 조용히 넘어가지 않고 확인 필요로 알린다 (ADR 0007 보완)
-                unjudged.add(new ReviewNotice(item.code(), item.rawName(), item.value(),
-                        item.code() == ItemCode.CHEST_XRAY ? ExplanationGuardrails.CHEST_UNJUDGED_ADVICE
-                                : ExplanationGuardrails.UNJUDGED_ADVICE, judgment.note()));
+            CriteriaJudgment criteriaJudgment = criteria.judge(item, report);
+            Judgment centerJ = item.code() == ItemCode.OTHER ? null : providedJudgments.get(item.code());
+            if (centerJ == Judgment.NOT_JUDGED) {
+                centerJ = null;
             }
-            judgments.add(new ItemJudgment(item.code(), item.code().koreanName(), item.rawName(), item.value(),
-                    item.unit(), judgment.judgment(), judgment.judgment().label(), judgment.criterion(),
-                    item.centerJudgment(), judgment.unitNote()));
-            if (judgment.judgment() == Judgment.SUSPECT || judgment.judgment() == Judgment.NORMAL_B) {
-                // 코드 문구로 답할지는 근거를 조회한 뒤 정한다 (글 청크가 없으면 코드 문구)
-                targets.add(new Target(item, judgment, new LinkedHashMap<>(), false));
+
+            if (centerJ == null) {
+                if (criteriaJudgment.unjudgedTarget()) {
+                    // 판정 대상인데 판정하지 못했다. 조용히 넘어가지 않고 확인 필요로 알린다 (ADR 0007 보완)
+                    unjudged.add(new ReviewNotice(item.code(), item.rawName(), item.value(),
+                            item.code() == ItemCode.CHEST_XRAY ? ExplanationGuardrails.CHEST_UNJUDGED_ADVICE
+                                    : ExplanationGuardrails.UNJUDGED_ADVICE, criteriaJudgment.note()));
+                }
+                judgments.add(new ItemJudgment(item.code(), item.code().koreanName(), item.rawName(), item.value(),
+                        item.unit(), criteriaJudgment.judgment(), criteriaJudgment.judgment().label(),
+                        JudgmentSource.CRITERIA, criteriaJudgment.criterion(), item.centerJudgment(),
+                        criteriaJudgment.unitNote()));
+                if (criteriaJudgment.judgment() == Judgment.SUSPECT || criteriaJudgment.judgment() == Judgment.NORMAL_B) {
+                    // 코드 문구로 답할지는 근거를 조회한 뒤 정한다 (글 청크가 없으면 코드 문구)
+                    targets.add(new Target(item, criteriaJudgment.judgment(), criteriaJudgment, false,
+                            new LinkedHashMap<>(), false));
+                }
+            } else if (centerJ == criteriaJudgment.judgment()) {
+                judgments.add(new ItemJudgment(item.code(), item.code().koreanName(), item.rawName(), item.value(),
+                        item.unit(), centerJ, centerJ.label(), JudgmentSource.CENTER, criteriaJudgment.criterion(),
+                        item.centerJudgment(), criteriaJudgment.unitNote()));
+                if (centerJ == Judgment.SUSPECT || centerJ == Judgment.NORMAL_B) {
+                    targets.add(new Target(item, centerJ, criteriaJudgment, false, new LinkedHashMap<>(), false));
+                }
+            } else {
+                // 센터 판정이 고시 판정과 다르다(유질환 포함). 응답 어디에도 고시 판정이 드러나면 안 된다 (ADR 0016 결정 3·9)
+                judgmentMismatches++;
+                log.info("센터 판정 불일치: itemCode={}, center={}, criteria={}",
+                        item.code(), centerJ, criteriaJudgment.judgment());
+                judgments.add(new ItemJudgment(item.code(), item.code().koreanName(), item.rawName(), item.value(),
+                        item.unit(), centerJ, centerJ.label(), JudgmentSource.CENTER, null,
+                        item.centerJudgment(), null));
+                if (centerJ == Judgment.NORMAL_B || centerJ == Judgment.SUSPECT || centerJ == Judgment.DISEASED) {
+                    targets.add(new Target(item, centerJ, null, true, Map.of(), false));
+                }
             }
         }
-        targets.sort(Comparator.comparing(target -> target.judgment().judgment() == Judgment.SUSPECT ? 0 : 1));
+        targets.sort(Comparator.comparing(target ->
+                (target.judgment() == Judgment.SUSPECT || target.judgment() == Judgment.DISEASED) ? 0 : 1));
         if (targets.size() > properties.maxItems()) {
             targets = new ArrayList<>(targets.subList(0, properties.maxItems()));
         }
 
         // 3. 항목마다 근거를 조회한다. 같은 청크는 같은 번호(S1 등)를 쓴다.
-        //    코드 문구 항목의 근거는 그 항목의 판정기준표 행 하나다
+        //    코드 문구 항목의 근거는 그 항목의 판정기준표 행 하나다. 센터 불일치 항목은 조회하지 않는다.
         long retrievalStarted = System.nanoTime();
         Map<String, String> labelByChunkId = new LinkedHashMap<>();
         Map<String, RetrievedChunk> chunkByLabel = new LinkedHashMap<>();
         for (int i = 0; i < targets.size(); i++) {
-            EvidenceLookup.Evidence evidence = lookup.evidence(targets.get(i).item().code(),
-                    targets.get(i).judgment().judgment());
-            Target target = new Target(targets.get(i).item(), targets.get(i).judgment(), new LinkedHashMap<>(),
-                    !evidence.guideline());
+            Target current = targets.get(i);
+            if (current.centerOverride()) {
+                continue;
+            }
+            EvidenceLookup.Evidence evidence = lookup.evidence(current.item().code(), current.judgment());
+            Target target = new Target(current.item(), current.judgment(), current.criteriaJudgment(), false,
+                    new LinkedHashMap<>(), !evidence.guideline());
             targets.set(i, target);
             for (RetrievedChunk chunk : evidence.chunks()) {
                 String label = labelByChunkId.computeIfAbsent(chunk.id(), id -> "S" + (labelByChunkId.size() + 1));
@@ -125,9 +173,9 @@ public class ExplanationService {
         }
         long retrievalMs = (System.nanoTime() - retrievalStarted) / 1_000_000;
 
-        // 4. 근거가 있는 항목만 LLM에 보낸다 (코드 문구 항목은 보내지 않는다)
+        // 4. 근거가 있는 항목만 LLM에 보낸다 (센터 불일치 항목과 코드 문구 항목은 보내지 않는다)
         List<Target> withEvidence = targets.stream()
-                .filter(target -> !target.templated() && !target.sources().isEmpty())
+                .filter(target -> !target.centerOverride() && !target.templated() && !target.sources().isEmpty())
                 .toList();
         ExplanationDraft draft = null;
         String llmError = null;
@@ -160,6 +208,10 @@ public class ExplanationService {
         int forbidden = 0;
         int templatedItems = 0;
         for (Target target : targets) {
+            if (target.centerOverride()) {
+                items.add(centerOverrideExplanation(target));
+                continue;
+            }
             ReportItem item = target.item();
             if (target.templated()) {
                 templatedItems++;
@@ -170,7 +222,7 @@ public class ExplanationService {
             target.sources().forEach((label, chunk) -> allowed.put(label, chunk.text()));
             ExplanationDraft.ItemDraft itemDraft = draftByCode.get(item.code().name());
             String facts = item.value() + " " + (item.unit() == null ? "" : item.unit()) + "\n"
-                    + (target.judgment().criterion() == null ? "" : target.judgment().criterion());
+                    + (target.criteriaJudgment().criterion() == null ? "" : target.criteriaJudgment().criterion());
             ExplanationValidator.Outcome outcome = validator.check(
                     itemDraft == null ? List.of() : itemDraft.sentences(), allowed, facts);
             generated += outcome.generated();
@@ -197,16 +249,33 @@ public class ExplanationService {
         needsReview.addAll(unjudged);
         var metrics = new ExplanationResult.Metrics(targets.size(), withEvidence.size(), generated, kept,
                 invalidCitations, uncited, ungrounded, forbidden, retrievalMs, llmMs,
-                (System.nanoTime() - started) / 1_000_000, llmError, salvagedItems, templatedItems);
+                (System.nanoTime() - started) / 1_000_000, llmError, salvagedItems, templatedItems,
+                judgmentMismatches);
         return new ExplanationResult(judgments, items, needsReview, citations, ExplanationGuardrails.DISCLAIMER, metrics);
+    }
+
+    /** 센터 판정이 고시 기준과 다를 때의 고정 응답 (ADR 0016 결정 9). 기준표 행·근거 문단을 붙이지 않는다 */
+    private static ItemExplanation centerOverrideExplanation(Target target) {
+        ReportItem item = target.item();
+        Judgment judgment = target.judgment();
+        List<Sentence> sentences = judgment == Judgment.DISEASED
+                ? List.of()
+                : List.of(new Sentence(ExplanationGuardrails.CENTER_JUDGMENT_EXPLANATION, List.of(), Origin.CODE));
+        String careAdvice = switch (judgment) {
+            case SUSPECT -> ExplanationGuardrails.CENTER_SUSPECT_ADVICE;
+            case DISEASED -> ExplanationGuardrails.DISEASED_ADVICE;
+            default -> null;
+        };
+        return new ItemExplanation(item.code(), item.code().koreanName(), item.value(), item.unit(),
+                judgment, judgment.label(), null, null, sentences, false, careAdvice, List.of());
     }
 
     private static ItemExplanation itemExplanation(Target target, List<Sentence> sentences) {
         ReportItem item = target.item();
-        boolean suspect = target.judgment().judgment() == Judgment.SUSPECT;
+        boolean suspect = target.judgment() == Judgment.SUSPECT;
         return new ItemExplanation(item.code(), item.code().koreanName(), item.value(), item.unit(),
-                target.judgment().judgment(), target.judgment().judgment().label(), target.judgment().criterion(),
-                target.judgment().source(), sentences, sentences.isEmpty(),
+                target.judgment(), target.judgment().label(), target.criteriaJudgment().criterion(),
+                target.criteriaJudgment().source(), sentences, sentences.isEmpty(),
                 suspect ? ExplanationGuardrails.CARE_ADVICE : null,
                 target.sources().values().stream().map(RetrievedChunk::id).toList());
     }
@@ -221,7 +290,7 @@ public class ExplanationService {
         }
         String label = target.sources().keySet().iterator().next();
         int number = citationNumbers.computeIfAbsent(label, l -> citationNumbers.size() + 1);
-        return List.of(new Sentence(templateText(target.item(), target.judgment()), List.of(number), Origin.CODE));
+        return List.of(new Sentence(templateText(target.item(), target.criteriaJudgment()), List.of(number), Origin.CODE));
     }
 
     static String templateText(ReportItem item, CriteriaJudgment judgment) {
@@ -259,8 +328,8 @@ public class ExplanationService {
                 .map(target -> "- itemCode=" + target.item().code().name()
                         + " | 항목: " + target.item().code().koreanName()
                         + " | 결과: " + target.item().value() + (target.item().unit() == null ? "" : " " + target.item().unit())
-                        + " | 판정(국가건강검진 기준): " + target.judgment().judgment().label()
-                        + " | 판정 기준: " + target.judgment().criterion()
+                        + " | 판정(국가건강검진 기준): " + target.judgment().label()
+                        + " | 판정 기준: " + target.criteriaJudgment().criterion()
                         + " | 쓸 수 있는 근거: " + String.join(", ", target.sources().keySet()))
                 .collect(Collectors.joining("\n"));
         return chatClient.prompt()

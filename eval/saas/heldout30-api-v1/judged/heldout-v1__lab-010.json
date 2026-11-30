@@ -1,0 +1,119 @@
+{
+  "examineeRef": "H30-v1-010",
+  "sex": "M",
+  "age": 50,
+  "exams": [
+    {
+      "date": "2026-06-19",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "176.2",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "76.7",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "83",
+          "unit": "cm",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BM104",
+          "value": "24.7",
+          "unit": "kg/m²",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BP111",
+          "value": "103",
+          "unit": "mmHg",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BP112",
+          "value": "72",
+          "unit": "mmHg",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "EY121",
+          "value": "0.7"
+        },
+        {
+          "code": "EY122",
+          "value": "0.3"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "UR402",
+          "value": "약양성(±)",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "HE305",
+          "value": "16.4",
+          "unit": "g/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH214",
+          "value": "98",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH251",
+          "value": "2.60",
+          "unit": "mg/dL",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "CH252",
+          "value": "31",
+          "unit": "mL/min/1.73m²",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "CH261",
+          "value": "26",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH262",
+          "value": "11",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH263",
+          "value": "262",
+          "unit": "U/L",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "CH281",
+          "value": "3.8",
+          "unit": "mg/L"
+        },
+        {
+          "code": "RA501",
+          "value": "정상",
+          "judgment": "NORMAL_A"
+        }
+      ]
+    }
+  ]
+}

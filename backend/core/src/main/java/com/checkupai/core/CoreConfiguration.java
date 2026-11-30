@@ -47,7 +47,10 @@ public class CoreConfiguration {
 
     @Bean
     LlmBudget llmBudget(LlmUsage usage, LlmBudget.Properties properties) {
-        return new LlmBudget(() -> usage.costSince(usage.startOfToday()), properties);
+        return new LlmBudget(
+                () -> usage.costSince(usage.startOfToday()),
+                centerId -> usage.costSince(centerId, usage.startOfToday()),
+                properties);
     }
 
     @Bean

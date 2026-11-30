@@ -1,0 +1,153 @@
+{
+  "examineeRef": "H30-v3-006",
+  "sex": "M",
+  "age": 58,
+  "exams": [
+    {
+      "date": "2026-04-17",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "183.3",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "66.5",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "86",
+          "unit": "cm",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BM104",
+          "value": "19.8",
+          "unit": "kg/m²",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BP111",
+          "value": "110",
+          "unit": "mmHg",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BP112",
+          "value": "70",
+          "unit": "mmHg",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "EY121",
+          "value": "1.2"
+        },
+        {
+          "code": "EY122",
+          "value": "1.2"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "UR402",
+          "value": "음성",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "HE305",
+          "value": "15.9",
+          "unit": "g/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH214",
+          "value": "116",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH231",
+          "value": "225",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH232",
+          "value": "77",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH233",
+          "value": "178",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH234",
+          "value": "98",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH251",
+          "value": "1.07",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH252",
+          "value": "96",
+          "unit": "mL/min/1.73m²",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH261",
+          "value": "46",
+          "unit": "U/L",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH262",
+          "value": "26",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH263",
+          "value": "37",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH215",
+          "value": "5.9",
+          "unit": "%"
+        },
+        {
+          "code": "TM701",
+          "value": "1.8",
+          "unit": "ng/mL"
+        },
+        {
+          "code": "CH241",
+          "value": "4.3",
+          "unit": "g/dL"
+        },
+        {
+          "code": "RA501",
+          "value": "기타 질환 의심(소견서 참조)",
+          "judgment": "SUSPECT"
+        }
+      ]
+    }
+  ]
+}

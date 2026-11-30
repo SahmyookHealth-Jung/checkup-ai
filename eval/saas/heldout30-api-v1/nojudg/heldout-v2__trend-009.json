@@ -1,0 +1,106 @@
+{
+  "examineeRef": "H30-v2-009",
+  "sex": "F",
+  "age": 72,
+  "exams": [
+    {
+      "date": "2026-10-05",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "163.1",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "80.3",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "78",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "30.2",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "137",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "80",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "양성(2+)"
+        },
+        {
+          "code": "HE305",
+          "value": "12.4",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "96",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "0.68",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "116",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "48",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "52",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "40",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH281",
+          "value": "3.8",
+          "unit": "mg/L"
+        },
+        {
+          "code": "EY121",
+          "value": "0.8"
+        },
+        {
+          "code": "EY122",
+          "value": "0.5"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}
