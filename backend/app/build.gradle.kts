@@ -7,6 +7,7 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":report"))
     implementation(project(":stats"))
+    implementation(project(":prep"))
 
     implementation(libs.spring.boot.starter.webmvc)
     implementation(libs.spring.boot.starter.actuator)

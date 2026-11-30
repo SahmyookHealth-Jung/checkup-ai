@@ -128,6 +128,17 @@ class PublicProfileCenterApiIT {
                         .content(BODY))
                 .andExpect(status().isNotFound());
 
+        // 준비 코치 API도 공개 프로필에서는 키 여부와 무관하게 404
+        mockMvc.perform(post("/api/v1/prep/schedule")
+                        .header(CenterAuthConfig.HEADER_NAME, validKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"examineeRef\":\"P-1\",\"examDateTime\":\"2026-12-10T09:00\",\"examCodes\":[\"GENERAL\"]}"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/prep/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"커피 마셔도 되나요?\"}"))
+                .andExpect(status().isNotFound());
+
         assertThat(CurrentCenter.get()).isEmpty();
     }
 }
