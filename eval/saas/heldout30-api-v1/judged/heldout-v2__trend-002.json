@@ -1,0 +1,143 @@
+{
+  "examineeRef": "H30-v2-002",
+  "sex": "F",
+  "age": 31,
+  "exams": [
+    {
+      "date": "2026-10-18",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "159.8",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "81.5",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "65",
+          "unit": "cm",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "BM104",
+          "value": "31.9",
+          "unit": "kg/m²",
+          "judgment": "SUSPECT"
+        },
+        {
+          "code": "BP111",
+          "value": "127",
+          "unit": "mmHg",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "BP112",
+          "value": "85",
+          "unit": "mmHg",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "UR402",
+          "value": "음성",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "HE305",
+          "value": "10.2",
+          "unit": "g/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH214",
+          "value": "82",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH231",
+          "value": "167",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH232",
+          "value": "53",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH233",
+          "value": "197",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_B"
+        },
+        {
+          "code": "CH234",
+          "value": "81",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH251",
+          "value": "1.26",
+          "unit": "mg/dL",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH252",
+          "value": "73",
+          "unit": "mL/min/1.73m²",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH261",
+          "value": "17",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH262",
+          "value": "34",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH263",
+          "value": "26",
+          "unit": "U/L",
+          "judgment": "NORMAL_A"
+        },
+        {
+          "code": "CH241",
+          "value": "4.3",
+          "unit": "g/dL"
+        },
+        {
+          "code": "EY121",
+          "value": "0.5"
+        },
+        {
+          "code": "EY122",
+          "value": "0.3"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "RA501",
+          "value": "정상",
+          "judgment": "NORMAL_A"
+        }
+      ]
+    }
+  ]
+}

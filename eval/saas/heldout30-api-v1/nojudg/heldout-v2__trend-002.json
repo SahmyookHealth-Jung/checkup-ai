@@ -1,0 +1,126 @@
+{
+  "examineeRef": "H30-v2-002",
+  "sex": "F",
+  "age": 31,
+  "exams": [
+    {
+      "date": "2026-10-18",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "159.8",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "81.5",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "65",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "31.9",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "127",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "85",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "음성"
+        },
+        {
+          "code": "HE305",
+          "value": "10.2",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "82",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH231",
+          "value": "167",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH232",
+          "value": "53",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH233",
+          "value": "197",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH234",
+          "value": "81",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.26",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "73",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "17",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "34",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "26",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH241",
+          "value": "4.3",
+          "unit": "g/dL"
+        },
+        {
+          "code": "EY121",
+          "value": "0.5"
+        },
+        {
+          "code": "EY122",
+          "value": "0.3"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

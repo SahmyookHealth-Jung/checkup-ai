@@ -1,0 +1,116 @@
+{
+  "examineeRef": "H30-v2-010",
+  "sex": "M",
+  "age": 63,
+  "exams": [
+    {
+      "date": "2026-10-16",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "165.5",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "86.3",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "100",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "31.5",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "164",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "104",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "음성"
+        },
+        {
+          "code": "HE305",
+          "value": "12.3",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "98",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.01",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "94",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "23",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "30",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "49",
+          "unit": "U/L"
+        },
+        {
+          "code": "TM701",
+          "value": "0.9",
+          "unit": "ng/mL"
+        },
+        {
+          "code": "CH241",
+          "value": "4.2",
+          "unit": "g/dL"
+        },
+        {
+          "code": "EN801",
+          "value": "2.15",
+          "unit": "μIU/mL"
+        },
+        {
+          "code": "EY121",
+          "value": "1.0"
+        },
+        {
+          "code": "EY122",
+          "value": "0.5"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "정상"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

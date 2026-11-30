@@ -1,0 +1,106 @@
+{
+  "examineeRef": "H30-v1-009",
+  "sex": "F",
+  "age": 38,
+  "exams": [
+    {
+      "date": "2026-07-31",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "153.9",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "55.7",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "81",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "23.5",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "106",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "77",
+          "unit": "mmHg"
+        },
+        {
+          "code": "EY121",
+          "value": "1.0"
+        },
+        {
+          "code": "EY122",
+          "value": "0.7"
+        },
+        {
+          "code": "EA131",
+          "value": "정상"
+        },
+        {
+          "code": "EA132",
+          "value": "비정상"
+        },
+        {
+          "code": "UR402",
+          "value": "약양성(±)"
+        },
+        {
+          "code": "HE305",
+          "value": "15.2",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "150",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.36",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "63",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "28",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "25",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "27",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH241",
+          "value": "4.7",
+          "unit": "g/dL"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

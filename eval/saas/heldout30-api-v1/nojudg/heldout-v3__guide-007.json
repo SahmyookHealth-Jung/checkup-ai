@@ -1,0 +1,110 @@
+{
+  "examineeRef": "H30-v3-007",
+  "sex": "M",
+  "age": 66,
+  "exams": [
+    {
+      "date": "2026-04-01",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "174.7",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "67.1",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "95",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "22.0",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "117",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "78",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "양성(2+)"
+        },
+        {
+          "code": "HE305",
+          "value": "12.9",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "111",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH231",
+          "value": "173",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH232",
+          "value": "85",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH233",
+          "value": "147",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH234",
+          "value": "155",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.30",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "69",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "32",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "26",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "66",
+          "unit": "U/L"
+        },
+        {
+          "code": "TM701",
+          "value": "3.4",
+          "unit": "ng/mL"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

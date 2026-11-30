@@ -1,0 +1,95 @@
+{
+  "examineeRef": "H30-v2-004",
+  "sex": "F",
+  "age": 44,
+  "exams": [
+    {
+      "date": "2026-07-14",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "160.0",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "58.6",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "67",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "22.9",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "102",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "62",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "양성(1+)"
+        },
+        {
+          "code": "HE305",
+          "value": "11.3",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "118",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.55",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "44",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "32",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "44",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "38",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH241",
+          "value": "4.8",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH242",
+          "value": "1.1",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}

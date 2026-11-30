@@ -1,0 +1,120 @@
+{
+  "examineeRef": "H30-v1-002",
+  "sex": "M",
+  "age": 34,
+  "exams": [
+    {
+      "date": "2026-08-20",
+      "items": [
+        {
+          "code": "BM101",
+          "value": "177.8",
+          "unit": "cm"
+        },
+        {
+          "code": "BM102",
+          "value": "62.6",
+          "unit": "kg"
+        },
+        {
+          "code": "BM103",
+          "value": "87",
+          "unit": "cm"
+        },
+        {
+          "code": "BM104",
+          "value": "19.8",
+          "unit": "kg/m²"
+        },
+        {
+          "code": "BP111",
+          "value": "106",
+          "unit": "mmHg"
+        },
+        {
+          "code": "BP112",
+          "value": "68",
+          "unit": "mmHg"
+        },
+        {
+          "code": "UR402",
+          "value": "음성"
+        },
+        {
+          "code": "HE305",
+          "value": "16.5",
+          "unit": "g/dL"
+        },
+        {
+          "code": "CH214",
+          "value": "90",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH231",
+          "value": "229",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH232",
+          "value": "61",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH233",
+          "value": "231",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH234",
+          "value": "131",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH251",
+          "value": "1.15",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH252",
+          "value": "107",
+          "unit": "mL/min/1.73m²"
+        },
+        {
+          "code": "CH261",
+          "value": "38",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH262",
+          "value": "40",
+          "unit": "U/L"
+        },
+        {
+          "code": "CH263",
+          "value": "169",
+          "unit": "U/L"
+        },
+        {
+          "code": "EN801",
+          "value": "4.42",
+          "unit": "μIU/mL"
+        },
+        {
+          "code": "CH271",
+          "value": "6.6",
+          "unit": "mg/dL"
+        },
+        {
+          "code": "CH281",
+          "value": "0.8",
+          "unit": "mg/L"
+        },
+        {
+          "code": "RA501",
+          "value": "정상"
+        }
+      ]
+    }
+  ]
+}
