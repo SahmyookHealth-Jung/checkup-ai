@@ -191,6 +191,14 @@ class CenterResultApiIT {
     }
 
     @Test
+    @DisplayName("매핑 없는 /api/v1/ 경로는 키 없이 호출해도 401이 아니라 404다")
+    void unmappedV1PathReturnsNotFoundWithoutKey() throws Exception {
+        mockMvc.perform(get("/api/v1/no-such"))
+                .andExpect(status().isNotFound());
+        assertThat(CurrentCenter.get()).isEmpty();
+    }
+
+    @Test
     @DisplayName("기존 API(/api/demo/samples)는 센터 키 없이 그대로 200이다")
     void existingDemoSamplesApiWorksWithoutCenterKey() throws Exception {
         mockMvc.perform(get("/api/demo/samples"))

@@ -1,6 +1,7 @@
 package com.checkupai.app;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -99,6 +100,10 @@ class PublicProfileCenterApiIT {
         mockMvc.perform(post("/api/v1/results/check")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(BODY))
+                .andExpect(status().isNotFound());
+
+        // 매핑 없는 /api/v1/ 경로도 키 없이 404 (401로 API 존재가 드러나지 않음)
+        mockMvc.perform(get("/api/v1/no-such"))
                 .andExpect(status().isNotFound());
 
         assertThat(CurrentCenter.get()).isEmpty();

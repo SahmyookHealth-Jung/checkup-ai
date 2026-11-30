@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Optional;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -40,6 +41,11 @@ public class CenterAuthConfig implements WebMvcConfigurer, HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws IOException {
         CurrentCenter.clear();
+        // 이 저장소는 RouterFunction을 쓰지 않으므로 컨트롤러 API는 모두 HandlerMethod다.
+        // 매핑 없는 /api/v1/ 경로(정적 리소스 처리기)는 통과시켜 404가 나가게 한다.
+        if (!(handler instanceof HandlerMethod)) {
+            return true;
+        }
         String rawKey = request.getHeader(HEADER_NAME);
         Optional<Center> center = centerDirectory.findByKey(rawKey);
         if (center.isEmpty()) {
