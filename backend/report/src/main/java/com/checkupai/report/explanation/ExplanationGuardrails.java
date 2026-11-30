@@ -34,6 +34,18 @@ public final class ExplanationGuardrails {
     /** 원칙 2: 근거를 찾지 못한 항목 */
     public static final String NO_EVIDENCE = "이 항목을 설명할 근거를 공개 문서에서 찾지 못했습니다.";
 
+    /** 센터 판정이 고시 기준과 다를 때의 고정 해설 문구 F1 (ADR 0016 결정 9) */
+    public static final String CENTER_JUDGMENT_EXPLANATION =
+            "검진센터 의료진이 내린 판정입니다. 판정 이유는 검진센터에 문의하세요.";
+
+    /** 센터 판정이 질환의심이지만 고시 기준과 다를 때의 고정 진료 권고 F2 (ADR 0016 결정 9) */
+    public static final String CENTER_SUSPECT_ADVICE =
+            "검진센터 의료진의 판정이 '질환의심'입니다. 정확한 판단과 필요한 검사는 의료진과 상담하세요.";
+
+    /** 유질환(DISEASED) 판정의 고정 안내 문구 F3 (ADR 0016 결정 9) */
+    public static final String DISEASED_ADVICE =
+            "이미 진료 중인 항목으로 판정됐습니다. 관리 방법은 진료하는 의료진과 상의하세요.";
+
     /**
      * 원칙 1·5: 진단 단정과 치료 지시. 막지 않고 위반 건수만 기록한다. 이 검사의 재현율은 ADR 0010 순서 7(질문 가드레일 시험)에서 잰다.
      * 판정 구분 이름("질환의심")과 근거 문장의 일반 설명은 걸리지 않게 단정·지시 형태만 본다.

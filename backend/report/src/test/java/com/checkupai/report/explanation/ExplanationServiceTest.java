@@ -138,6 +138,196 @@ class ExplanationServiceTest {
     }
 
     @Test
+    @DisplayName("같은 입력을 센터 판정 없이 새 입구로 부른 결과와 기존 explain 결과가 같다")
+    void emptyCenterJudgmentsMatchesLegacyEntry() throws IOException {
+        var model = new ScriptedChatModel("""
+                {"items":[{"itemCode":"FASTING_GLUCOSE","sentences":[
+                  {"text":"공복혈당 131 mg/dL은 판정기준의 126 이상 구간입니다.","sources":["S1"]}]}]}""");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "131", "mg/dL")), List.of());
+
+        ExplanationResult legacy = service.explain(input);
+        ExplanationResult withEmptyMap = service.explain(input, Map.of());
+
+        assertThat(withEmptyMap.judgments()).isEqualTo(legacy.judgments());
+        assertThat(withEmptyMap.items()).isEqualTo(legacy.items());
+        assertThat(withEmptyMap.needsReview()).isEqualTo(legacy.needsReview());
+        assertThat(withEmptyMap.citations()).isEqualTo(legacy.citations());
+        assertThat(withEmptyMap.disclaimer()).isEqualTo(legacy.disclaimer());
+        assertThat(legacy.judgments()).allSatisfy(j ->
+                assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CRITERIA));
+        assertThat(legacy.metrics().judgmentMismatches()).isZero();
+    }
+
+    @Test
+    @DisplayName("센터 판정이 고시 판정과 같으면 출처만 CENTER이고 기존처럼 근거 조회·LLM·진료 권고를 수행한다")
+    void matchingCenterJudgmentUsesNormalPipelineWithCenterSource() throws IOException {
+        var model = new ScriptedChatModel("""
+                {"items":[{"itemCode":"FASTING_GLUCOSE","sentences":[
+                  {"text":"공복혈당 131 mg/dL은 판정기준의 126 이상 구간입니다.","sources":["S1"]}]}]}""");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "131", "mg/dL")), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.FASTING_GLUCOSE, Judgment.SUSPECT));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.SUSPECT);
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+            assertThat(j.criterion()).isNotBlank();
+        });
+        assertThat(result.items()).singleElement().satisfies(it -> {
+            assertThat(it.careAdvice()).isEqualTo(ExplanationGuardrails.CARE_ADVICE);
+            assertThat(it.criterion()).isNotBlank();
+            assertThat(it.sentences()).singleElement()
+                    .satisfies(s -> assertThat(s.origin()).isEqualTo(ExplanationResult.Origin.LLM));
+        });
+        assertThat(result.metrics().judgmentMismatches()).isZero();
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("공복혈당 118(고시 정상B) + 센터 SUSPECT: F1·F2만 내고 LLM 미호출, 응답 JSON에 정상B/NORMAL_B가 없다")
+    void centerSuspectMismatchReturnsFixedF1AndF2WithoutCriteriaLeak() throws IOException {
+        var model = new ScriptedChatModel("{\"items\":[]}");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "118", "mg/dL")), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.FASTING_GLUCOSE, Judgment.SUSPECT));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.SUSPECT);
+            assertThat(j.judgmentLabel()).isEqualTo("질환의심");
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+            assertThat(j.criterion()).isNull();
+        });
+        assertThat(result.items()).singleElement().satisfies(it -> {
+            assertThat(it.judgment()).isEqualTo(Judgment.SUSPECT);
+            assertThat(it.judgmentLabel()).isEqualTo("질환의심");
+            assertThat(it.criterion()).isNull();
+            assertThat(it.criterionSource()).isNull();
+            assertThat(it.evidenceChunkIds()).isEmpty();
+            assertThat(it.noEvidence()).isFalse();
+            assertThat(it.sentences()).singleElement().satisfies(s -> {
+                assertThat(s.text()).isEqualTo(ExplanationGuardrails.CENTER_JUDGMENT_EXPLANATION);
+                assertThat(s.citations()).isEmpty();
+                assertThat(s.origin()).isEqualTo(ExplanationResult.Origin.CODE);
+            });
+            assertThat(it.careAdvice()).isEqualTo(ExplanationGuardrails.CENTER_SUSPECT_ADVICE);
+        });
+        assertThat(result.citations()).isEmpty();
+        assertThat(result.metrics().judgmentMismatches()).isEqualTo(1);
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isZero();
+
+        String serialized = JsonMapper.builder().build().writeValueAsString(result);
+        assertThat(serialized).doesNotContain("정상B").doesNotContain("NORMAL_B");
+    }
+
+    @Test
+    @DisplayName("공복혈당 131(고시 질환의심) + 센터 NORMAL_B: F1만 내고 진료 권고 없음, LLM 미호출, 응답에 질환의심 없음")
+    void centerNormalBMismatchReturnsF1WithoutCareAdvice() throws IOException {
+        var model = new ScriptedChatModel("{\"items\":[]}");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "131", "mg/dL")), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.FASTING_GLUCOSE, Judgment.NORMAL_B));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.NORMAL_B);
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+            assertThat(j.criterion()).isNull();
+        });
+        assertThat(result.items()).singleElement().satisfies(it -> {
+            assertThat(it.judgment()).isEqualTo(Judgment.NORMAL_B);
+            assertThat(it.criterion()).isNull();
+            assertThat(it.careAdvice()).isNull();
+            assertThat(it.sentences()).singleElement()
+                    .satisfies(s -> assertThat(s.text()).isEqualTo(ExplanationGuardrails.CENTER_JUDGMENT_EXPLANATION));
+        });
+        assertThat(result.metrics().judgmentMismatches()).isEqualTo(1);
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isZero();
+
+        String serialized = JsonMapper.builder().build().writeValueAsString(result);
+        assertThat(serialized).doesNotContain("질환의심").doesNotContain("SUSPECT");
+    }
+
+    @Test
+    @DisplayName("공복혈당 131(고시 질환의심) + 센터 NORMAL_A: 해설·진료 권고 모두 없고 불일치 1건, 고지문 포함")
+    void centerNormalAMismatchHasNoExplanationOrCareAdvice() throws IOException {
+        var model = new ScriptedChatModel("{\"items\":[]}");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "131", "mg/dL")), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.FASTING_GLUCOSE, Judgment.NORMAL_A));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.NORMAL_A);
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+            assertThat(j.criterion()).isNull();
+        });
+        assertThat(result.items()).isEmpty();
+        assertThat(result.metrics().judgmentMismatches()).isEqualTo(1);
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isZero();
+
+        String serialized = JsonMapper.builder().build().writeValueAsString(result);
+        assertThat(serialized).doesNotContain("질환의심").doesNotContain("SUSPECT");
+    }
+
+    @Test
+    @DisplayName("기준표에 없는 항목(시력) + 센터 SUSPECT: F1과 F2를 내고 LLM 미호출, 불일치 1건")
+    void nonCriteriaItemWithCenterSuspectReturnsF1AndF2() throws IOException {
+        var model = new ScriptedChatModel("{\"items\":[]}");
+        var service = service(model, List.of(GLUCOSE_ROW));
+        var input = extraction(List.of(item(ItemCode.VISION_LEFT, "0.3", null)), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.VISION_LEFT, Judgment.SUSPECT));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.SUSPECT);
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+        });
+        assertThat(result.items()).singleElement().satisfies(it -> {
+            assertThat(it.sentences()).singleElement()
+                    .satisfies(s -> assertThat(s.text()).isEqualTo(ExplanationGuardrails.CENTER_JUDGMENT_EXPLANATION));
+            assertThat(it.careAdvice()).isEqualTo(ExplanationGuardrails.CENTER_SUSPECT_ADVICE);
+        });
+        assertThat(result.metrics().judgmentMismatches()).isEqualTo(1);
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isZero();
+    }
+
+    @Test
+    @DisplayName("유질환(DISEASED): 문장 없음, F3 고정 문구, LLM 미호출, 불일치 1건, 고지문 포함")
+    void diseasedReturnsF3WithNoSentencesAndNoLlmCall() throws IOException {
+        var model = new ScriptedChatModel("{\"items\":[]}");
+        var service = service(model, List.of(GLUCOSE_ROW, SUSPECT_DEFINITION, DIABETES_DIAGNOSIS));
+        var input = extraction(List.of(item(ItemCode.FASTING_GLUCOSE, "131", "mg/dL")), List.of());
+
+        ExplanationResult result = service.explain(input, Map.of(ItemCode.FASTING_GLUCOSE, Judgment.DISEASED));
+
+        assertThat(result.judgments()).singleElement().satisfies(j -> {
+            assertThat(j.judgment()).isEqualTo(Judgment.DISEASED);
+            assertThat(j.judgmentLabel()).isEqualTo("유질환");
+            assertThat(j.judgmentSource()).isEqualTo(ExplanationResult.JudgmentSource.CENTER);
+            assertThat(j.criterion()).isNull();
+        });
+        assertThat(result.items()).singleElement().satisfies(it -> {
+            assertThat(it.judgment()).isEqualTo(Judgment.DISEASED);
+            assertThat(it.sentences()).isEmpty();
+            assertThat(it.noEvidence()).isFalse();
+            assertThat(it.careAdvice()).isEqualTo(ExplanationGuardrails.DISEASED_ADVICE);
+            assertThat(it.criterion()).isNull();
+            assertThat(it.evidenceChunkIds()).isEmpty();
+        });
+        assertThat(result.metrics().judgmentMismatches()).isEqualTo(1);
+        assertThat(result.disclaimer()).isEqualTo(ExplanationGuardrails.DISCLAIMER);
+        assertThat(model.calls).isZero();
+    }
+
+    @Test
     @DisplayName("판정기준표 행에서 그 판정 구간의 기준만 잘라 낸다")
     void bandTextCutsOwnBand() {
         assertThat(ExplanationService.bandText("간장질환 · AST · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상",
