@@ -40,6 +40,7 @@ docker compose up -d                       # PostgreSQL + pgvector (저장소 �
 cd backend && ./gradlew build              # 컴파일 + 단위 테스트 (외부 의존 없음)
 ./gradlew :app:integrationTest             # 통합 테스트 (DB, Ollama 필요)
 ./gradlew :app:bootRun                     # 앱 실행 → http://localhost:8080/actuator/health
+./gradlew :app:issueCenterKey --args="demo-a"   # 센터 API 키 발급 (DB에 해시만 저장, 평문 1회 출력)
 ./gradlew :report:replay --args="<입력> <출력>"   # 재생 비교: 저장된 LLM 출력에 현재 검증기 적용 (eval/extraction/replay.py)
 ./gradlew :report:piiLeakCheck --args="<데이터 폴더> ..."   # 합성 결과지 식별정보 잔존율 (모델 호출 없음)
 (cd ../eval && .venv/bin/python -m rag.build_chunks)        # 해설 근거 청크 만들기 → 앱에서 POST /api/guidelines/reload
