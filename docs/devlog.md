@@ -1239,6 +1239,6 @@
 - `report.result`에 `POST /api/v1/results/check`를 구현했다. LLM 호출·결과 저장 없이 요청 검증, 승인 매핑 적용, `ExtractionValidator.PLAUSIBLE`/`isOutOfRange` 기반 범위 확인(`MAPPED`, `OTHER`, `UNMAPPED`, `OUT_OF_RANGE`)만 수행한다. 400 응답과 로그에 `value`와 원본 입력을 되풀이하지 않는다.
 - 테스트: `./gradlew build`(단위 테스트 271건)와 `./gradlew :app:integrationTest`(통합 테스트 9건: `CenterResultApiIT`, `PublicProfileCenterApiIT` 포함) 모두 통과. 로컬에서 `demo-a` 키를 발급해 `.env`에 넣고 `curl`로 확인 API 응답(`CH214` `MAPPED`, `BM101` 단위 `cm` 보완 `MAPPED`, `CH216` `UNMAPPED`)과 앱 로그 무노출을 검증했다. LLM 비용 0.
 - 막힌 점·설계 주의점:
-  - `ExtractionValidator.isOutOfRange(ReportItem)`이 기존에는 `implausible != null` 안에서만 쓰여 실제 범위 비교 없이 존재 여부만 검사하고 있었다. 외부 호출용 `isOutOfRange(ItemCode, String)`에 실제 범위 비교를 두고 기존 private 메서드가 이를 위임하도록 해 추출 경로 동작을 보존했다.
+  - 기존 `ExtractionValidator.isOutOfRange(ReportItem)`는 `implausible(item) != null`, 즉 "숫자 아님"이나 "범위 밖"이 이미 확인된 자리에서만 불렸다. 그 안에서 두 경우를 가르는 판별자였으므로 결함은 아니었다. 다만 단독으로는 쓸 수 없어서, 범위 비교를 담은 `isOutOfRange(ItemCode, String)`를 새로 만들고 기존 메서드가 이것을 부르게 했다. 추출 경로의 동작은 같다.
   - `PublicDemoConfig`와 `CenterAuthConfig` 둘 다 기본 인터셉터 순서(0)면 공개 프로필에서 404보다 401이 먼저 나갈 위험이 있어 `PublicDemoConfig`에 `Ordered.HIGHEST_PRECEDENCE`를 지정하고 `PublicProfileCenterApiIT`로 고정했다.
   - 공개 프로필(`application-public.yml`)이 `JDBC_DATABASE_URL`을 요구해 로컬 통합 테스트에서는 `@TestPropertySource`로 로컬 PostgreSQL URL을 주입했다.
