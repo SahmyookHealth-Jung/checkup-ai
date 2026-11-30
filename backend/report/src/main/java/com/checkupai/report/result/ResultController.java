@@ -3,6 +3,8 @@ package com.checkupai.report.result;
 import com.checkupai.core.center.Center;
 import com.checkupai.core.center.CurrentCenter;
 import com.checkupai.core.llm.LlmBudget;
+import com.checkupai.report.care.CareCardResponse;
+import com.checkupai.report.care.CareCardService;
 import com.checkupai.report.explanation.ExplanationResult;
 import com.checkupai.report.explanation.ExplanationService;
 import com.checkupai.report.result.ResultValidationException.FieldError;
@@ -32,11 +34,14 @@ public class ResultController {
 
     private final ResultCheckService checkService;
     private final ExplanationService explanationService;
+    private final CareCardService careCardService;
     private final LlmBudget llmBudget;
 
-    public ResultController(ResultCheckService checkService, ExplanationService explanationService, LlmBudget llmBudget) {
+    public ResultController(ResultCheckService checkService, ExplanationService explanationService,
+                            CareCardService careCardService, LlmBudget llmBudget) {
         this.checkService = checkService;
         this.explanationService = explanationService;
+        this.careCardService = careCardService;
         this.llmBudget = llmBudget;
     }
 
@@ -56,6 +61,14 @@ public class ResultController {
         ResultExplanationConverter.Prepared prepared = ResultExplanationConverter.convert(request, checked);
         ExplanationResult explanation = explanationService.explain(prepared.extraction(), prepared.centerJudgments());
         return new ResultExplainResponse(center.id(), checked.examineeRef(), prepared.examDate(), explanation);
+    }
+
+    @PostMapping("/care-cards")
+    public CareCardResponse careCards(@RequestBody ResultCheckRequest request) {
+        Center center = CurrentCenter.get()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        ResultCheckResponse checked = checkService.check(center, request);
+        return careCardService.generate(center, request, checked);
     }
 
     @ExceptionHandler(ResultValidationException.class)

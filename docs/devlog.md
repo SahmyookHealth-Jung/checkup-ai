@@ -1259,3 +1259,16 @@
 - **막힌 점:**
   - `CenterExplainApiIT`에서 처음에 `@MockitoBean ChatModel`을 썼더니 `ReportExtractor` 생성자가 `chatModel.getOptions().getModel()`을 부를 때 NPE가 났다. `@TestConfiguration` + `@Primary` 스텁 `ChatModel`로 바꿔 해결했다.
   - 지시서 5절에는 `lab-*.expected.json`으로 적혀 있었으나 실제 파일명은 `heldout-v1/lab-*`, `heldout-v2/trend-*`, `heldout-v3/guide-*`여서 `*.expected.json`으로 30개를 모두 읽도록 했다.
+
+## 2026-12-01: 기능 3 2단계 — 진료 연계 카드(report.care)와 합성 수검자 3년치 평가
+
+- 002 PR(#2)을 `main`에 합친 뒤, 사용자와 2단계 세부 설계(ADR 0016 결정 15~18: 진료과별 1장 묶음, 신규 권고/유질환/확인 필요 역할 분리, 의사 판정 우선 유지, 전용 API `POST /api/v1/results/care-cards` + 추이 방향·변화량 계산)를 확정하고 `task/004` 브랜치에서 구현했다.
+- **구현:**
+  - Flyway V8(`center_department`, `center_item_department`)·V9(가상 센터 A `demo-a` 9개 진료과·22개 항목 매핑, `DEFAULT` fallback 포함) 및 `CenterDirectory.departmentMappings`.
+  - `report.care`: `DoctorQuestions`(`care/doctor-questions.json` 고정 질문, 카드당 중복 제거·최대 5개, 모든 문구 금지 표현 0건 단위 테스트), `TrendAnalyzer`(날짜 오름차순 시계열, `NumericValue` 기반 방향 `SINGLE`/`UP`/`DOWN`/`STABLE`/`NON_NUMERIC`과 `BigDecimal` 변화량), `CareCardService`(진료과별 묶음·정렬, `ongoingCare` F3 분리, `needsReview` 분리, 의사 판정 불일치 시 고시 판정 미노출, `max-items` 절삭 없음).
+  - `POST /api/v1/results/care-cards`(LLM 호출 0, 비용 $0, 공개 프로필 404).
+- **테스트:** `./gradlew build` 단위 290건, `./gradlew :app:integrationTest` 통합 13건, Python `saas` 단위 5건 모두 통과.
+- **측정 및 평가셋이 잡은 버그:**
+  - 합성 수검자 3년치 20개 시나리오(`eval/saas/care-cards-v1/cases.json`) 1차 평가(`20261201-0344_care-cards_care-cards-v1_care-cards-v1`)에서 `care-014`(직전 검진 `6.8 mmol/L` → 이번 `142 mg/dL`)의 과거 기록이 mg/dL 기준 가능 범위에 걸려 `OUT_OF_RANGE`로 추이에서 탈락하는 결함을 발견했다.
+  - 같은 단위의 오염값(`AST 99999 U/L`)은 계속 제외하되, 최신 검진과 **다른 단위**로 인해 `OUT_OF_RANGE`가 된 과거 기록은 추이 시계열에 남기고 `NON_NUMERIC`(`delta=null`)으로 표시하도록 고쳤다(`661cca9`).
+  - 재평가(`20261201-0345_care-cards_care-cards-v1_care-cards-v1-after`, `dirty=false`, LLM 호출 0회): 권고 **36/36**(누락 0, 잘못된 권고 0), 진료과 일치 **36/36**(100%, 정렬 20/20), 추이 **26/26**(100%), 유질환·확인 필요·불일치 분리 **20/20**, 고지문 **20/20**, 고시 판정 노출 **0**.

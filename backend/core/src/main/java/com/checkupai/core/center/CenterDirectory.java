@@ -61,4 +61,28 @@ public class CenterDirectory {
                 centerId);
         return Collections.unmodifiableMap(mappings);
     }
+
+    /** 센터의 항목별 진료과 매핑표({@code item_code} 또는 {@code DEFAULT} → 진료과)를 돌려준다. */
+    public Map<String, CenterDepartment> departmentMappings(String centerId) {
+        Map<String, CenterDepartment> mappings = new LinkedHashMap<>();
+        jdbc.query("""
+                        SELECT m.item_code, d.code, d.name, d.phone, d.booking_url, d.description, d.display_order
+                        FROM center_item_department m
+                        JOIN center_department d ON d.center_id = m.center_id AND d.code = m.department_code
+                        WHERE m.center_id = ?
+                        ORDER BY d.display_order, d.code, m.item_code
+                        """,
+                rs -> {
+                    CenterDepartment dept = new CenterDepartment(
+                            rs.getString("code"),
+                            rs.getString("name"),
+                            rs.getString("phone"),
+                            rs.getString("booking_url"),
+                            rs.getString("description"),
+                            rs.getInt("display_order"));
+                    mappings.put(rs.getString("item_code"), dept);
+                },
+                centerId);
+        return Collections.unmodifiableMap(mappings);
+    }
 }

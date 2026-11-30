@@ -18,7 +18,7 @@ class ResultControllerTest {
 
     private final JsonMapper json = JsonMapper.builder().build();
     private final ResultCheckService service = new ResultCheckService(null);
-    private final ResultController controller = new ResultController(service, null, null);
+    private final ResultController controller = new ResultController(service, null, null, null);
 
     @Test
     @DisplayName("모르는 필드(예: findings, extra)가 요청에 있어도 무시하고 정상 처리한다")
