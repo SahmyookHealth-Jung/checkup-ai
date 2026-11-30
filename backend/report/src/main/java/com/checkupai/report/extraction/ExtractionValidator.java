@@ -272,10 +272,26 @@ public class ExtractionValidator {
         return SourceText.squash(item.rawName() == null ? "" : item.rawName());
     }
 
+    /** 숫자로 읽히지만 생리적으로 가능한 범위 밖이다 */
+    public static boolean isOutOfRange(ItemCode code, String value) {
+        if (code == null || code.kind() != ItemCode.ValueKind.NUMERIC) {
+            return false;
+        }
+        double[] range = PLAUSIBLE.get(code);
+        if (range == null) {
+            return false;
+        }
+        var parsed = NumericValue.parse(value);
+        if (parsed.isEmpty()) {
+            return false;
+        }
+        double number = parsed.getAsDouble();
+        return number < range[0] || number > range[1];
+    }
+
     /** 숫자로 읽히지만 생리적으로 가능한 범위 밖이다 (implausible의 두 경우 중 하나) */
     private static boolean isOutOfRange(ReportItem item) {
-        return item.code().kind() == ItemCode.ValueKind.NUMERIC && NumericValue.parse(item.value()).isPresent()
-                && PLAUSIBLE.containsKey(item.code());
+        return isOutOfRange(item.code(), item.value());
     }
 
     /** 숫자 항목의 부등호 값(">90"): 남기지만 판정하지 않고, 같은 코드의 읽히는 값에 밀린다 */

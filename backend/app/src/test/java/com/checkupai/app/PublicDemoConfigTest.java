@@ -37,6 +37,7 @@ class PublicDemoConfigTest {
         assertThat(status("/api/guidelines/reload", api)).isEqualTo(404);
         assertThat(status("/api/eval/explain", api)).isEqualTo(404);
         assertThat(status("/api/stats/ask", api)).isEqualTo(404);
+        assertThat(status("/api/v1/results/check", api)).isEqualTo(404);   // 센터 결과 API는 공개 프로필에서 차단
         assertThat(status("/api/demo", api)).isEqualTo(404);              // 접두어가 아니라 /api/demo/ 아래만
         assertThat(status(null, api)).isEqualTo(404);
     }

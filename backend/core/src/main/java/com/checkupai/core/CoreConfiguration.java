@@ -1,5 +1,6 @@
 package com.checkupai.core;
 
+import com.checkupai.core.center.CenterDirectory;
 import com.checkupai.core.llm.JdbcLlmCallRecorder;
 import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.core.llm.LlmCallLoggingAdvisor;
@@ -12,12 +13,13 @@ import com.checkupai.core.privacy.PrivacyProperties;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.ai.chat.client.advisor.api.Advisor;
 import javax.sql.DataSource;
 import org.springframework.ai.chat.client.ChatClientBuilderCustomizer;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * 모든 기능의 ChatClient에 식별정보 제거와 호출 기록을 건다 (ADR 0006).
@@ -46,6 +48,11 @@ public class CoreConfiguration {
     @Bean
     LlmBudget llmBudget(LlmUsage usage, LlmBudget.Properties properties) {
         return new LlmBudget(() -> usage.costSince(usage.startOfToday()), properties);
+    }
+
+    @Bean
+    CenterDirectory centerDirectory(DataSource dataSource) {
+        return new CenterDirectory(new JdbcTemplate(dataSource));
     }
 
     @Bean

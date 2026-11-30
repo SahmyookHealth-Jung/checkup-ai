@@ -4,6 +4,7 @@
 
 - 기능 1 (완료, 이후 보완): 건강검진 결과 해설 AI. 결과지 수치 추출(Structured Output), 공개 가이드라인 RAG, 출처 인용, 가드레일, 평가 자동화. 화면은 http://localhost:8080 (소개·결과지 해설받기·품질·운영, ADR 0012).
 - 기능 2 (7단계 완료): 관리자용 Text-to-SQL 통계 어시스턴트 (`stats` 모듈, ADR 0013). 공공데이터 100만 행, 읽기 전용 계정, 작은 집단 숨김.
+- 기능 3 (진행 중): 수검자 검진 SaaS. 센터 설정, 결과 API, 준비 코치, 진료 연계 카드, 소견 풀이 (docs/SAAS_BRIEF.md, ADR 0016).
 
 ## 절대 규칙
 
@@ -14,6 +15,7 @@
 
 ## 협업 방식
 
+- 기능 3부터 구현은 Gemini(Antigravity)가 하고, Claude는 기획·지시서·검토만 한다. 방식은 docs/tasks/README.md를 따른다.
 - 큰 작업은 계획을 먼저 보여 주고, 승인을 받은 뒤 진행한다.
 - **핵심 설계는 사용자가 결정한다.** RAG 구조, 청킹/검색 전략, 평가 지표, 프롬프트/가드레일, 모델 선택이 여기에 해당한다. Claude는 선택지 2~3개와 트레이드오프, 추천안을 제시하고, 결정되면 ADR로 남긴다.
 - 커밋은 기능 하나에 하나씩 작게 한다. 커밋 전에 무엇을 바꿨는지 요약해 보여 준다.
@@ -38,6 +40,7 @@ docker compose up -d                       # PostgreSQL + pgvector (저장소 �
 cd backend && ./gradlew build              # 컴파일 + 단위 테스트 (외부 의존 없음)
 ./gradlew :app:integrationTest             # 통합 테스트 (DB, Ollama 필요)
 ./gradlew :app:bootRun                     # 앱 실행 → http://localhost:8080/actuator/health
+./gradlew :app:issueCenterKey --args="demo-a"   # 센터 API 키 발급 (DB에 해시만 저장, 평문 1회 출력)
 ./gradlew :report:replay --args="<입력> <출력>"   # 재생 비교: 저장된 LLM 출력에 현재 검증기 적용 (eval/extraction/replay.py)
 ./gradlew :report:piiLeakCheck --args="<데이터 폴더> ..."   # 합성 결과지 식별정보 잔존율 (모델 호출 없음)
 (cd ../eval && .venv/bin/python -m rag.build_chunks)        # 해설 근거 청크 만들기 → 앱에서 POST /api/guidelines/reload
