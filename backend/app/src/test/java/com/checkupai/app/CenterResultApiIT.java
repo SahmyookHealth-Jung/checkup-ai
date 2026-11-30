@@ -199,6 +199,68 @@ class CenterResultApiIT {
     }
 
     @Test
+    @DisplayName("V8·V9가 적용되어 demo-a의 진료과 표와 POST /api/v1/results/care-cards가 동작한다")
+    void careCardsApiGroupsByCenterDepartmentAndComputesTrends() throws Exception {
+        Integer deptCount = jdbc.queryForObject(
+                "SELECT count(*) FROM center_department WHERE center_id = 'demo-a'", Integer.class);
+        Integer mapCount = jdbc.queryForObject(
+                "SELECT count(*) FROM center_item_department WHERE center_id = 'demo-a'", Integer.class);
+        assertThat(deptCount).isEqualTo(9);
+        assertThat(mapCount).isEqualTo(22);
+
+        String validKey = issueTestKey("demo-a");
+        String payload = """
+                {
+                  "examineeRef": "CARE-001",
+                  "sex": "M",
+                  "age": 54,
+                  "exams": [
+                    {
+                      "date": "2026-11-20",
+                      "items": [
+                        { "code": "BP111", "value": "148", "unit": "mmHg" },
+                        { "code": "BP112", "value": "94", "unit": "mmHg" },
+                        { "code": "CH214", "value": "136", "unit": "mg/dL", "judgment": "DISEASED" },
+                        { "code": "CH216", "value": "182" }
+                      ]
+                    },
+                    {
+                      "date": "2025-11-18",
+                      "items": [
+                        { "code": "BP111", "value": "136", "unit": "mmHg" },
+                        { "code": "CH214", "value": "142", "unit": "mg/dL" }
+                      ]
+                    }
+                  ]
+                }
+                """;
+
+        // 키 없으면 401
+        mockMvc.perform(post("/api/v1/results/care-cards")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(post("/api/v1/results/care-cards")
+                        .header(CenterAuthConfig.HEADER_NAME, validKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.centerId").value("demo-a"))
+                .andExpect(jsonPath("$.cards.length()").value(1))
+                .andExpect(jsonPath("$.cards[0].departmentCode").value("CARDIO"))
+                .andExpect(jsonPath("$.cards[0].departmentName").value("순환기내과"))
+                .andExpect(jsonPath("$.cards[0].items.length()").value(2))
+                .andExpect(jsonPath("$.cards[0].items[0].trend.direction").value("UP"))
+                .andExpect(jsonPath("$.cards[0].items[0].trend.delta").value(12))
+                .andExpect(jsonPath("$.ongoingCare.length()").value(1))
+                .andExpect(jsonPath("$.ongoingCare[0].code").value("FASTING_GLUCOSE"))
+                .andExpect(jsonPath("$.needsReview.length()").value(1))
+                .andExpect(jsonPath("$.disclaimer").isNotEmpty());
+        assertThat(CurrentCenter.get()).isEmpty();
+    }
+
+    @Test
     @DisplayName("기존 API(/api/demo/samples)는 센터 키 없이 그대로 200이다")
     void existingDemoSamplesApiWorksWithoutCenterKey() throws Exception {
         mockMvc.perform(get("/api/demo/samples"))

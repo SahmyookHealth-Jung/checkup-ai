@@ -117,6 +117,17 @@ class PublicProfileCenterApiIT {
                         .content(BODY))
                 .andExpect(status().isNotFound());
 
+        // 진료 연계 카드 API도 공개 프로필에서는 키 여부와 무관하게 404
+        mockMvc.perform(post("/api/v1/results/care-cards")
+                        .header(CenterAuthConfig.HEADER_NAME, validKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(BODY))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/results/care-cards")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(BODY))
+                .andExpect(status().isNotFound());
+
         assertThat(CurrentCenter.get()).isEmpty();
     }
 }
