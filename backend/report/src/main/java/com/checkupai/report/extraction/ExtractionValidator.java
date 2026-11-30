@@ -2,6 +2,7 @@ package com.checkupai.report.extraction;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -36,7 +37,7 @@ public class ExtractionValidator {
      * 생리적으로 가능한 넓은 범위. 판정 기준이 아니라 "읽기 오류" 탐지용이다.
      * 예: 공복혈당 1120은 소수점·자릿수를 잘못 읽은 것으로 본다.
      */
-    private static final Map<ItemCode, double[]> PLAUSIBLE = new EnumMap<>(Map.ofEntries(
+    public static final Map<ItemCode, double[]> PLAUSIBLE = Collections.unmodifiableMap(new EnumMap<>(Map.ofEntries(
             Map.entry(ItemCode.HEIGHT, new double[] {100, 230}),
             Map.entry(ItemCode.WEIGHT, new double[] {20, 250}),
             Map.entry(ItemCode.WAIST_CIRCUMFERENCE, new double[] {40, 200}),
@@ -55,7 +56,7 @@ public class ExtractionValidator {
             Map.entry(ItemCode.EGFR, new double[] {1, 200}),
             Map.entry(ItemCode.AST, new double[] {1, 5000}),
             Map.entry(ItemCode.ALT, new double[] {1, 5000}),
-            Map.entry(ItemCode.GAMMA_GTP, new double[] {1, 5000})));
+            Map.entry(ItemCode.GAMMA_GTP, new double[] {1, 5000}))));
 
     /** 수검자 정보 줄. 검사 결과가 아니므로 커버리지 검사에서 뺀다. */
     private static final Pattern META_LINE = Pattern.compile("수검번호|성명|이름|생년월일|검진일|검사일|주민|연락처|주소|※");
@@ -272,10 +273,26 @@ public class ExtractionValidator {
         return SourceText.squash(item.rawName() == null ? "" : item.rawName());
     }
 
+    /** 숫자로 읽히지만 생리적으로 가능한 범위({@link #PLAUSIBLE}) 밖이다 */
+    public static boolean isOutOfRange(ItemCode code, String value) {
+        if (code == null || code.kind() != ItemCode.ValueKind.NUMERIC) {
+            return false;
+        }
+        double[] range = PLAUSIBLE.get(code);
+        if (range == null) {
+            return false;
+        }
+        var parsed = NumericValue.parse(value);
+        if (parsed.isEmpty()) {
+            return false;
+        }
+        double number = parsed.getAsDouble();
+        return number < range[0] || number > range[1];
+    }
+
     /** 숫자로 읽히지만 생리적으로 가능한 범위 밖이다 (implausible의 두 경우 중 하나) */
     private static boolean isOutOfRange(ReportItem item) {
-        return item.code().kind() == ItemCode.ValueKind.NUMERIC && NumericValue.parse(item.value()).isPresent()
-                && PLAUSIBLE.containsKey(item.code());
+        return isOutOfRange(item.code(), item.value());
     }
 
     /** 숫자 항목의 부등호 값(">90"): 남기지만 판정하지 않고, 같은 코드의 읽히는 값에 밀린다 */
