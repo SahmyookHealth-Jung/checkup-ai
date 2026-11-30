@@ -29,13 +29,22 @@ public final class TrendAnalyzer {
                 .sorted(Comparator.comparing(ResultCheckResponse.Exam::date))
                 .toList();
 
+        // 최신 검진의 단위를 기준으로, 같은 단위의 OUT_OF_RANGE(오염값)는 제외하되
+        // 다른 단위(예: mmol/L)로 인해 가능 범위 밖에 걸린 과거 기록은 시계열에 남기고 NON_NUMERIC으로 표시한다
+        String latestUnit = findLatestUnit(chronological, itemCode);
         List<TrendPoint> points = new ArrayList<>();
         for (ResultCheckResponse.Exam exam : chronological) {
             for (ResultCheckResponse.Item item : exam.items()) {
-                if (item.itemCode() == itemCode && item.status() == ItemStatus.MAPPED) {
-                    points.add(new TrendPoint(exam.date(), item.value(), item.unit()));
-                    break;
+                if (item.itemCode() != itemCode) {
+                    continue;
                 }
+                boolean include = item.status() == ItemStatus.MAPPED
+                        || (item.status() == ItemStatus.OUT_OF_RANGE
+                        && latestUnit != null && !unitsCompatible(item.unit(), latestUnit));
+                if (include) {
+                    points.add(new TrendPoint(exam.date(), item.value(), item.unit()));
+                }
+                break;
             }
         }
 
@@ -74,6 +83,17 @@ public final class TrendAnalyzer {
         return new Trend(List.copyOf(points), TrendDirection.NON_NUMERIC, null,
                 "직전(" + prev.date() + ": " + formatValueUnit(prev) + ") → 이번("
                         + latest.date() + ": " + formatValueUnit(latest) + ")");
+    }
+
+    private static String findLatestUnit(List<ResultCheckResponse.Exam> chronological, ItemCode itemCode) {
+        for (int i = chronological.size() - 1; i >= 0; i--) {
+            for (ResultCheckResponse.Item item : chronological.get(i).items()) {
+                if (item.itemCode() == itemCode && item.status() == ItemStatus.MAPPED) {
+                    return item.unit() == null ? "" : item.unit();
+                }
+            }
+        }
+        return null;
     }
 
     private static boolean unitsCompatible(String unitA, String unitB) {

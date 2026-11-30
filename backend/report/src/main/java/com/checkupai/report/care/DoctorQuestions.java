@@ -71,8 +71,8 @@ public class DoctorQuestions {
         }
         List<String> result = new java.util.ArrayList<>();
         for (JsonNode element : node) {
-            if (element.isTextual() && !element.asText().isBlank()) {
-                result.add(element.asText());
+            if (element.isString() && !element.asString().isBlank()) {
+                result.add(element.asString());
             }
         }
         return List.copyOf(result);

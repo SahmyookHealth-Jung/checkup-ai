@@ -57,7 +57,7 @@ class TrendAnalyzerTest {
         List<Exam> exams = List.of(
                 exam("2025-11-18", false,
                         item("UR402", ItemCode.URINE_PROTEIN, "음성", null, ItemStatus.MAPPED),
-                        item("CH214", ItemCode.FASTING_GLUCOSE, "6.5", "mmol/L", ItemStatus.MAPPED),
+                        item("CH214", ItemCode.FASTING_GLUCOSE, "6.5", "mmol/L", ItemStatus.OUT_OF_RANGE),
                         item("CH261", ItemCode.AST, "99999", "U/L", ItemStatus.OUT_OF_RANGE)),
                 exam("2026-11-20", true,
                         item("UR402", ItemCode.URINE_PROTEIN, "양성(1+)", null, ItemStatus.MAPPED),
