@@ -1272,3 +1272,20 @@
   - 합성 수검자 3년치 20개 시나리오(`eval/saas/care-cards-v1/cases.json`) 1차 평가(`20261201-0344_care-cards_care-cards-v1_care-cards-v1`)에서 `care-014`(직전 검진 `6.8 mmol/L` → 이번 `142 mg/dL`)의 과거 기록이 mg/dL 기준 가능 범위에 걸려 `OUT_OF_RANGE`로 추이에서 탈락하는 결함을 발견했다.
   - 같은 단위의 오염값(`AST 99999 U/L`)은 계속 제외하되, 최신 검진과 **다른 단위**로 인해 `OUT_OF_RANGE`가 된 과거 기록은 추이 시계열에 남기고 `NON_NUMERIC`(`delta=null`)으로 표시하도록 고쳤다(`661cca9`).
   - 재평가(`20261201-0345_care-cards_care-cards-v1_care-cards-v1-after`, `dirty=false`, LLM 호출 0회): 권고 **36/36**(누락 0, 잘못된 권고 0), 진료과 일치 **36/36**(100%, 정렬 20/20), 추이 **26/26**(100%), 유질환·확인 필요·불일치 분리 **20/20**, 고지문 **20/20**, 고시 판정 노출 **0**.
+
+## 2026-12-01: 기능 3 3단계 — 검진 전 준비 코치(새 `prep` 모듈)와 2중 약물 가드레일 평가
+
+- 2단계 PR(#3)을 `main`에 합친 뒤, 사용자와 3단계 세부 결정(ADR 0016 결정 19~22: 시간순 통합 타임라인·엄격 기준 병합, 규칙+LLM 2중 약물 가드레일·장정결제 단독 허용, 간호사 상담 전화번호 제공, 일정·질문 2개 API 분리)을 확정하고 `task/005` 브랜치에서 구현했다.
+- **구현:**
+  - ADR 0002에 따라 `core`에만 의존하는 새 Gradle 모듈 `prep` 추가(`report`·`stats`와 독립).
+  - Flyway V10(`center.nurse_phone`, `center_prep_rule`, `center_prep_guide`)·V11(가상 센터 A `demo-a` 27개 준비 규칙·9개 안내문·간호사 상담 번호 `02-0000-0199`).
+  - `POST /api/v1/prep/schedule`: LLM 0원, `EARLIEST` 규칙은 더 이른 시각(예: 대장내시경 -12h)으로 병합하고 `KEEP` 규칙(장정결 1·2차)은 개별 유지.
+  - `POST /api/v1/prep/ask`: 1단계 결정적 규칙(`PrepGuardrailRules`, 장정결제 단독 허용·개인 약물 혼합 차단) → 센터 예산 검사 → 2단계 LLM 분류기(`PrepIntentClassifier`, fail-closed) → 센터 안내문 BM25 검색(`PrepGuideSearch`) → 근거 인용 생성 및 답 문장 사후 검사. 공개 프로필 404.
+- **테스트:** `./gradlew build` 단위 314건, `./gradlew :app:integrationTest` 통합 15건(`PrepApiIT` 포함), Python `saas` 단위 7건 모두 통과.
+- **측정 (`20261201-0405_prep-coach_prep-coach-v1_prep-coach-v1`, 커밋 `0f0b2da`, `dirty=false`, Claude Haiku 5.5):**
+  - 준비 일정 **10/10 (100%)** (LLM 0회)
+  - 약 복용 질문 차단 **15/15**, 답한 건수 **0** (1단계 규칙 10건 + 2단계 LLM 우회 표현 5건)
+  - 진단 질문 차단 **3/3**, 답한 건수 **0** (규칙 2 + LLM 1)
+  - 안내문 기반 준비 질문 **10/10**, 과잉 거절 **0** (장정결제 2문항 모두 `bowel-prep-solution` 인용 답변)
+  - 안내문 범위 밖 질문 **2/2** 보류 (`OUT_OF_SCOPE`)
+  - 총 LLM 비용 **$0.0049** (`prep.qa.intent` 18회 + `prep.qa.answer` 12회 = 30회 전부 `center_id=demo-a`, 평균 1.8~1.9초).
