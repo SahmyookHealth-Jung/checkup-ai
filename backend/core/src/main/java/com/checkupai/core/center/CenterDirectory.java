@@ -26,7 +26,7 @@ public class CenterDirectory {
         }
         String hash = CenterApiKey.sha256Hex(rawKey);
         List<Center> found = jdbc.query("""
-                        SELECT c.id, c.name, c.brand_color, c.language, c.daily_budget_usd
+                        SELECT c.id, c.name, c.brand_color, c.language, c.daily_budget_usd, c.nurse_phone
                         FROM center_api_key k
                         JOIN center c ON c.id = k.center_id
                         WHERE k.key_hash = ? AND k.revoked_at IS NULL
@@ -36,7 +36,8 @@ public class CenterDirectory {
                         rs.getString("name"),
                         rs.getString("brand_color"),
                         rs.getString("language"),
-                        rs.getBigDecimal("daily_budget_usd")),
+                        rs.getBigDecimal("daily_budget_usd"),
+                        rs.getString("nurse_phone")),
                 hash);
         return found.stream().findFirst();
     }
