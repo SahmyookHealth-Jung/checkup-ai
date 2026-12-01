@@ -82,6 +82,7 @@ checkup-ai/
 │   ├── core/                공통 기반: AI 호출 관측·비용, 공통 가드레일, 예외
 │   ├── report/              기능 1: 결과지 추출 + RAG 해설
 │   ├── stats/               기능 2: Text-to-SQL 통계 어시스턴트 (ADR 0013)
+│   ├── prep/                기능 3: 검진 전 준비 코치 (ADR 0016)
 │   └── app/                 실행 모듈: 조립, 설정(application.yml), Flyway 마이그레이션, 최소 화면(정적 HTML, ADR 0007)
 ├── eval/                    Python 평가 스크립트·평가셋 (응답 캐시는 gitignore)
 ├── data/guidelines/         공개 가이드라인 출처 목록 (원문은 raw/에 내려받고 gitignore)
@@ -92,8 +93,8 @@ checkup-ai/
 
 ### 모듈 의존 규칙
 
-- `report → core`, `stats → core`, `app → 전부`.
-- 기능 모듈끼리는 서로 참조하지 않는다(`report ↛ stats`).
+- `report → core`, `stats → core`, `prep → core`, `app → 전부`.
+- 기능 모듈끼리는 서로 참조하지 않는다(`report ↛ stats`, `prep ↛ report`).
 - 기능 모듈과 `core`는 Spring AI **추상화**에만 의존한다(`ChatClient`, `ChatModel`, `EmbeddingModel`, `VectorStore`). 공급자 스타터(Ollama, Anthropic, pgvector)는 `app`만 가진다. 모델 교체는 `application.yml`의 `spring.ai.model.*`로 한다.
 
 ## 코드 규칙
