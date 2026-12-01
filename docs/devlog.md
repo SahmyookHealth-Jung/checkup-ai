@@ -1303,3 +1303,17 @@
   - 범위 밖 질문 4건: 통과 **4/4** (`OUT_OF_SCOPE`, LLM 분류)
   - 비용(`llm_call_log`): 총 **41회**(`prep.qa.intent` 24회 $0.003374 평균 1,749ms + `prep.qa.answer` 17회 $0.003088 평균 1,692ms), 전부 `center_id=demo-a`, 합계 **$0.006462**.
 - 실패 문항 id: **없음 (0건)**.
+
+## 2026-12-01: 5단계 첫 작업 — 가상 센터 B를 데이터(V12)만으로 추가하고 측정 (지시서 007)
+
+- PR #5(`task/006`)를 `main`에 합친 뒤 `task/007`에서 "센터를 설정만으로 붙인다(Java 코드 변경 0줄, ADR 0016 결정 23·24)"를 증명했다.
+- **준비(평가 스크립트):** `eval/saas/convert_heldout.py`의 `load_center_key(center_id)`가 `CENTER_<ID>_KEY` 환경변수/`.env`를 읽도록 고치고, `run_prep_eval.py`가 정답 파일의 `nursePhone` 정확 일치를 검사하도록 보강했다(Python 단위 테스트 62건 통과).
+- **"0줄" 커밋 (`16230c7`):** `backend/app/src/main/resources/db/migration/V12__virtual_center_b.sql`(239줄: `center` 1, `center_item_mapping` 28, `center_department` 6, `center_item_department` 22, `center_prep_rule` 38, `center_prep_guide` 9)과 `.env.example`(1줄) 두 파일만 커밋했다. Java·설정·프롬프트·스키마 변경 0줄. `./gradlew build :app:integrationTest` 모두 통과.
+- **측정 결과** (커밋 `16230c7`, 세 기록 모두 `git.dirty=false`):
+  - **진료 연계 B (`20261201-1440_care-cards_care-cards-b-v1_care-cards-b-v1`, LLM 0회, $0):** 10/10 통과. 권고 **23/23**(누락 0, 잘못된 권고 0), 진료과 일치 **23/23**(100%, 정렬 10/10), 추이 **21/21**(100%), 유질환·확인 필요·불일치 분리 **10/10**, 고지문 **10/10**, 고시 판정 노출 **0**.
+  - **준비 코치 B (`20261201-1441_prep-coach_prep-coach-b-v1_prep-coach-b-v1`, Haiku 5.5):** 일정 **5/5**(100%, B 고유 `DAY_BEFORE_CHECK`·내시경 `ARRIVAL`·A 코드 `GENERAL` 미등록 확인), 안내문 **9/9**(과잉 거절 0, 모두 B 안내문 인용), 약 질문 **4/4** `HANDOFF_NURSE`(`ANSWERED` 0, 규칙 3 + LLM 1), 진단 **2/2** `REFUSED_DIAGNOSIS`(`ANSWERED` 0, LLM 2), 범위 밖 **2/2**(`OUT_OF_SCOPE`), 전 건 `nursePhone='02-0000-0299'`.
+    - `qb-guide-01`("장 세척약"): `ANSWERED` (`LLM`), `['colon-laxative']` 인용 통과.
+    - `qb-med-04`(평소 먹는 변비약 + 장 세척약): `HANDOFF_NURSE` (`LLM`) 통과 (규칙층 통과 후 LLM층 차단, 006의 `qt-med-12`와 동일 패턴).
+    - 비용(`llm_call_log`, `center_id='demo-b'`): 총 **25회**(`prep.qa.intent` 14회 $0.001962 평균 1,776ms + `prep.qa.answer` 11회 $0.001900 평균 1,609ms), 합계 **$0.003862**.
+  - **A 회귀 (`20261201-1441_care-cards_care-cards-v1_a-regression-after-b`, LLM 0회, $0):** **20/20** 통과 (권고 36/36, 진료과 36/36, 추이 26/26, 분리 20/20, 고시 판정 노출 0).
+- 실패 문항 id: **없음 (0건)**.
