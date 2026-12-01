@@ -14,7 +14,7 @@
 
 ## 흐름
 
-1. Claude가 `docs/tasks/NNN-이름.md`를 쓴다(아래 양식). 번호는 001부터 차례로 붙인다.
+1. Claude가 `docs/tasks/NNN-이름.md`를 쓴다(아래 양식). 번호는 001부터 차례로 붙인다. **구현은 지시서 없이 시작하지 않는다.** 2·3단계는 지시서 없이 진행되어 평가셋이 구현과 함께 커밋됐고, 시험 몫을 006에서 따로 채웠다.
 2. 사용자가 Antigravity에 한 줄로 넘긴다: `docs/tasks/NNN-이름.md 수행`
 3. Gemini는 시작 전에 저장소 루트의 `CLAUDE.md`(절대 규칙, 의료 가드레일, 코드 규칙, 모듈 의존 규칙)와 지시서가 가리키는 ADR을 읽는다. **CLAUDE.md의 규칙은 Gemini에게도 똑같이 적용한다.**
 4. Gemini는 끝나면 같은 파일 맨 아래 "보고"를 채우고, 파일을 `docs/tasks/done/`으로 옮긴다. Claude가 쓴 문서(지시서, ADR, 브리프, CLAUDE.md)는 Gemini가 그 작업과 함께 커밋한다.
