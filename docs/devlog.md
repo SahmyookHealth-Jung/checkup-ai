@@ -1321,3 +1321,18 @@
 ## 2026-12-01: 준비 안내문 출처 표시 정정 (지시서 008, V13)
 
 - `V13__prep_source_citation_fix.sql`로 원문 확인된 진정 내시경 운전 금지(S1 규칙 2+2, S2 안내문 1+1)만 식약처 웹진(2024-08)으로 표시하고 미확인 학회·공단 출처(S3 규칙 24+24, 안내문 5+5)를 `가상 센터 운영 기준(공개 출처 미확인, 2026-12-01 조사)`으로 정정했다(`(가상)` 규칙 1+12·안내문 3+3 유지, `./gradlew build`·`:app:integrationTest` 통과).
+
+## 2026-12-01: 5단계 두 번째 작업 — 센터 이름 웹 데모와 공개 데모 준비 (지시서 009)
+
+- `task/008` 위에서 `task/009` 브랜치를 만들고, 같은 화면 코드(`center.html`) 하나로 센터 A(`/c/demo-a`)와 센터 B(`/c/demo-b`)의 브랜드 색·준비 안내문·진료과 카드가 전환되는 데모 전용 웹을 구현했다(ADR 0016 결정 25 보완·28~30).
+- **구현:**
+  - Flyway `V14__center_demo_sample.sql`(`center_demo_sample` 테이블과 A·B 합성 샘플 3쌍 6행) 및 `core.center`(`CenterDemoSample`, `CenterDirectory.findAll/findById/demoSamples/findDemoSample`).
+  - `com.checkupai.app.web`: `CenterWebController`(`GET /api/web/centers`, `GET /api/web/{centerId}/profile`, `POST /api/web/{centerId}/prep/schedule`, `POST /api/web/{centerId}/prep/ask`, `GET /api/web/{centerId}/samples/{sampleKey}/care-cards`)와 `CenterPageController`(`GET /c/{centerId}`). 키 헤더 없이 경로로 `CurrentCenter` 설정·해제, 200자·센터 검사 코드 검증, 호출 전 센터 하루 예산 검사(429).
+  - 정적 화면 `center.html`(센터 고유값 하드코딩 0건, `grep` 출력 없음)과 `index.html`("센터 웹 데모" 동적 목록). `PublicDemoConfig`에 `/api/web/**`·`/c/{centerId}` 허용 추가(`/api/v1/**`는 계속 404), `README.md` 공개 데모 배포 절 갱신(하루 최대 약 $1.00).
+- **테스트·측정:**
+  - `./gradlew build`, `./gradlew :app:integrationTest`(`CenterWebApiIT`, `PublicProfileCenterApiIT` 포함), Python 단위 63건(`saas` 10 + `rag` 53) 모두 통과.
+  - `--web` 샘플 측정(커밋 `f6626da`, `dirty=false`, LLM 0회):
+    - 센터 A (`20261201-1547_care-cards_web-samples-a-v1_web-samples-a-v1`): **3/3** (권고 9/9, 진료과 9/9 정렬 3/3, 추이 9/9, 분리 3/3, 고시 판정 노출 0).
+    - 센터 B (`20261201-1547_care-cards_web-samples-b-v1_web-samples-b-v1`): **3/3** (권고 9/9, 진료과 9/9 정렬 3/3, 추이 9/9, 분리 3/3, 고시 판정 노출 0).
+  - 기본·공개(`SPRING_PROFILES_ACTIVE=public`) 프로필 브라우저 확인: `/c/demo-a`·`/c/demo-b` 3개 섹션, 물 질문("안내문 근거 답변")·혈압약 질문("간호사 상담 연결" + 각 센터 번호), 모바일 375px 가로 스크롤 없음, 공개 프로필 `/api/v1/**` 404 확인.
+  - `docker build -t checkup-ai-demo .` 로컬 빌드 성공(166.5초, 미푸시·미배포).
