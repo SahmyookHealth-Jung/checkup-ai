@@ -1,10 +1,13 @@
 """진료 연계 카드 평가 지표 단위 테스트."""
 from __future__ import annotations
 
+import io
+import json
 import unittest
+from unittest import mock
 
 from saas.build_care_eval_set import build_cases
-from saas.run_care_card_eval import assess_case, summarize_cases
+from saas.run_care_card_eval import assess_case, fetch_case_response, summarize_cases
 
 
 class CareCardEvalTest(unittest.TestCase):
@@ -61,6 +64,25 @@ class CareCardEvalTest(unittest.TestCase):
         summary = summarize_cases([row, bad_row])
         self.assertEqual(summary["referrals"]["missed"], 1)
         self.assertEqual(summary["referrals"]["falseReferrals"], 1)
+
+    def test_fetch_case_response_web_uses_get_without_key(self) -> None:
+        captured = {}
+
+        def fake_urlopen(req, timeout=30):
+            captured["url"] = req.full_url
+            captured["method"] = req.get_method()
+            captured["headers"] = dict(req.header_items())
+            payload = {"sample": {"key": "s1", "label": "샘플 1"}, "cards": [], "ongoingCare": [],
+                       "needsReview": [], "disclaimer": "고지문", "metrics": {"judgmentMismatches": 0}}
+            return io.BytesIO(json.dumps(payload).encode("utf-8"))
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            resp = fetch_case_response("http://localhost:8080", "demo-b", {"id": "s1"}, web=True, key=None)
+
+        self.assertEqual(captured["url"], "http://localhost:8080/api/web/demo-b/samples/s1/care-cards")
+        self.assertEqual(captured["method"], "GET")
+        self.assertNotIn("X-center-key", captured["headers"])
+        self.assertEqual(resp["sample"]["key"], "s1")
 
 
 if __name__ == "__main__":

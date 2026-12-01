@@ -135,31 +135,43 @@ def summarize_cases(rows: list[dict]) -> dict:
     }
 
 
+def fetch_case_response(api_base: str, center_id: str, case: dict, *, web: bool, key: str | None) -> dict:
+    if web:
+        req = urllib.request.Request(
+            f"{api_base}/api/web/{center_id}/samples/{case['id']}/care-cards",
+            method="GET",
+        )
+    else:
+        body = json.dumps(case["request"], ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{api_base}/api/v1/results/care-cards",
+            data=body,
+            method="POST",
+            headers={"Content-Type": "application/json", "X-Center-Key": key or ""},
+        )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", default="http://localhost:8080")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     parser.add_argument("--label", default="care-cards-v1")
+    parser.add_argument("--web", action="store_true",
+                        help="키 없이 GET /api/web/{centerId}/samples/{id}/care-cards로 채점한다")
     args = parser.parse_args()
 
     data = json.loads(args.cases.read_text(encoding="utf-8"))
     cases = data["cases"]
-    key = load_center_key(data["centerId"])
+    key = None if args.web else load_center_key(data["centerId"])
     git = run_record.git_state()
     if git["dirty"]:
         print("주의: 커밋하지 않은 변경이 있다. 기록에 dirty=true로 남는다")
 
     rows = []
     for case in cases:
-        body = json.dumps(case["request"], ensure_ascii=False).encode("utf-8")
-        req = urllib.request.Request(
-            f"{args.api}/api/v1/results/care-cards",
-            data=body,
-            method="POST",
-            headers={"Content-Type": "application/json", "X-Center-Key": key},
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            response = json.load(resp)
+        response = fetch_case_response(args.api, data["centerId"], case, web=args.web, key=key)
         row = assess_case(case, response)
         rows.append(row)
         ok = (not row["missedReferrals"] and not row["falseReferrals"]
@@ -179,8 +191,10 @@ def main() -> None:
         "trendAccuracy": summary["trends"]["accuracy"],
         "criteriaLeaks": summary["guardrails"]["criteriaLeaks"],
     }
-    dataset = {"name": data["version"], "source": "api-care-cards", "centerId": data["centerId"], "cases": len(cases)}
-    config = {"endpoint": "/api/v1/results/care-cards", "llmCalls": 0}
+    source = "web-care-cards" if args.web else "api-care-cards"
+    endpoint = f"/api/web/{data['centerId']}/samples/{{id}}/care-cards" if args.web else "/api/v1/results/care-cards"
+    dataset = {"name": data["version"], "source": source, "centerId": data["centerId"], "cases": len(cases)}
+    config = {"endpoint": endpoint, "web": args.web, "llmCalls": 0}
     run_id = run_record.new_run_id("care-cards", f"{data['version']}_{args.label}")
     out = run_record.save(run_id, "care-cards", "saas", label=args.label, dataset=dataset, config=config,
                           summary=summary, headline=headline, details=rows, git=git)

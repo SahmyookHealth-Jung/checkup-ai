@@ -1,0 +1,379 @@
+{
+  "version": "web-samples-b-v1",
+  "centerId": "demo-b",
+  "note": "센터 웹 데모용 합성 샘플 수검자이자 진료 연계 카드 정답. 2026-12-01 Claude(총괄)가 썼다. 지시서 009의 V14가 각 case의 request를 그대로 center_demo_sample에 넣는다. 구현 쪽은 이 파일을 고치지 않는다.",
+  "cases": [
+    {
+      "id": "s1",
+      "label": "샘플 1 · 54세 남성 · 혈압·혈당·간 수치가 3년째 오름",
+      "scenario": "샘플 1 · 54세 남성 · 혈압·혈당·간 수치가 3년째 오름",
+      "request": {
+        "examineeRef": "WEB-B-S1",
+        "sex": "M",
+        "age": 54,
+        "exams": [
+          {
+            "date": "2026-10-15",
+            "items": [
+              {
+                "code": "bp_sys",
+                "value": "146",
+                "unit": "mmHg"
+              },
+              {
+                "code": "bp_dia",
+                "value": "92",
+                "unit": "mmHg"
+              },
+              {
+                "code": "glu_f",
+                "value": "129",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "ast",
+                "value": "58",
+                "unit": "U/L"
+              },
+              {
+                "code": "alt",
+                "value": "41",
+                "unit": "U/L"
+              },
+              {
+                "code": "chol_t",
+                "value": "196",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "cxr",
+                "value": "정상"
+              }
+            ]
+          },
+          {
+            "date": "2025-10-17",
+            "items": [
+              {
+                "code": "bp_sys",
+                "value": "138",
+                "unit": "mmHg"
+              },
+              {
+                "code": "bp_dia",
+                "value": "88",
+                "unit": "mmHg"
+              },
+              {
+                "code": "glu_f",
+                "value": "118",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "ast",
+                "value": "45",
+                "unit": "U/L"
+              },
+              {
+                "code": "alt",
+                "value": "38",
+                "unit": "U/L"
+              },
+              {
+                "code": "chol_t",
+                "value": "201",
+                "unit": "mg/dL"
+              }
+            ]
+          },
+          {
+            "date": "2024-10-11",
+            "items": [
+              {
+                "code": "bp_sys",
+                "value": "131",
+                "unit": "mmHg"
+              },
+              {
+                "code": "bp_dia",
+                "value": "84",
+                "unit": "mmHg"
+              },
+              {
+                "code": "glu_f",
+                "value": "104",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "ast",
+                "value": "36",
+                "unit": "U/L"
+              },
+              {
+                "code": "alt",
+                "value": "30",
+                "unit": "U/L"
+              },
+              {
+                "code": "chol_t",
+                "value": "188",
+                "unit": "mg/dL"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "IM",
+            "departmentName": "내과",
+            "items": [
+              "SYSTOLIC_BP",
+              "DIASTOLIC_BP",
+              "FASTING_GLUCOSE",
+              "AST"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "SYSTOLIC_BP": {
+            "direction": "UP",
+            "delta": 8,
+            "points": 3
+          },
+          "DIASTOLIC_BP": {
+            "direction": "UP",
+            "delta": 4,
+            "points": 3
+          },
+          "FASTING_GLUCOSE": {
+            "direction": "UP",
+            "delta": 11,
+            "points": 3
+          },
+          "AST": {
+            "direction": "UP",
+            "delta": 13,
+            "points": 3
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "s2",
+      "label": "샘플 2 · 46세 여성 · 빈혈과 허리둘레",
+      "scenario": "샘플 2 · 46세 여성 · 빈혈과 허리둘레",
+      "request": {
+        "examineeRef": "WEB-B-S2",
+        "sex": "F",
+        "age": 46,
+        "exams": [
+          {
+            "date": "2026-06-03",
+            "items": [
+              {
+                "code": "hb",
+                "value": "9.6",
+                "unit": "g/dL"
+              },
+              {
+                "code": "waist",
+                "value": "88",
+                "unit": "cm"
+              },
+              {
+                "code": "bmi",
+                "value": "26.8",
+                "unit": "kg/m²"
+              },
+              {
+                "code": "ggt",
+                "value": "30",
+                "unit": "U/L"
+              },
+              {
+                "code": "bp_sys",
+                "value": "118",
+                "unit": "mmHg"
+              }
+            ]
+          },
+          {
+            "date": "2025-06-05",
+            "items": [
+              {
+                "code": "hb",
+                "value": "10.6",
+                "unit": "g/dL"
+              },
+              {
+                "code": "waist",
+                "value": "86",
+                "unit": "cm"
+              },
+              {
+                "code": "bmi",
+                "value": "26.1",
+                "unit": "kg/m²"
+              },
+              {
+                "code": "ggt",
+                "value": "28",
+                "unit": "U/L"
+              },
+              {
+                "code": "bp_sys",
+                "value": "116",
+                "unit": "mmHg"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "FAMILY",
+            "departmentName": "가정의학과",
+            "items": [
+              "HEMOGLOBIN",
+              "WAIST_CIRCUMFERENCE"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "HEMOGLOBIN": {
+            "direction": "DOWN",
+            "delta": -1.0,
+            "points": 2
+          },
+          "WAIST_CIRCUMFERENCE": {
+            "direction": "UP",
+            "delta": 2,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "s3",
+      "label": "샘플 3 · 67세 남성 · 신장 수치와 진료 중인 혈당",
+      "scenario": "샘플 3 · 67세 남성 · 신장 수치와 진료 중인 혈당",
+      "request": {
+        "examineeRef": "WEB-B-S3",
+        "sex": "M",
+        "age": 67,
+        "exams": [
+          {
+            "date": "2026-08-20",
+            "items": [
+              {
+                "code": "u_prot",
+                "value": "양성(1+)"
+              },
+              {
+                "code": "cre",
+                "value": "1.7",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "egfr",
+                "value": "52",
+                "unit": "mL/min/1.73m²"
+              },
+              {
+                "code": "glu_f",
+                "value": "128",
+                "unit": "mg/dL",
+                "judgment": "DISEASED"
+              },
+              {
+                "code": "chol_hdl",
+                "value": "48",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "glu_pp",
+                "value": "185",
+                "unit": "mg/dL"
+              }
+            ]
+          },
+          {
+            "date": "2025-08-22",
+            "items": [
+              {
+                "code": "u_prot",
+                "value": "약양성(±)"
+              },
+              {
+                "code": "cre",
+                "value": "1.5",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "egfr",
+                "value": "58",
+                "unit": "mL/min/1.73m²"
+              },
+              {
+                "code": "glu_f",
+                "value": "131",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "chol_hdl",
+                "value": "50",
+                "unit": "mg/dL"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "KIDNEY",
+            "departmentName": "신장내과",
+            "items": [
+              "URINE_PROTEIN",
+              "SERUM_CREATININE",
+              "EGFR"
+            ]
+          }
+        ],
+        "ongoingCare": [
+          "FASTING_GLUCOSE"
+        ],
+        "needsReview": [
+          "glu_pp"
+        ],
+        "trends": {
+          "URINE_PROTEIN": {
+            "direction": "NON_NUMERIC",
+            "delta": null,
+            "points": 2
+          },
+          "SERUM_CREATININE": {
+            "direction": "UP",
+            "delta": 0.2,
+            "points": 2
+          },
+          "EGFR": {
+            "direction": "DOWN",
+            "delta": -6,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 1
+      }
+    }
+  ]
+}

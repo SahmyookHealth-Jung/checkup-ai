@@ -31,15 +31,80 @@ public class CenterDirectory {
                         JOIN center c ON c.id = k.center_id
                         WHERE k.key_hash = ? AND k.revoked_at IS NULL
                         """,
-                (rs, rowNum) -> new Center(
-                        rs.getString("id"),
-                        rs.getString("name"),
-                        rs.getString("brand_color"),
-                        rs.getString("language"),
-                        rs.getBigDecimal("daily_budget_usd"),
-                        rs.getString("nurse_phone")),
+                CenterDirectory::mapCenter,
                 hash);
         return found.stream().findFirst();
+    }
+
+    /** 등록된 모든 센터를 {@code id} 순으로 돌려준다. */
+    public List<Center> findAll() {
+        return jdbc.query("""
+                        SELECT id, name, brand_color, language, daily_budget_usd, nurse_phone
+                        FROM center
+                        ORDER BY id
+                        """,
+                CenterDirectory::mapCenter);
+    }
+
+    /** 센터 ID로 센터를 찾는다. */
+    public Optional<Center> findById(String centerId) {
+        if (centerId == null || centerId.isBlank()) {
+            return Optional.empty();
+        }
+        List<Center> found = jdbc.query("""
+                        SELECT id, name, brand_color, language, daily_budget_usd, nurse_phone
+                        FROM center
+                        WHERE id = ?
+                        """,
+                CenterDirectory::mapCenter,
+                centerId);
+        return found.stream().findFirst();
+    }
+
+    /** 센터의 데모 합성 샘플 목록을 {@code display_order} 순으로 돌려준다. */
+    public List<CenterDemoSample> demoSamples(String centerId) {
+        return jdbc.query("""
+                        SELECT sample_key, label, request::text AS request_json, display_order
+                        FROM center_demo_sample
+                        WHERE center_id = ?
+                        ORDER BY display_order, sample_key
+                        """,
+                (rs, rowNum) -> new CenterDemoSample(
+                        rs.getString("sample_key"),
+                        rs.getString("label"),
+                        rs.getString("request_json"),
+                        rs.getInt("display_order")),
+                centerId);
+    }
+
+    /** 센터의 데모 합성 샘플 한 건을 찾는다. */
+    public Optional<CenterDemoSample> findDemoSample(String centerId, String sampleKey) {
+        if (centerId == null || centerId.isBlank() || sampleKey == null || sampleKey.isBlank()) {
+            return Optional.empty();
+        }
+        List<CenterDemoSample> found = jdbc.query("""
+                        SELECT sample_key, label, request::text AS request_json, display_order
+                        FROM center_demo_sample
+                        WHERE center_id = ? AND sample_key = ?
+                        """,
+                (rs, rowNum) -> new CenterDemoSample(
+                        rs.getString("sample_key"),
+                        rs.getString("label"),
+                        rs.getString("request_json"),
+                        rs.getInt("display_order")),
+                centerId,
+                sampleKey);
+        return found.stream().findFirst();
+    }
+
+    private static Center mapCenter(java.sql.ResultSet rs, int rowNum) throws java.sql.SQLException {
+        return new Center(
+                rs.getString("id"),
+                rs.getString("name"),
+                rs.getString("brand_color"),
+                rs.getString("language"),
+                rs.getBigDecimal("daily_budget_usd"),
+                rs.getString("nurse_phone"));
     }
 
     /** 승인(APPROVED)된 매핑만 센터 코드별로 돌려준다. */

@@ -139,6 +139,16 @@ class PublicProfileCenterApiIT {
                         .content("{\"question\":\"커피 마셔도 되나요?\"}"))
                 .andExpect(status().isNotFound());
 
+        // 센터 이름 웹(데모 전용)은 공개 프로필에서 열린다 (ADR 0016 결정 25 보완)
+        mockMvc.perform(get("/api/web/centers"))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/c/demo-a"))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/c/demo-b"))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/c/no-such-center"))
+                .andExpect(status().isNotFound());
+
         assertThat(CurrentCenter.get()).isEmpty();
     }
 }
