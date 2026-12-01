@@ -2,9 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
-from saas.convert_heldout import CRITERIA, convert_expected, map_center_code
+import saas.convert_heldout as convert_heldout
+from saas.convert_heldout import CRITERIA, center_key_env_name, convert_expected, load_center_key, map_center_code
 
 
 class ConvertHeldoutTest(unittest.TestCase):
@@ -65,6 +70,24 @@ class ConvertHeldoutTest(unittest.TestCase):
     def test_unknown_other_name_raises(self) -> None:
         with self.assertRaises(ValueError):
             map_center_code("OTHER", "모르는항목(XYZ)")
+
+    def test_center_key_env_name_and_loading(self) -> None:
+        self.assertEqual(center_key_env_name("demo-a"), "CENTER_DEMO_A_KEY")
+        self.assertEqual(center_key_env_name("demo-b"), "CENTER_DEMO_B_KEY")
+        self.assertEqual(center_key_env_name("seoul-north-1"), "CENTER_SEOUL_NORTH_1_KEY")
+
+        with mock.patch.dict(os.environ, {"CENTER_DEMO_B_KEY": "ck_env_b_val"}, clear=False):
+            self.assertEqual(load_center_key("demo-b"), "ck_env_b_val")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            env_file = Path(tmp) / ".env"
+            env_file.write_text('CENTER_DEMO_B_KEY="ck_dotenv_b_val"\n', encoding="utf-8")
+            with mock.patch.object(convert_heldout, "ROOT", Path(tmp)):
+                with mock.patch.dict(os.environ, {}, clear=True):
+                    self.assertEqual(load_center_key("demo-b"), "ck_dotenv_b_val")
+                    with self.assertRaises(RuntimeError) as ctx:
+                        load_center_key("demo-c")
+                    self.assertIn("CENTER_DEMO_C_KEY", str(ctx.exception))
 
 
 if __name__ == "__main__":

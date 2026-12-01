@@ -144,7 +144,7 @@ def main() -> None:
 
     data = json.loads(args.cases.read_text(encoding="utf-8"))
     cases = data["cases"]
-    key = load_center_key()
+    key = load_center_key(data["centerId"])
     git = run_record.git_state()
     if git["dirty"]:
         print("주의: 커밋하지 않은 변경이 있다. 기록에 dirty=true로 남는다")

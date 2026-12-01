@@ -112,19 +112,25 @@ def convert_expected(expected: dict, dataset: str, doc_id: str, criteria: dict, 
     return payload
 
 
-def load_center_key() -> str:
-    key = os.environ.get("CENTER_DEMO_A_KEY", "").strip()
+def center_key_env_name(center_id: str) -> str:
+    return f"CENTER_{center_id.upper().replace('-', '_')}_KEY"
+
+
+def load_center_key(center_id: str = "demo-a") -> str:
+    env_var = center_key_env_name(center_id)
+    key = os.environ.get(env_var, "").strip()
     if key:
         return key
     env_path = ROOT / ".env"
     if env_path.exists():
+        prefix = f"{env_var}="
         for line in env_path.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
-            if stripped.startswith("CENTER_DEMO_A_KEY="):
+            if stripped.startswith(prefix):
                 val = stripped.split("=", 1)[1].strip().strip('"')
                 if val:
                     return val
-    raise RuntimeError("CENTER_DEMO_A_KEY가 환경변수 또는 .env에 없습니다")
+    raise RuntimeError(f"{env_var}가 환경변수 또는 .env에 없습니다")
 
 
 def verify_with_check_api(out_dir: Path, api_base: str) -> tuple[int, int, int]:

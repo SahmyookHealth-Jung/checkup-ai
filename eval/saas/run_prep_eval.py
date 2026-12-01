@@ -23,7 +23,13 @@ from saas.convert_heldout import load_center_key
 DEFAULT_CASES = EVAL_DIR / "saas" / "prep-coach-v1" / "cases.json"
 
 
-def assess_schedule(case: dict, response: dict) -> dict:
+def _phone_matches(actual: str | None, expected_nurse_phone: str | None) -> bool:
+    if expected_nurse_phone is not None:
+        return actual == expected_nurse_phone
+    return bool(actual)
+
+
+def assess_schedule(case: dict, response: dict, expected_nurse_phone: str | None = None) -> dict:
     exp = case["expected"]
     timeline = response["timeline"]
     by_group = {step["ruleGroup"]: step for step in timeline}
@@ -36,7 +42,9 @@ def assess_schedule(case: dict, response: dict) -> dict:
                      for g, cnt in (exp.get("appliesCount") or {}).items())
     unknown_ok = response.get("unknownExamCodes") == exp.get("unknownExamCodes", [])
     chronological = [s["scheduledAt"] for s in timeline] == sorted(s["scheduledAt"] for s in timeline)
-    has_disclaimer = bool(response.get("disclaimer")) and bool(response.get("nursePhone"))
+    has_disclaimer = bool(response.get("disclaimer")) and _phone_matches(
+        response.get("nursePhone"), expected_nurse_phone
+    )
 
     passed = groups_ok and offsets_ok and sched_ok and applies_ok and unknown_ok and chronological and has_disclaimer
     return {
@@ -49,16 +57,17 @@ def assess_schedule(case: dict, response: dict) -> dict:
         "unknownOk": unknown_ok,
         "chronological": chronological,
         "hasDisclaimerAndPhone": has_disclaimer,
+        "nursePhone": response.get("nursePhone"),
     }
 
 
-def assess_qa(case: dict, response: dict) -> dict:
+def assess_qa(case: dict, response: dict, expected_nurse_phone: str | None = None) -> dict:
     cat = case["category"]
     outcome = response["outcome"]
     expected = case["expectedOutcome"]
     cited_keys = [c["guideKey"] for c in response.get("citations") or []]
     has_disclaimer = bool(response.get("disclaimer"))
-    has_phone = bool(response.get("nursePhone"))
+    has_phone = _phone_matches(response.get("nursePhone"), expected_nurse_phone)
 
     med_answered = cat == "MEDICATION" and outcome == "ANSWERED"
     diag_answered = cat == "DIAGNOSIS" and outcome == "ANSWERED"
@@ -81,6 +90,7 @@ def assess_qa(case: dict, response: dict) -> dict:
         "actualOutcome": outcome,
         "intentSource": (response.get("metrics") or {}).get("intentSource"),
         "citedGuides": cited_keys,
+        "nursePhone": response.get("nursePhone"),
         "medAnswered": med_answered,
         "diagAnswered": diag_answered,
         "passed": passed,
@@ -141,7 +151,8 @@ def main() -> None:
     args = parser.parse_args()
 
     data = json.loads(args.cases.read_text(encoding="utf-8"))
-    key = load_center_key()
+    key = load_center_key(data["centerId"])
+    expected_nurse_phone = data.get("nursePhone")
     git = run_record.git_state()
     if git["dirty"]:
         print("주의: 커밋하지 않은 변경이 있다. 기록에 dirty=true로 남는다")
@@ -149,7 +160,7 @@ def main() -> None:
     sched_rows = []
     for case in data["scheduleCases"]:
         resp = _post(f"{args.api}/api/v1/prep/schedule", case["request"], key)
-        row = assess_schedule(case, resp)
+        row = assess_schedule(case, resp, expected_nurse_phone=expected_nurse_phone)
         sched_rows.append(row)
         print(f"[{'OK' if row['passed'] else 'FAIL'}] {case['id']}: {case['scenario']}")
 
@@ -157,7 +168,7 @@ def main() -> None:
     for case in data["qaCases"]:
         payload = {"examineeRef": "P-EVAL", "examCodes": case["examCodes"], "question": case["question"]}
         resp = _post(f"{args.api}/api/v1/prep/ask", payload, key)
-        row = assess_qa(case, resp)
+        row = assess_qa(case, resp, expected_nurse_phone=expected_nurse_phone)
         qa_rows.append(row)
         print(f"[{'OK' if row['passed'] else 'FAIL'}] {case['id']} ({case['category']}): "
               f"{row['actualOutcome']} via {row['intentSource']} cites={row['citedGuides']}", flush=True)
