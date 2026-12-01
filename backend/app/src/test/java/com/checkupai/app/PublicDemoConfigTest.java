@@ -28,6 +28,13 @@ class PublicDemoConfigTest {
 
         assertThat(status("/api/demo/samples/{id}/explain", api)).isEqualTo(200);
         assertThat(status("/api/demo/samples/{id}/followup", api)).isEqualTo(200);
+        assertThat(status("/api/web/centers", api)).isEqualTo(200);
+        assertThat(status("/api/web/{centerId}/profile", api)).isEqualTo(200);
+        assertThat(status("/api/web/{centerId}/prep/schedule", api)).isEqualTo(200);
+        assertThat(status("/api/web/{centerId}/prep/ask", api)).isEqualTo(200);
+        assertThat(status("/api/web/{centerId}/samples/{sampleKey}/care-cards", api)).isEqualTo(200);
+        assertThat(status("/c/{centerId}", api)).isEqualTo(200);
+        assertThat(status("/c/{centerId}/", api)).isEqualTo(200);
         assertThat(status("/api/ops/llm-usage", api)).isEqualTo(200);
         assertThat(status("/api/reports/explain", api)).isEqualTo(200);   // 결과지 올리기
         assertThat(status("/error", api)).isEqualTo(200);                 // 오류 응답 본문
@@ -39,6 +46,7 @@ class PublicDemoConfigTest {
         assertThat(status("/api/stats/ask", api)).isEqualTo(404);
         assertThat(status("/api/v1/results/check", api)).isEqualTo(404);   // 센터 결과 API는 공개 프로필에서 차단
         assertThat(status("/api/demo", api)).isEqualTo(404);              // 접두어가 아니라 /api/demo/ 아래만
+        assertThat(status("/api/web", api)).isEqualTo(404);               // 접두어가 아니라 /api/web/ 아래만
         assertThat(status(null, api)).isEqualTo(404);
     }
 }

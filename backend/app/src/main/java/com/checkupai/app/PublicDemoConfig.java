@@ -24,8 +24,14 @@ public class PublicDemoConfig implements WebMvcConfigurer, HandlerInterceptor {
     static boolean allowed(String pattern) {
         // /error: 허용한 API의 400·500 응답이 오류 화면 컨트롤러를 거친다. 막으면 모든 오류가 빈 404가 된다
         // /api/reports/explain: 화면의 결과지 올리기 (예산 검사를 거친다, ADR 0015 보완). 예산 검사 없는 /api/reports/extract는 닫아 둔다
-        return pattern != null && (pattern.startsWith("/api/demo/") || pattern.equals("/api/ops/llm-usage")
-                || pattern.equals("/api/reports/explain") || pattern.equals("/error"));
+        // /api/web/**·/c/{centerId}: 센터 이름 웹 데모 (ADR 0016 결정 25 보완). 키 API(/api/v1/**)는 계속 404다
+        return pattern != null && (pattern.startsWith("/api/demo/")
+                || pattern.startsWith("/api/web/")
+                || pattern.equals("/c/{centerId}")
+                || pattern.equals("/c/{centerId}/")
+                || pattern.equals("/api/ops/llm-usage")
+                || pattern.equals("/api/reports/explain")
+                || pattern.equals("/error"));
     }
 
     @Override

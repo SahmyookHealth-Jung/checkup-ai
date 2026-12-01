@@ -68,6 +68,16 @@
   .tech dt { font-size: 12px; font-weight: 600; color: var(--muted); }
   .tech dd { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
   .tech + .foot, main + .foot { margin-top: 0; }
+  .center-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+  .center-demo-card {
+    display: block; border: 1px solid var(--line); border-radius: 10px; padding: 20px;
+    background: var(--bg); text-decoration: none;
+  }
+  .center-demo-card:hover { border-color: var(--text); text-decoration: none; }
+  .center-demo-card .swatch-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .center-demo-card .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .center-demo-card strong { font-size: 17px; color: var(--text); }
+  .center-demo-card span.go { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--text-2); }
   @media (max-width: 820px) {
     .steps { grid-template-columns: 1fr 1fr; } .steps > div::after { display: none; }
     .band .wrap, .posts { grid-template-columns: 1fr; gap: 32px; }
@@ -188,6 +198,15 @@
 
   </section>
 
+  <!-- 센터 웹 데모: /api/web/centers로 센터 링크를 동적으로 그린다 -->
+  <section class="wrap" aria-labelledby="center-web-demo-title">
+    <h2 id="center-web-demo-title">센터 웹 데모</h2>
+    <p class="sub">같은 화면 코드로 센터 설정 데이터만 바꿔 브랜드, 준비 안내문, 진료과 구성이 달라지는 수검자 웹 데모입니다.</p>
+    <div id="centerDemoList" class="center-demo-grid" aria-live="polite">
+      <p class="small">센터 목록을 불러오는 중…</p>
+    </div>
+  </section>
+
   <!-- 성격이 다른 절은 바탕으로 나눈다: 샘플 결과(어두운 띠) · 된 것과 안 된 것(바탕) · 기술 구성(옅은 띠) -->
   <section class="tech">
     <div class="wrap">
@@ -202,5 +221,33 @@
   </section>
 </main>
 <footer class="foot">합성 데이터로 만든 포트폴리오 데모입니다. 이 내용은 의료 진단이 아니며, 정확한 판단은 의료진과 상담하세요.</footer>
+<script>
+(() => {
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  fetch("/api/web/centers")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((centers) => {
+      const box = document.getElementById("centerDemoList");
+      if (!Array.isArray(centers) || centers.length === 0) {
+        box.innerHTML = '<p class="small">표시할 센터가 없습니다.</p>';
+        return;
+      }
+      box.innerHTML = centers.map((c) => `
+        <a class="center-demo-card" href="/c/${encodeURIComponent(c.id)}" style="border-top: 3px solid ${esc(c.brandColor)}">
+          <div class="swatch-row">
+            <span class="swatch" style="background:${esc(c.brandColor)}" aria-hidden="true"></span>
+            <strong>${esc(c.name)}</strong>
+          </div>
+          <div class="small">준비 일정 · 준비 질문 · 샘플 진료 연계 카드</div>
+          <span class="go">센터 화면 열기 →</span>
+        </a>
+      `).join("");
+    })
+    .catch(() => {
+      const box = document.getElementById("centerDemoList");
+      if (box) box.innerHTML = '<p class="small">센터 목록을 불러오지 못했습니다.</p>';
+    });
+})();
+</script>
 </body>
 </html>
