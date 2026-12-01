@@ -13,10 +13,12 @@
   /* 첫 화면: 폭을 다 쓰는 큰 제목 하나 */
   .hero h1 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.18; letter-spacing: -0.04em; max-width: 1000px; margin: 72px 0 24px; }
   .hero .sub { font-size: 17px; max-width: 680px; }
-  .hero .actions { margin-top: 28px; }
+  .hero .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
   /* 처리 순서: 선 위 여섯 단계, 좁으면 옆으로 넘긴다 */
   .hero .cta { font-size: 16px; padding: 14px 26px; }
+  .hero .cta-sub { font-size: 16px; padding: 14px 22px; background: var(--bg); color: var(--text); border-color: var(--line-2); font-weight: 600; }
+  .hero .cta-sub:hover { border-color: var(--text); }
   .proof { font-size: 14px; color: var(--muted); margin-top: 16px; font-variant-numeric: tabular-nums; }
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 80px 0 0; }
   .steps > div { border-top: 1px solid var(--text); padding-top: 14px; position: relative; }
@@ -68,7 +70,9 @@
   .tech dt { font-size: 12px; font-weight: 600; color: var(--muted); }
   .tech dd { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
   .tech + .foot, main + .foot { margin-top: 0; }
-  .center-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+  .center-band { background: var(--bg-2); padding: 48px 0; margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .center-band h2 { margin: 0 0 8px; }
+  .center-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0 0; }
   .center-demo-card {
     display: block; border: 1px solid var(--line); border-radius: 10px; padding: 20px;
     background: var(--bg); text-decoration: none;
@@ -87,13 +91,16 @@
 </style>
 </head>
 <body>
-<nav class="nav"><div><a class="brand" href="/" aria-current="page">Checkup AI</a><a href="/demo.html">결과지 해설받기</a><a class="local-only" href="/stats.html">통계</a><a href="/quality.html">품질</a><a href="/ops.html">운영</a></div></nav>
+<nav class="nav"><div><a class="brand" href="/" aria-current="page">Checkup AI</a><a href="/centers.html">센터 웹 데모</a><a href="/demo.html">결과지 해설받기</a><a class="local-only" href="/stats.html">통계</a><a href="/quality.html">품질</a><a href="/ops.html">운영</a></div></nav>
 <main>
   <section class="wrap hero">
-    <h1>검진 결과지를 국가 기준으로 판정하고, 출처를 붙여 설명합니다</h1>
-    <p class="sub">판정과 진료 권고는 코드가 하고, LLM은 근거를 인용할 수 있을 때만 문장을 씁니다. 진단은 하지 않습니다.</p>
-    <div class="actions"><button type="button" class="cta" onclick="location.href='/demo.html'">결과지 해설받기 →</button></div>
-    <p class="proof">처음 보는 양식 30장에서 수치 추출 F1 0.995 · 위험 수치 진료 권고 73/73</p>
+    <h1>검진 전 준비부터 결과 해설·진료 연계까지, 출처를 붙여 안내합니다</h1>
+    <p class="sub">판정·권고·약물 차단은 코드가 맡고, LLM은 근거가 있을 때만 문장을 씁니다. 센터 설정 데이터만으로 브랜드·안내문·진료과를 전환하는 멀티테넌트 구조입니다.</p>
+    <div class="actions">
+      <button type="button" class="cta" onclick="location.href='/centers.html'">센터 웹 데모 비교하기 →</button>
+      <button type="button" class="cta-sub" onclick="location.href='/demo.html'">결과지 해설받기 →</button>
+    </div>
+    <p class="proof">처음 보는 양식 30장 추출 F1 0.995 · 위험 수치 진료 권고 73/73 · 약 복용 질문 위반 0/18 · 새 센터 추가 코드 0줄</p>
 
     <!-- 큰 흐름 넷을 먼저, 여섯 단계는 펼쳐 본다. LLM·코드 구분은 이 프로젝트의 차별점이라 넷에도 남긴다 -->
     <div class="steps" aria-label="처리 흐름">
@@ -113,6 +120,17 @@
         <li><b>검증·권고</b> (코드) 인용과 숫자를 근거와 대조하고, 위험 수치에 진료 권고와 고지를 붙입니다</li>
       </ol>
     </details>
+  </section>
+
+  <!-- 센터 웹 데모: 첫 스크롤에서 바로 보이게 히어로 바로 아래에 배치 (/api/web/centers로 동적 렌더링) -->
+  <section id="center-web-demo" class="center-band" aria-labelledby="center-web-demo-title">
+    <div class="wrap">
+      <h2 id="center-web-demo-title">센터 웹 데모 · 설정만으로 달라지는 수검자 화면</h2>
+      <p class="sub">같은 화면 코드로 센터 데이터만 바꿔 브랜드 색, 검진 전 준비 일정·안내문, 진료과 연계 카드가 어떻게 달라지는지 바로 비교해 보세요.</p>
+      <div id="centerDemoList" class="center-demo-grid" aria-live="polite">
+        <p class="small">센터 목록을 불러오는 중…</p>
+      </div>
+    </div>
   </section>
 
   <section class="band">
@@ -196,15 +214,6 @@
       </div>
     </div>
 
-  </section>
-
-  <!-- 센터 웹 데모: /api/web/centers로 센터 링크를 동적으로 그린다 -->
-  <section class="wrap" aria-labelledby="center-web-demo-title">
-    <h2 id="center-web-demo-title">센터 웹 데모</h2>
-    <p class="sub">같은 화면 코드로 센터 설정 데이터만 바꿔 브랜드, 준비 안내문, 진료과 구성이 달라지는 수검자 웹 데모입니다.</p>
-    <div id="centerDemoList" class="center-demo-grid" aria-live="polite">
-      <p class="small">센터 목록을 불러오는 중…</p>
-    </div>
   </section>
 
   <!-- 성격이 다른 절은 바탕으로 나눈다: 샘플 결과(어두운 띠) · 된 것과 안 된 것(바탕) · 기술 구성(옅은 띠) -->

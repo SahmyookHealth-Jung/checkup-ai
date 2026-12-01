@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>센터 웹 데모 · Checkup AI</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+  .intro-item { background: var(--bg-2); border-radius: 8px; padding: 16px 18px; }
+  .intro-item .k { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+  .intro-item p { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
+
+  .center-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 16px 0 32px; }
+  .center-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: var(--bg);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .center-card .head { display: flex; align-items: center; gap: 10px; }
+  .center-card .swatch { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .center-card h2 { margin: 0; font-size: 21px; }
+  .center-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0 0; font-size: 14px; }
+  .center-card dt { color: var(--muted); }
+  .center-card dd { margin: 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .center-card .open-btn {
+    display: inline-block; text-align: center; text-decoration: none;
+    color: #ffffff; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600;
+  }
+  .center-card .open-btn:hover { opacity: 0.9; text-decoration: none; }
+
+  .note-box { border-left: 3px solid var(--line-2); padding: 8px 14px; color: var(--text-2); font-size: 14px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<nav class="nav"><div><a class="brand" href="/">Checkup AI</a><a href="/centers.html" aria-current="page">센터 웹 데모</a><a href="/demo.html">결과지 해설받기</a><a class="local-only" href="/stats.html">통계</a><a href="/quality.html">품질</a><a href="/ops.html">운영</a></div></nav>
+<main>
+  <h1>센터 웹 데모</h1>
+  <p class="sub">같은 화면 코드와 서버 엔진에 센터별 설정 데이터만 바꿔 붙였습니다. 아래 가상 센터들을 나란히 열어 브랜드, 검진 전 준비 안내, 진료과 묶음이 어떻게 달라지는지 직접 비교해 보세요.</p>
+
+  <div class="intro-grid" aria-label="비교해 볼 세 가지">
+    <div class="intro-item">
+      <span class="k">POINT 1 · 코드 변경 0줄</span>
+      <h3>브랜드·일정·안내문 전환</h3>
+      <p>화면 파일 하나가 센터 설정(이름·색·검사별 준비 규칙·안내문)을 읽어 자동으로 바뀝니다.</p>
+    </div>
+    <div class="intro-item">
+      <span class="k">POINT 2 · 약물 2중 가드레일</span>
+      <h3>약 질문은 간호사 연결</h3>
+      <p>혈압약·당뇨약 등 복용 약 질문은 답하지 않고 해당 센터의 간호사 상담 번호로 넘깁니다.</p>
+    </div>
+    <div class="intro-item">
+      <span class="k">POINT 3 · 센터별 진료과 표</span>
+      <h3>같은 수치, 다른 진료과 카드</h3>
+      <p>같은 가상 수검자 샘플도 센터 진료과 구성에 따라 다른 카드 묶음과 전화번호로 안내됩니다.</p>
+    </div>
+  </div>
+
+  <div id="centerGrid" class="center-grid" aria-live="polite">
+    <p class="small">가상 센터 목록을 불러오는 중…</p>
+  </div>
+
+  <div class="note-box">
+    실제 제휴 병원이 아닌 <strong>합성 데이터 기반 가상 센터</strong>입니다. 센터 시스템 연동용 키 API(<code>/api/v1/**</code>)는 공개 데모 보안상 닫아 두고(404), 같은 백엔드 엔진을 키 없이 체험할 수 있도록 이 웹 데모를 열었습니다.
+  </div>
+</main>
+<footer class="foot">합성 데이터로 만든 가상 센터 데모입니다. 이 내용은 의료 진단이 아니며, 정확한 판단은 의료진과 상담하세요.</footer>
+<script>
+(() => {
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  async function loadCenters() {
+    const grid = document.getElementById("centerGrid");
+    try {
+      const resp = await fetch("/api/web/centers");
+      if (!resp.ok) throw new Error(resp.status);
+      const centers = await resp.json();
+      if (!Array.isArray(centers) || centers.length === 0) {
+        grid.innerHTML = '<p class="small">등록된 센터가 없습니다.</p>';
+        return;
+      }
+      const profiles = await Promise.all(
+        centers.map((c) =>
+          fetch(`/api/web/${encodeURIComponent(c.id)}/profile`)
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+        )
+      );
+      grid.innerHTML = centers.map((c, i) => {
+        const p = profiles[i];
+        const examCount = p && Array.isArray(p.exams) ? `${p.exams.length}개 검사` : "-";
+        const sampleCount = p && Array.isArray(p.samples) ? `${p.samples.length}명 (비교 쌍)` : "-";
+        const phone = p && p.nursePhone ? p.nursePhone : "-";
+        return `
+          <article class="center-card" style="border-top: 4px solid ${esc(c.brandColor)}">
+            <div>
+              <div class="head">
+                <span class="swatch" style="background:${esc(c.brandColor)}" aria-hidden="true"></span>
+                <h2>${esc(c.name)}</h2>
+              </div>
+              <dl>
+                <dt>간호사 상담</dt><dd>${esc(phone)}</dd>
+                <dt>준비 규칙 검사</dt><dd>${esc(examCount)}</dd>
+                <dt>합성 샘플 수검자</dt><dd>${esc(sampleCount)}</dd>
+              </dl>
+            </div>
+            <a class="open-btn" href="/c/${encodeURIComponent(c.id)}" style="background:${esc(c.brandColor)}">이 센터 화면 열기 →</a>
+          </article>
+        `;
+      }).join("");
+    } catch (_) {
+      grid.innerHTML = '<div class="warn" role="alert">센터 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+    }
+  }
+
+  loadCenters();
+})();
+</script>
+</body>
+</html>
