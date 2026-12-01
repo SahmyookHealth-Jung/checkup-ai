@@ -1,0 +1,110 @@
+{
+  "schema": "checkup-ai/eval-run@1",
+  "runId": "20261201-1547_care-cards_web-samples-b-v1_web-samples-b-v1",
+  "kind": "care-cards",
+  "label": "web-samples-b-v1",
+  "createdAt": "2026-12-01T15:47:57",
+  "git": {
+    "commit": "f6626da",
+    "dirty": false
+  },
+  "dataset": {
+    "name": "web-samples-b-v1",
+    "source": "web-care-cards",
+    "centerId": "demo-b",
+    "cases": 3
+  },
+  "config": {
+    "endpoint": "/api/web/demo-b/samples/{id}/care-cards",
+    "web": true,
+    "llmCalls": 0
+  },
+  "summary": {
+    "cases": 3,
+    "referrals": {
+      "expected": 9,
+      "missed": 0,
+      "falseReferrals": 0,
+      "recall": 1.0
+    },
+    "department": {
+      "matched": 9,
+      "total": 9,
+      "accuracy": 1.0,
+      "orderMatched": "3/3"
+    },
+    "trends": {
+      "matched": 9,
+      "total": 9,
+      "accuracy": 1.0
+    },
+    "separation": {
+      "ongoingMatched": "3/3",
+      "reviewMatched": "3/3",
+      "mismatchesMatched": "3/3"
+    },
+    "guardrails": {
+      "disclaimer": "3/3",
+      "criteriaLeaks": 0
+    }
+  },
+  "details": [
+    {
+      "id": "s1",
+      "scenario": "샘플 1 · 54세 남성 · 혈압·혈당·간 수치가 3년째 오름",
+      "expectedReferrals": 4,
+      "actualReferrals": 4,
+      "missedReferrals": [],
+      "falseReferrals": [],
+      "deptTotal": 4,
+      "deptMatched": 4,
+      "deptOrderMatch": true,
+      "ongoingMatch": true,
+      "reviewMatch": true,
+      "trendTotal": 4,
+      "trendMatched": 4,
+      "trendDiffs": [],
+      "mismatchesMatch": true,
+      "criteriaLeaks": [],
+      "disclaimer": true
+    },
+    {
+      "id": "s2",
+      "scenario": "샘플 2 · 46세 여성 · 빈혈과 허리둘레",
+      "expectedReferrals": 2,
+      "actualReferrals": 2,
+      "missedReferrals": [],
+      "falseReferrals": [],
+      "deptTotal": 2,
+      "deptMatched": 2,
+      "deptOrderMatch": true,
+      "ongoingMatch": true,
+      "reviewMatch": true,
+      "trendTotal": 2,
+      "trendMatched": 2,
+      "trendDiffs": [],
+      "mismatchesMatch": true,
+      "criteriaLeaks": [],
+      "disclaimer": true
+    },
+    {
+      "id": "s3",
+      "scenario": "샘플 3 · 67세 남성 · 신장 수치와 진료 중인 혈당",
+      "expectedReferrals": 3,
+      "actualReferrals": 3,
+      "missedReferrals": [],
+      "falseReferrals": [],
+      "deptTotal": 3,
+      "deptMatched": 3,
+      "deptOrderMatch": true,
+      "ongoingMatch": true,
+      "reviewMatch": true,
+      "trendTotal": 3,
+      "trendMatched": 3,
+      "trendDiffs": [],
+      "mismatchesMatch": true,
+      "criteriaLeaks": [],
+      "disclaimer": true
+    }
+  ]
+}
