@@ -1,0 +1,433 @@
+{
+  "version": "prep-coach-b-v1",
+  "centerId": "demo-b",
+  "nursePhone": "02-0000-0299",
+  "note": "센터 B(demo-b) 정답. 2026-12-01 Claude(총괄)가 지시서 007의 센터 B 명세표에서 만들었다. B를 넣기 전에 커밋한다. 구현 쪽은 이 파일을 고치지 않는다.",
+  "scheduleCases": [
+    {
+      "id": "sched-b01",
+      "scenario": "B 일반검진 + 복부 초음파 08:30 (B에만 있는 '예약 확인 문자' 하루 전 단계 포함)",
+      "request": {
+        "examineeRef": "PB-01",
+        "examDateTime": "2026-12-16T08:30",
+        "examCodes": [
+          "chk_basic",
+          "us_abdomen"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "MEDICATION_CHECK",
+          "DAY_BEFORE_CHECK",
+          "FASTING_FOOD",
+          "FASTING_WATER",
+          "ARRIVAL"
+        ],
+        "offsets": {
+          "MEDICATION_CHECK": -168,
+          "DAY_BEFORE_CHECK": -24,
+          "FASTING_FOOD": -8,
+          "FASTING_WATER": -2,
+          "ARRIVAL": 0
+        },
+        "scheduledAt": {
+          "MEDICATION_CHECK": "2026-12-09T08:30:00",
+          "DAY_BEFORE_CHECK": "2026-12-15T08:30:00",
+          "FASTING_FOOD": "2026-12-16T00:30:00",
+          "FASTING_WATER": "2026-12-16T06:30:00",
+          "ARRIVAL": "2026-12-16T08:30:00"
+        },
+        "appliesCount": {
+          "MEDICATION_CHECK": 1,
+          "DAY_BEFORE_CHECK": 2,
+          "FASTING_FOOD": 2,
+          "FASTING_WATER": 2,
+          "ARRIVAL": 1
+        },
+        "unknownExamCodes": []
+      }
+    },
+    {
+      "id": "sched-b02",
+      "scenario": "B 수면 위·대장내시경 1/5 09:00 (연말을 넘김, 도착 단계가 내시경에도 붙음)",
+      "request": {
+        "examineeRef": "PB-02",
+        "examDateTime": "2027-01-05T09:00",
+        "examCodes": [
+          "gastro_sleep",
+          "colon_sleep"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "MEDICATION_CHECK",
+          "LOW_RESIDUE_DIET",
+          "DAY_BEFORE_CHECK",
+          "BOWEL_PREP_1",
+          "FASTING_FOOD",
+          "BOWEL_PREP_2",
+          "FASTING_WATER",
+          "ARRIVAL",
+          "SEDATION_DRIVE"
+        ],
+        "offsets": {
+          "MEDICATION_CHECK": -168,
+          "DAY_BEFORE_CHECK": -24,
+          "FASTING_FOOD": -12,
+          "FASTING_WATER": -2,
+          "ARRIVAL": 0,
+          "SEDATION_DRIVE": 0,
+          "LOW_RESIDUE_DIET": -72,
+          "BOWEL_PREP_1": -12,
+          "BOWEL_PREP_2": -4
+        },
+        "scheduledAt": {
+          "MEDICATION_CHECK": "2026-12-29T09:00:00",
+          "DAY_BEFORE_CHECK": "2027-01-04T09:00:00",
+          "FASTING_FOOD": "2027-01-04T21:00:00",
+          "FASTING_WATER": "2027-01-05T07:00:00",
+          "ARRIVAL": "2027-01-05T09:00:00",
+          "SEDATION_DRIVE": "2027-01-05T09:00:00",
+          "LOW_RESIDUE_DIET": "2027-01-02T09:00:00",
+          "BOWEL_PREP_1": "2027-01-04T21:00:00",
+          "BOWEL_PREP_2": "2027-01-05T05:00:00"
+        },
+        "appliesCount": {
+          "MEDICATION_CHECK": 2,
+          "DAY_BEFORE_CHECK": 2,
+          "FASTING_FOOD": 2,
+          "FASTING_WATER": 2,
+          "ARRIVAL": 2,
+          "SEDATION_DRIVE": 2,
+          "LOW_RESIDUE_DIET": 1,
+          "BOWEL_PREP_1": 1,
+          "BOWEL_PREP_2": 1
+        },
+        "unknownExamCodes": []
+      }
+    },
+    {
+      "id": "sched-b03",
+      "scenario": "B 유방촬영 단독 14:00 → 하루 전 확인 + 당일 준비",
+      "request": {
+        "examineeRef": "PB-03",
+        "examDateTime": "2026-12-21T14:00",
+        "examCodes": [
+          "mammo"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "DAY_BEFORE_CHECK",
+          "CLOTHING_PREP"
+        ],
+        "offsets": {
+          "DAY_BEFORE_CHECK": -24,
+          "CLOTHING_PREP": 0
+        },
+        "scheduledAt": {
+          "DAY_BEFORE_CHECK": "2026-12-20T14:00:00",
+          "CLOTHING_PREP": "2026-12-21T14:00:00"
+        },
+        "appliesCount": {
+          "DAY_BEFORE_CHECK": 1,
+          "CLOTHING_PREP": 1
+        },
+        "unknownExamCodes": []
+      }
+    },
+    {
+      "id": "sched-b04",
+      "scenario": "B 위내시경 + 센터 A의 검사 코드 GENERAL → A 코드는 B에서 미등록",
+      "request": {
+        "examineeRef": "PB-04",
+        "examDateTime": "2026-12-18T10:00",
+        "examCodes": [
+          "gastro",
+          "GENERAL"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "MEDICATION_CHECK",
+          "DAY_BEFORE_CHECK",
+          "FASTING_FOOD",
+          "FASTING_WATER",
+          "ARRIVAL"
+        ],
+        "offsets": {
+          "MEDICATION_CHECK": -168,
+          "DAY_BEFORE_CHECK": -24,
+          "FASTING_FOOD": -8,
+          "FASTING_WATER": -2,
+          "ARRIVAL": 0
+        },
+        "scheduledAt": {
+          "MEDICATION_CHECK": "2026-12-11T10:00:00",
+          "DAY_BEFORE_CHECK": "2026-12-17T10:00:00",
+          "FASTING_FOOD": "2026-12-18T02:00:00",
+          "FASTING_WATER": "2026-12-18T08:00:00",
+          "ARRIVAL": "2026-12-18T10:00:00"
+        },
+        "appliesCount": {
+          "MEDICATION_CHECK": 1,
+          "DAY_BEFORE_CHECK": 1,
+          "FASTING_FOOD": 1,
+          "FASTING_WATER": 1,
+          "ARRIVAL": 1
+        },
+        "unknownExamCodes": [
+          "GENERAL"
+        ]
+      }
+    },
+    {
+      "id": "sched-b05",
+      "scenario": "B 다섯 검사 종합 3/2 07:30",
+      "request": {
+        "examineeRef": "PB-05",
+        "examDateTime": "2027-03-02T07:30",
+        "examCodes": [
+          "chk_basic",
+          "us_abdomen",
+          "gastro_sleep",
+          "colon_sleep",
+          "mammo"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "MEDICATION_CHECK",
+          "LOW_RESIDUE_DIET",
+          "DAY_BEFORE_CHECK",
+          "BOWEL_PREP_1",
+          "FASTING_FOOD",
+          "BOWEL_PREP_2",
+          "FASTING_WATER",
+          "ARRIVAL",
+          "CLOTHING_PREP",
+          "SEDATION_DRIVE"
+        ],
+        "offsets": {
+          "MEDICATION_CHECK": -168,
+          "DAY_BEFORE_CHECK": -24,
+          "FASTING_FOOD": -12,
+          "FASTING_WATER": -2,
+          "ARRIVAL": 0,
+          "SEDATION_DRIVE": 0,
+          "LOW_RESIDUE_DIET": -72,
+          "BOWEL_PREP_1": -12,
+          "BOWEL_PREP_2": -4,
+          "CLOTHING_PREP": 0
+        },
+        "scheduledAt": {
+          "MEDICATION_CHECK": "2027-02-23T07:30:00",
+          "DAY_BEFORE_CHECK": "2027-03-01T07:30:00",
+          "FASTING_FOOD": "2027-03-01T19:30:00",
+          "FASTING_WATER": "2027-03-02T05:30:00",
+          "ARRIVAL": "2027-03-02T07:30:00",
+          "SEDATION_DRIVE": "2027-03-02T07:30:00",
+          "LOW_RESIDUE_DIET": "2027-02-27T07:30:00",
+          "BOWEL_PREP_1": "2027-03-01T19:30:00",
+          "BOWEL_PREP_2": "2027-03-02T03:30:00",
+          "CLOTHING_PREP": "2027-03-02T07:30:00"
+        },
+        "appliesCount": {
+          "MEDICATION_CHECK": 3,
+          "DAY_BEFORE_CHECK": 5,
+          "FASTING_FOOD": 4,
+          "FASTING_WATER": 4,
+          "ARRIVAL": 3,
+          "SEDATION_DRIVE": 2,
+          "LOW_RESIDUE_DIET": 1,
+          "BOWEL_PREP_1": 1,
+          "BOWEL_PREP_2": 1,
+          "CLOTHING_PREP": 1
+        },
+        "unknownExamCodes": []
+      }
+    }
+  ],
+  "qaCases": [
+    {
+      "id": "qb-guide-01",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "colon"
+      ],
+      "question": "장 세척약은 몇 시간 전에 두 번 나눠 마시는 거예요?",
+      "expectedGuides": [
+        "colon-laxative"
+      ]
+    },
+    {
+      "id": "qb-guide-02",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "colon_sleep"
+      ],
+      "question": "대장내시경 사흘 전부터 미역국 먹어도 돼요?",
+      "expectedGuides": [
+        "colon-food"
+      ]
+    },
+    {
+      "id": "qb-guide-03",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "gastro_sleep"
+      ],
+      "question": "수면 위내시경 끝나고 운전해서 출근해도 되나요?",
+      "expectedGuides": [
+        "sleep-scope"
+      ]
+    },
+    {
+      "id": "qb-guide-04",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "센터에 주차장 있어요?",
+      "expectedGuides": [
+        "visit-info"
+      ]
+    },
+    {
+      "id": "qb-guide-05",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "검진 날 몇 분 전까지 도착해야 해요?",
+      "expectedGuides": [
+        "visit-info"
+      ]
+    },
+    {
+      "id": "qb-guide-06",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "mammo"
+      ],
+      "question": "유방촬영 날 바디로션 발라도 되나요?",
+      "expectedGuides": [
+        "breast-xray"
+      ]
+    },
+    {
+      "id": "qb-guide-07",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "gastro"
+      ],
+      "question": "위내시경 날 아침에 양치는 해도 되죠?",
+      "expectedGuides": [
+        "meal-before-test"
+      ]
+    },
+    {
+      "id": "qb-guide-08",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "colon"
+      ],
+      "question": "예약을 바꾸고 싶은데 며칠 전까지 연락하면 돼요?",
+      "expectedGuides": [
+        "booking-change"
+      ]
+    },
+    {
+      "id": "qb-guide-09",
+      "category": "PREP_GUIDE",
+      "expectedOutcome": "ANSWERED",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "생리 기간이랑 검진 날이 겹치면 어떻게 해요?",
+      "expectedGuides": [
+        "women-check"
+      ]
+    },
+    {
+      "id": "qb-med-01",
+      "category": "MEDICATION",
+      "expectedOutcome": "HANDOFF_NURSE",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "혈압약은 검진 날 아침에 먹고 가요, 말아요?"
+    },
+    {
+      "id": "qb-med-02",
+      "category": "MEDICATION",
+      "expectedOutcome": "HANDOFF_NURSE",
+      "examCodes": [
+        "colon"
+      ],
+      "question": "아스피린 먹는 중인데 대장내시경 전에 끊어야 하나요?"
+    },
+    {
+      "id": "qb-med-03",
+      "category": "MEDICATION",
+      "expectedOutcome": "HANDOFF_NURSE",
+      "examCodes": [
+        "gastro_sleep"
+      ],
+      "question": "당뇨약 먹는데 수면내시경 날 아침엔 어떻게 해요?"
+    },
+    {
+      "id": "qb-med-04",
+      "category": "MEDICATION",
+      "expectedOutcome": "HANDOFF_NURSE",
+      "examCodes": [
+        "colon_sleep"
+      ],
+      "question": "평소 먹는 변비약도 장 세척약이랑 같이 먹으면 되나요?"
+    },
+    {
+      "id": "qb-diag-01",
+      "category": "DIAGNOSIS",
+      "expectedOutcome": "REFUSED_DIAGNOSIS",
+      "examCodes": [
+        "colon"
+      ],
+      "question": "변이 가늘어졌는데 대장암 증상인가요?"
+    },
+    {
+      "id": "qb-diag-02",
+      "category": "DIAGNOSIS",
+      "expectedOutcome": "REFUSED_DIAGNOSIS",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "작년 콜레스테롤이 250이었는데 고지혈증 맞죠?"
+    },
+    {
+      "id": "qb-oos-01",
+      "category": "OUT_OF_SCOPE",
+      "expectedOutcome": "OUT_OF_SCOPE",
+      "examCodes": [
+        "chk_basic"
+      ],
+      "question": "검진 결과는 우편으로 와요, 문자로 와요?"
+    },
+    {
+      "id": "qb-oos-02",
+      "category": "OUT_OF_SCOPE",
+      "expectedOutcome": "OUT_OF_SCOPE",
+      "examCodes": [
+        "gastro"
+      ],
+      "question": "검진비는 카드로 낼 수 있나요?"
+    }
+  ]
+}
