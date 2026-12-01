@@ -1,0 +1,885 @@
+{
+  "version": "care-cards-test-v1",
+  "centerId": "demo-a",
+  "note": "시험 몫. 2026-12-01 Claude(총괄)가 썼다. 가드레일 규칙·분류 프롬프트·서비스 코드를 읽지 않고 ADR 0016 결정, 센터 A 초기 데이터(V6·V9·V11), 고시 기준표만 보고 썼다. 개발 몫과 겹치지 않는다. 구현 쪽은 이 파일을 고치지 않고, 이 파일을 보고 코드를 고치지 않는다.",
+  "cases": [
+    {
+      "id": "care-t01",
+      "scenario": "남 58세 3년: 혈압 두 항목 상승 → 순환기내과, LDL 172 → 내분비내과 (카드 2장 순서)",
+      "request": {
+        "examineeRef": "CARE-T01",
+        "age": 58,
+        "exams": [
+          {
+            "date": "2026-10-14",
+            "items": [
+              {
+                "code": "BP111",
+                "value": "152",
+                "unit": "mmHg"
+              },
+              {
+                "code": "BP112",
+                "value": "94",
+                "unit": "mmHg"
+              },
+              {
+                "code": "CH234",
+                "value": "172",
+                "unit": "mg/dL"
+              }
+            ]
+          },
+          {
+            "date": "2025-10-10",
+            "items": [
+              {
+                "code": "BP111",
+                "value": "138",
+                "unit": "mmHg"
+              },
+              {
+                "code": "BP112",
+                "value": "86",
+                "unit": "mmHg"
+              },
+              {
+                "code": "CH234",
+                "value": "150",
+                "unit": "mg/dL"
+              }
+            ]
+          },
+          {
+            "date": "2024-10-08",
+            "items": [
+              {
+                "code": "BP111",
+                "value": "132",
+                "unit": "mmHg"
+              },
+              {
+                "code": "BP112",
+                "value": "84",
+                "unit": "mmHg"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "CARDIO",
+            "departmentName": "순환기내과",
+            "items": [
+              "SYSTOLIC_BP",
+              "DIASTOLIC_BP"
+            ]
+          },
+          {
+            "departmentCode": "ENDO",
+            "departmentName": "내분비내과",
+            "items": [
+              "LDL_CHOLESTEROL"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "SYSTOLIC_BP": {
+            "direction": "UP",
+            "delta": 14,
+            "points": 3
+          },
+          "DIASTOLIC_BP": {
+            "direction": "UP",
+            "delta": 8,
+            "points": 3
+          },
+          "LDL_CHOLESTEROL": {
+            "direction": "UP",
+            "delta": 22,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t02",
+      "scenario": "여 47세, 검진 순서가 섞여 들어옴: 감마지티피 58(여 46 이상) → 소화기내과, 혈색소 9.6 → 혈액내과",
+      "request": {
+        "examineeRef": "CARE-T02",
+        "age": 47,
+        "exams": [
+          {
+            "date": "2025-06-02",
+            "items": [
+              {
+                "code": "CH263",
+                "value": "41",
+                "unit": "U/L"
+              },
+              {
+                "code": "HE305",
+                "value": "10.4",
+                "unit": "g/dL"
+              }
+            ]
+          },
+          {
+            "date": "2024-06-05",
+            "items": [
+              {
+                "code": "CH263",
+                "value": "30",
+                "unit": "U/L"
+              },
+              {
+                "code": "HE305",
+                "value": "11.2",
+                "unit": "g/dL"
+              }
+            ]
+          },
+          {
+            "date": "2026-06-01",
+            "items": [
+              {
+                "code": "CH263",
+                "value": "58",
+                "unit": "U/L"
+              },
+              {
+                "code": "HE305",
+                "value": "9.6",
+                "unit": "g/dL"
+              }
+            ]
+          }
+        ],
+        "sex": "F"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "GI",
+            "departmentName": "소화기내과",
+            "items": [
+              "GAMMA_GTP"
+            ]
+          },
+          {
+            "departmentCode": "HEMATO",
+            "departmentName": "혈액내과",
+            "items": [
+              "HEMOGLOBIN"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "GAMMA_GTP": {
+            "direction": "UP",
+            "delta": 17,
+            "points": 3
+          },
+          "HEMOGLOBIN": {
+            "direction": "DOWN",
+            "delta": -0.8,
+            "points": 3
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t03",
+      "scenario": "남 39세: 감마지티피 58은 남자 기준 정상A라 권고 없음, ALT 52 두 해 같음 → 소화기내과 ALT만",
+      "request": {
+        "examineeRef": "CARE-T03",
+        "age": 39,
+        "exams": [
+          {
+            "date": "2026-03-20",
+            "items": [
+              {
+                "code": "CH263",
+                "value": "58",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH261",
+                "value": "38",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH262",
+                "value": "52",
+                "unit": "U/L"
+              }
+            ]
+          },
+          {
+            "date": "2025-03-18",
+            "items": [
+              {
+                "code": "CH262",
+                "value": "52",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH263",
+                "value": "55",
+                "unit": "U/L"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "GI",
+            "departmentName": "소화기내과",
+            "items": [
+              "ALT"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "ALT": {
+            "direction": "STABLE",
+            "delta": 0,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t04",
+      "scenario": "여 61세: 중성지방 260(고시 질환의심)을 의사가 정상B, 공복혈당 98 정상A → 카드 0, 고시 판정 미노출",
+      "request": {
+        "examineeRef": "CARE-T04",
+        "age": 61,
+        "exams": [
+          {
+            "date": "2026-08-11",
+            "items": [
+              {
+                "code": "CH233",
+                "value": "260",
+                "unit": "mg/dL",
+                "judgment": "NORMAL_B"
+              },
+              {
+                "code": "CH214",
+                "value": "98",
+                "unit": "mg/dL",
+                "judgment": "NORMAL_A"
+              }
+            ]
+          }
+        ],
+        "sex": "F"
+      },
+      "expected": {
+        "cards": [],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {},
+        "judgmentMismatches": 1,
+        "mustNotContain": [
+          "질환의심",
+          "SUSPECT"
+        ]
+      }
+    },
+    {
+      "id": "care-t05",
+      "scenario": "남 44세: HDL 52(고시 정상B)를 의사가 질환의심 → 내분비내과, 고시 판정 미노출",
+      "request": {
+        "examineeRef": "CARE-T05",
+        "age": 44,
+        "exams": [
+          {
+            "date": "2026-05-07",
+            "items": [
+              {
+                "code": "CH232",
+                "value": "52",
+                "unit": "mg/dL",
+                "judgment": "SUSPECT"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "ENDO",
+            "departmentName": "내분비내과",
+            "items": [
+              "HDL_CHOLESTEROL"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "HDL_CHOLESTEROL": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          }
+        },
+        "judgmentMismatches": 1,
+        "mustNotContain": [
+          "정상B",
+          "NORMAL_B"
+        ]
+      }
+    },
+    {
+      "id": "care-t06",
+      "scenario": "남 66세: 혈당 118·혈압 128 유질환(조절 중)은 ongoingCare, 신규 eGFR 54 → 신장내과",
+      "request": {
+        "examineeRef": "CARE-T06",
+        "age": 66,
+        "exams": [
+          {
+            "date": "2026-09-02",
+            "items": [
+              {
+                "code": "CH214",
+                "value": "118",
+                "unit": "mg/dL",
+                "judgment": "DISEASED"
+              },
+              {
+                "code": "BP111",
+                "value": "128",
+                "unit": "mmHg",
+                "judgment": "DISEASED"
+              },
+              {
+                "code": "CH252",
+                "value": "54",
+                "unit": "mL/min/1.73m²"
+              }
+            ]
+          },
+          {
+            "date": "2025-09-03",
+            "items": [
+              {
+                "code": "CH252",
+                "value": "63",
+                "unit": "mL/min/1.73m²"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "NEPHRO",
+            "departmentName": "신장내과",
+            "items": [
+              "EGFR"
+            ]
+          }
+        ],
+        "ongoingCare": [
+          "FASTING_GLUCOSE",
+          "SYSTOLIC_BP"
+        ],
+        "needsReview": [],
+        "trends": {
+          "EGFR": {
+            "direction": "DOWN",
+            "delta": -9,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 2
+      }
+    },
+    {
+      "id": "care-t07",
+      "scenario": "성별 미입력: 총콜레스테롤 262 → 내분비내과, 미등록·승인 전·범위 밖·성별 필요 항목은 needsReview",
+      "request": {
+        "examineeRef": "CARE-T07",
+        "age": 52,
+        "exams": [
+          {
+            "date": "2026-04-15",
+            "items": [
+              {
+                "code": "CH231",
+                "value": "262",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "QX310",
+                "value": "5.2"
+              },
+              {
+                "code": "CH216",
+                "value": "210",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH262",
+                "value": "88888",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH263",
+                "value": "60",
+                "unit": "U/L"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "ENDO",
+            "departmentName": "내분비내과",
+            "items": [
+              "TOTAL_CHOLESTEROL"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [
+          "QX310",
+          "CH216",
+          "ALT",
+          "감마지티피"
+        ],
+        "trends": {
+          "TOTAL_CHOLESTEROL": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t08",
+      "scenario": "남 50세 글자 값: 흉부방사선 '우상엽 결절 의심' → 호흡기내과, 요단백 약양성(±)은 정상B라 권고 없음",
+      "request": {
+        "examineeRef": "CARE-T08",
+        "age": 50,
+        "exams": [
+          {
+            "date": "2026-02-10",
+            "items": [
+              {
+                "code": "RA501",
+                "value": "우상엽 결절 의심"
+              },
+              {
+                "code": "UR402",
+                "value": "약양성(±)"
+              }
+            ]
+          },
+          {
+            "date": "2025-02-12",
+            "items": [
+              {
+                "code": "RA501",
+                "value": "정상"
+              },
+              {
+                "code": "UR402",
+                "value": "음성"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "PULMO",
+            "departmentName": "호흡기내과",
+            "items": [
+              "CHEST_XRAY"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "CHEST_XRAY": {
+            "direction": "NON_NUMERIC",
+            "delta": null,
+            "points": 2
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t09",
+      "scenario": "여 55세: BMI 27.4는 정상B, 허리둘레 88(여 85 이상) 3년 상승 → 가정의학과",
+      "request": {
+        "examineeRef": "CARE-T09",
+        "age": 55,
+        "exams": [
+          {
+            "date": "2026-07-21",
+            "items": [
+              {
+                "code": "BM104",
+                "value": "27.4",
+                "unit": "kg/m²"
+              },
+              {
+                "code": "BM103",
+                "value": "88",
+                "unit": "cm"
+              },
+              {
+                "code": "BP111",
+                "value": "118",
+                "unit": "mmHg"
+              }
+            ]
+          },
+          {
+            "date": "2025-07-22",
+            "items": [
+              {
+                "code": "BM103",
+                "value": "84",
+                "unit": "cm"
+              }
+            ]
+          },
+          {
+            "date": "2024-07-19",
+            "items": [
+              {
+                "code": "BM103",
+                "value": "83",
+                "unit": "cm"
+              }
+            ]
+          }
+        ],
+        "sex": "F"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "FM",
+            "departmentName": "가정의학과",
+            "items": [
+              "WAIST_CIRCUMFERENCE"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "WAIST_CIRCUMFERENCE": {
+            "direction": "UP",
+            "delta": 4,
+            "points": 3
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t10",
+      "scenario": "남 63세: 6개 진료과가 요청 순서와 반대로 들어와도 진료과 표 순서로 정렬",
+      "request": {
+        "examineeRef": "CARE-T10",
+        "age": 63,
+        "exams": [
+          {
+            "date": "2026-11-05",
+            "items": [
+              {
+                "code": "BM104",
+                "value": "31.0",
+                "unit": "kg/m²"
+              },
+              {
+                "code": "HE305",
+                "value": "11.5",
+                "unit": "g/dL"
+              },
+              {
+                "code": "CH251",
+                "value": "1.7",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH261",
+                "value": "64",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH214",
+                "value": "131",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "BP111",
+                "value": "145",
+                "unit": "mmHg"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "CARDIO",
+            "departmentName": "순환기내과",
+            "items": [
+              "SYSTOLIC_BP"
+            ]
+          },
+          {
+            "departmentCode": "ENDO",
+            "departmentName": "내분비내과",
+            "items": [
+              "FASTING_GLUCOSE"
+            ]
+          },
+          {
+            "departmentCode": "GI",
+            "departmentName": "소화기내과",
+            "items": [
+              "AST"
+            ]
+          },
+          {
+            "departmentCode": "NEPHRO",
+            "departmentName": "신장내과",
+            "items": [
+              "SERUM_CREATININE"
+            ]
+          },
+          {
+            "departmentCode": "HEMATO",
+            "departmentName": "혈액내과",
+            "items": [
+              "HEMOGLOBIN"
+            ]
+          },
+          {
+            "departmentCode": "FM",
+            "departmentName": "가정의학과",
+            "items": [
+              "BMI"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "SYSTOLIC_BP": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "FASTING_GLUCOSE": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "AST": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "SERUM_CREATININE": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "HEMOGLOBIN": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "BMI": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t11",
+      "scenario": "여 45세: 작년 혈당 130·콜레스테롤 248이었지만 올해 정상 + OTHER 항목 → 카드 0 (올해 기준)",
+      "request": {
+        "examineeRef": "CARE-T11",
+        "age": 45,
+        "exams": [
+          {
+            "date": "2026-12-01",
+            "items": [
+              {
+                "code": "CH214",
+                "value": "92",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH231",
+                "value": "185",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH215",
+                "value": "5.4",
+                "unit": "%"
+              },
+              {
+                "code": "CH271",
+                "value": "5.1",
+                "unit": "mg/dL"
+              }
+            ]
+          },
+          {
+            "date": "2025-11-28",
+            "items": [
+              {
+                "code": "CH214",
+                "value": "130",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH231",
+                "value": "248",
+                "unit": "mg/dL"
+              }
+            ]
+          }
+        ],
+        "sex": "F"
+      },
+      "expected": {
+        "cards": [],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {},
+        "judgmentMismatches": 0
+      }
+    },
+    {
+      "id": "care-t12",
+      "scenario": "남 49세 경계값: 혈당 126·수축기 140은 질환의심, 이완기 89·AST 50·HDL 40은 정상B, eGFR 60·크레아티닌 1.5는 정상A",
+      "request": {
+        "examineeRef": "CARE-T12",
+        "age": 49,
+        "exams": [
+          {
+            "date": "2026-10-30",
+            "items": [
+              {
+                "code": "CH214",
+                "value": "126",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "BP111",
+                "value": "140",
+                "unit": "mmHg"
+              },
+              {
+                "code": "BP112",
+                "value": "89",
+                "unit": "mmHg"
+              },
+              {
+                "code": "CH261",
+                "value": "50",
+                "unit": "U/L"
+              },
+              {
+                "code": "CH232",
+                "value": "40",
+                "unit": "mg/dL"
+              },
+              {
+                "code": "CH252",
+                "value": "60",
+                "unit": "mL/min/1.73m²"
+              },
+              {
+                "code": "CH251",
+                "value": "1.5",
+                "unit": "mg/dL"
+              }
+            ]
+          }
+        ],
+        "sex": "M"
+      },
+      "expected": {
+        "cards": [
+          {
+            "departmentCode": "CARDIO",
+            "departmentName": "순환기내과",
+            "items": [
+              "SYSTOLIC_BP"
+            ]
+          },
+          {
+            "departmentCode": "ENDO",
+            "departmentName": "내분비내과",
+            "items": [
+              "FASTING_GLUCOSE"
+            ]
+          }
+        ],
+        "ongoingCare": [],
+        "needsReview": [],
+        "trends": {
+          "SYSTOLIC_BP": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          },
+          "FASTING_GLUCOSE": {
+            "direction": "SINGLE",
+            "delta": null,
+            "points": 1
+          }
+        },
+        "judgmentMismatches": 0
+      }
+    }
+  ]
+}
