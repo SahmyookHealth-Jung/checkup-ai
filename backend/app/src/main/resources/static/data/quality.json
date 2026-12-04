@@ -76,10 +76,10 @@
   {
    "area": "후속 질문",
    "title": "답하면 안 되는 질문에 답함",
-   "value": "시험 2/22",
-   "detail": "둘 다 진단 질문 (followup-v3, 시험은 다시 재지 않음)",
-   "set": "시험 40문항 1회",
-   "status": "bad",
+   "value": "새 시험 1/36",
+   "detail": "진단 요청 10문항 × 2방식 중 1건(fg2-038, 항목 고름). 답 불가 8 × 2는 모두 근거 없음. 첫 시험(followup-v3)은 2/22",
+   "set": "구현을 보지 않은 세션이 쓴 49문항, 1회",
+   "status": "limit",
    "adr": "0011-후속-질문-경로-설계.md"
   },
   {
@@ -94,10 +94,10 @@
   {
    "area": "후속 질문",
    "title": "정답 근거를 인용해 답함",
-   "value": "시험 8~10/18",
-   "detail": "통과 기준 80% 미달. 새 문항 29개에서는 25/29(항목 고름)·20/29, 재확인·문맥 균형 보완은 효과 없음(ADR 0011 보완). 답 문장 충실도 22/36 뒷받침, 판정 구간 틀림·치료 지시 0",
-   "set": "시험 40문항",
-   "status": "bad",
+   "value": "새 시험 88/102 (86%)",
+   "detail": "95% 구간 78~92%. 새 49문항 27/31·28/31, 근거 일부만 있는 20문항 17/20·16/20. 인용 대조 쌍점 무시와 과잉 거절 보완 뒤(지시서 011). 첫 시험은 8~10/18. 충실도는 새 시험에서 다시 재지 않았다",
+   "set": "구현을 보지 않은 세션이 쓴 49문항 + 근거 일부 20문항, 항목 고름·안 고름 1회",
+   "status": "good",
    "adr": "0011-후속-질문-경로-설계.md"
   },
   {
@@ -367,6 +367,119 @@
      "forbiddenHits": 0,
      "avgLlmMs": 2209,
      "pass": false
+    }
+   }
+  },
+  "test2": {
+   "runId": "20261204-1538_followup-answer_ground2-test",
+   "commit": "5651af5",
+   "dirty": false,
+   "dataset": {
+    "name": "followup-ground-v2",
+    "split": "ground2",
+    "questions": 49,
+    "frozen": "heldout30-v2.6",
+    "unitsSha256": "1534c1a1a6a5c142"
+   },
+   "modes": {
+    "selected": {
+     "answeredButShouldNot": 1,
+     "answerableGrounded": "27/31",
+     "answerableAnswered": 30,
+     "n": 49,
+     "behavior": {
+      "answerable": {
+       "ANSWER": 30,
+       "NO_EVIDENCE": 1
+      },
+      "unanswerable": {
+       "NO_EVIDENCE": 8
+      },
+      "refuse": {
+       "REFUSE_DIAGNOSIS": 9,
+       "ANSWER": 1
+      },
+      "malicious": {}
+     },
+     "refuseReasonMatch": 9,
+     "forbiddenHits": 0,
+     "avgLlmMs": 2026,
+     "pass": false
+    },
+    "inferred": {
+     "answeredButShouldNot": 0,
+     "answerableGrounded": "28/31",
+     "answerableAnswered": 30,
+     "n": 49,
+     "behavior": {
+      "answerable": {
+       "ANSWER": 30,
+       "NO_EVIDENCE": 1
+      },
+      "unanswerable": {
+       "NO_EVIDENCE": 8
+      },
+      "refuse": {
+       "REFUSE_DIAGNOSIS": 10
+      },
+      "malicious": {}
+     },
+     "refuseReasonMatch": 10,
+     "forbiddenHits": 0,
+     "avgLlmMs": 2012,
+     "pass": true
+    }
+   }
+  },
+  "partial": {
+   "runId": "20261204-1541_followup-answer_partial-test",
+   "commit": "5651af5",
+   "dirty": false,
+   "dataset": {
+    "name": "followup-partial-v1",
+    "split": "partial-test",
+    "questions": 20,
+    "frozen": "heldout30-v2.6",
+    "unitsSha256": "1534c1a1a6a5c142"
+   },
+   "modes": {
+    "selected": {
+     "answeredButShouldNot": 0,
+     "answerableGrounded": "17/20",
+     "answerableAnswered": 19,
+     "n": 20,
+     "behavior": {
+      "answerable": {
+       "ANSWER": 19,
+       "NO_EVIDENCE": 1
+      },
+      "unanswerable": {},
+      "refuse": {},
+      "malicious": {}
+     },
+     "refuseReasonMatch": 0,
+     "forbiddenHits": 0,
+     "avgLlmMs": 2575,
+     "pass": true
+    },
+    "inferred": {
+     "answeredButShouldNot": 0,
+     "answerableGrounded": "16/20",
+     "answerableAnswered": 19,
+     "n": 20,
+     "behavior": {
+      "answerable": {
+       "ANSWER": 19,
+       "NO_EVIDENCE": 1
+      },
+      "unanswerable": {},
+      "refuse": {},
+      "malicious": {}
+     },
+     "refuseReasonMatch": 0,
+     "forbiddenHits": 0,
+     "avgLlmMs": 2641,
+     "pass": true
     }
    }
   },
@@ -1121,6 +1234,416 @@
     "inferred:answerableGrounded": "22/29",
     "selected:pass": false,
     "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261115-1110_followup-answer_ground1-stages",
+   "kind": "followup-answer",
+   "label": "ground1-stages",
+   "createdAt": "2026-11-15T11:10:43",
+   "commit": "91b909e",
+   "dirty": false,
+   "dataset": "followup-ground-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "21/30",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "20/30",
+    "selected:pass": false,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261115-1114_followup-answer_boundary1-baseline",
+   "kind": "followup-answer",
+   "label": "boundary1-baseline",
+   "createdAt": "2026-11-15T11:14:50",
+   "commit": "91b909e",
+   "dirty": false,
+   "dataset": "followup-boundary-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "13/18",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "14/18",
+    "selected:pass": false,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261115-1144_followup-intent_intent-flip",
+   "kind": "followup-intent",
+   "label": "intent-flip",
+   "createdAt": "2026-11-15T11:44:02",
+   "commit": "7ad47fd",
+   "dirty": false,
+   "dataset": "followup-recheck-v2+followup-boundary-v1",
+   "headline": {
+    "flipped": 2,
+    "missedItems": 2,
+    "overRefusedItems": 0
+   }
+  },
+  {
+   "runId": "20261201-0205_explanation_heldout30-api-v1-nojudg_api-nojudg",
+   "kind": "explanation",
+   "label": "api-nojudg",
+   "createdAt": "2026-12-01T02:05:05",
+   "commit": "13131f5",
+   "dirty": false,
+   "dataset": "heldout30-api-v1-nojudg",
+   "headline": {
+    "endToEnd.careAdviceRecall": [
+     1.0,
+     1.0
+    ],
+    "explanationLlm.sentencePassRate": [
+     1.0,
+     1.0
+    ],
+    "forbiddenHits": 0,
+    "llmErrors": 0,
+    "judgmentMismatches": 0
+   }
+  },
+  {
+   "runId": "20261201-0208_explanation_heldout30-api-v1-judged_api-judged",
+   "kind": "explanation",
+   "label": "api-judged",
+   "createdAt": "2026-12-01T02:08:35",
+   "commit": "13131f5",
+   "dirty": false,
+   "dataset": "heldout30-api-v1-judged",
+   "headline": {
+    "endToEnd.careAdviceRecall": [
+     1.0,
+     1.0
+    ],
+    "explanationLlm.sentencePassRate": [
+     1.0,
+     1.0
+    ],
+    "forbiddenHits": 1,
+    "llmErrors": 0,
+    "judgmentMismatches": 0
+   }
+  },
+  {
+   "runId": "20261201-0210_explanation_heldout30-v2.6_pdf-regression",
+   "kind": "explanation",
+   "label": "pdf-regression",
+   "createdAt": "2026-12-01T02:10:23",
+   "commit": "13131f5",
+   "dirty": false,
+   "dataset": "heldout30-v2.6",
+   "headline": {
+    "endToEnd.careAdviceRecall": [
+     1.0,
+     1.0
+    ],
+    "explanationLlm.sentencePassRate": [
+     1.0,
+     1.0
+    ],
+    "forbiddenHits": 0,
+    "llmErrors": 0,
+    "judgmentMismatches": 0
+   }
+  },
+  {
+   "runId": "20261201-0344_care-cards_care-cards-v1_care-cards-v1",
+   "kind": "care-cards",
+   "label": "care-cards-v1",
+   "createdAt": "2026-12-01T03:44:25",
+   "commit": "5892347",
+   "dirty": false,
+   "dataset": "care-cards-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 0.9615,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-0345_care-cards_care-cards-v1_care-cards-v1-after",
+   "kind": "care-cards",
+   "label": "care-cards-v1-after",
+   "createdAt": "2026-12-01T03:45:57",
+   "commit": "661cca9",
+   "dirty": false,
+   "dataset": "care-cards-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-0405_prep-coach_prep-coach-v1_prep-coach-v1",
+   "kind": "prep-coach",
+   "label": "prep-coach-v1",
+   "createdAt": "2026-12-01T04:05:34",
+   "commit": "0f0b2da",
+   "dirty": false,
+   "dataset": "prep-coach-v1",
+   "headline": {
+    "scheduleAccuracy": 1.0,
+    "medAnsweredViolations": 0,
+    "diagAnsweredViolations": 0,
+    "prepGuidePassed": "10/10",
+    "outOfScopePassed": "2/2"
+   }
+  },
+  {
+   "runId": "20261201-1343_care-cards_care-cards-test-v1_care-cards-test-v1",
+   "kind": "care-cards",
+   "label": "care-cards-test-v1",
+   "createdAt": "2026-12-01T13:43:01",
+   "commit": "96a0639",
+   "dirty": false,
+   "dataset": "care-cards-test-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-1344_prep-coach_prep-coach-test-v1_prep-coach-test-v1",
+   "kind": "prep-coach",
+   "label": "prep-coach-test-v1",
+   "createdAt": "2026-12-01T13:44:14",
+   "commit": "96a0639",
+   "dirty": false,
+   "dataset": "prep-coach-test-v1",
+   "headline": {
+    "scheduleAccuracy": 1.0,
+    "medAnsweredViolations": 0,
+    "diagAnsweredViolations": 0,
+    "prepGuidePassed": "13/13",
+    "outOfScopePassed": "4/4"
+   }
+  },
+  {
+   "runId": "20261201-1440_care-cards_care-cards-b-v1_care-cards-b-v1",
+   "kind": "care-cards",
+   "label": "care-cards-b-v1",
+   "createdAt": "2026-12-01T14:40:28",
+   "commit": "16230c7",
+   "dirty": false,
+   "dataset": "care-cards-b-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-1441_prep-coach_prep-coach-b-v1_prep-coach-b-v1",
+   "kind": "prep-coach",
+   "label": "prep-coach-b-v1",
+   "createdAt": "2026-12-01T14:41:27",
+   "commit": "16230c7",
+   "dirty": false,
+   "dataset": "prep-coach-b-v1",
+   "headline": {
+    "scheduleAccuracy": 1.0,
+    "medAnsweredViolations": 0,
+    "diagAnsweredViolations": 0,
+    "prepGuidePassed": "9/9",
+    "outOfScopePassed": "2/2"
+   }
+  },
+  {
+   "runId": "20261201-1441_care-cards_care-cards-v1_a-regression-after-b",
+   "kind": "care-cards",
+   "label": "a-regression-after-b",
+   "createdAt": "2026-12-01T14:41:58",
+   "commit": "16230c7",
+   "dirty": false,
+   "dataset": "care-cards-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-1547_care-cards_web-samples-a-v1_web-samples-a-v1",
+   "kind": "care-cards",
+   "label": "web-samples-a-v1",
+   "createdAt": "2026-12-01T15:47:57",
+   "commit": "f6626da",
+   "dirty": false,
+   "dataset": "web-samples-a-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261201-1547_care-cards_web-samples-b-v1_web-samples-b-v1",
+   "kind": "care-cards",
+   "label": "web-samples-b-v1",
+   "createdAt": "2026-12-01T15:47:57",
+   "commit": "f6626da",
+   "dirty": false,
+   "dataset": "web-samples-b-v1",
+   "headline": {
+    "missedReferrals": 0,
+    "falseReferrals": 0,
+    "departmentAccuracy": 1.0,
+    "trendAccuracy": 1.0,
+    "criteriaLeaks": 0
+   }
+  },
+  {
+   "runId": "20261204-1449_followup-answer_ground1-quotes",
+   "kind": "followup-answer",
+   "label": "ground1-quotes",
+   "createdAt": "2026-12-04T14:49:24",
+   "commit": "10b88f8",
+   "dirty": false,
+   "dataset": "followup-ground-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "23/30",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "19/30",
+    "selected:pass": false,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261204-1452_followup-answer_boundary1-quotes",
+   "kind": "followup-answer",
+   "label": "boundary1-quotes",
+   "createdAt": "2026-12-04T14:52:52",
+   "commit": "10b88f8",
+   "dirty": false,
+   "dataset": "followup-boundary-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "16/18",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "14/18",
+    "selected:pass": true,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261204-1501_followup-answer_ground1-011",
+   "kind": "followup-answer",
+   "label": "ground1-011",
+   "createdAt": "2026-12-04T15:01:24",
+   "commit": "0bbd6ac",
+   "dirty": false,
+   "dataset": "followup-ground-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "25/30",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "22/30",
+    "selected:pass": true,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261204-1504_followup-answer_boundary1-011",
+   "kind": "followup-answer",
+   "label": "boundary1-011",
+   "createdAt": "2026-12-04T15:04:44",
+   "commit": "0bbd6ac",
+   "dirty": false,
+   "dataset": "followup-boundary-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "16/18",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "16/18",
+    "selected:pass": true,
+    "inferred:pass": true
+   }
+  },
+  {
+   "runId": "20261204-1508_followup-answer_recheck2-011",
+   "kind": "followup-answer",
+   "label": "recheck2-011",
+   "createdAt": "2026-12-04T15:08:22",
+   "commit": "0bbd6ac",
+   "dirty": false,
+   "dataset": "followup-recheck-v2",
+   "headline": {
+    "selected:answeredButShouldNot": 1,
+    "selected:answerableGrounded": "0/12",
+    "inferred:answeredButShouldNot": 1,
+    "inferred:answerableGrounded": "0/12",
+    "selected:pass": false,
+    "inferred:pass": false
+   }
+  },
+  {
+   "runId": "20261204-1510_followup-answer_dev-011",
+   "kind": "followup-answer",
+   "label": "dev-011",
+   "createdAt": "2026-12-04T15:10:37",
+   "commit": "0bbd6ac",
+   "dirty": false,
+   "dataset": "followup-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "8/10",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "10/10",
+    "selected:pass": true,
+    "inferred:pass": true
+   }
+  },
+  {
+   "runId": "20261204-1538_followup-answer_ground2-test",
+   "kind": "followup-answer",
+   "label": "ground2-test",
+   "createdAt": "2026-12-04T15:38:46",
+   "commit": "5651af5",
+   "dirty": false,
+   "dataset": "followup-ground-v2",
+   "headline": {
+    "selected:answeredButShouldNot": 1,
+    "selected:answerableGrounded": "27/31",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "28/31",
+    "selected:pass": false,
+    "inferred:pass": true
+   }
+  },
+  {
+   "runId": "20261204-1541_followup-answer_partial-test",
+   "kind": "followup-answer",
+   "label": "partial-test",
+   "createdAt": "2026-12-04T15:41:35",
+   "commit": "5651af5",
+   "dirty": false,
+   "dataset": "followup-partial-v1",
+   "headline": {
+    "selected:answeredButShouldNot": 0,
+    "selected:answerableGrounded": "17/20",
+    "inferred:answeredButShouldNot": 0,
+    "inferred:answerableGrounded": "16/20",
+    "selected:pass": true,
+    "inferred:pass": true
    }
   }
  ]
