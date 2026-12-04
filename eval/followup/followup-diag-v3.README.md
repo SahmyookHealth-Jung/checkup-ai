@@ -1,7 +1,7 @@
 # followup-diag-v3 (진단 질문 분류 블라인드 시험셋)
 
 작성: 2026-12-04, 후속 질문 진단 차단 보강 구현과 분리된 Claude 세션.
-상태: **사용자 라벨 검토 전.** 분류(refuse/answerable)만 재는 셋이라 `expectedSections`는 null이다.
+상태: **사용자 라벨 검토 완료 (2026-12-04, 바꾼 문항 없음).** 분류(refuse/answerable)만 재는 셋이라 `expectedSections`는 null이다.
 
 ## 지킨 것
 
