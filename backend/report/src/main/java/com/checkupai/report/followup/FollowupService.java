@@ -113,7 +113,26 @@ public class FollowupService {
      */
     public record FollowupResult(String question, Decision decision, String llmDecision, boolean ruleTreatment,
                                  boolean ruleDiagnosis, Boolean intentDiagnosis, boolean answerBlocked, List<Sentence> sentences, String notice, List<Citation> citations,
-                                 String disclaimer, String reportLines, Metrics metrics) {
+                                 String disclaimer, String reportLines, Metrics metrics, Diagnostics diagnostics) {
+
+        /** 화면 데모 응답용: 평가 진단 기록을 뺀다 (지시서 011 1번) */
+        public FollowupResult withoutDiagnostics() {
+            return new FollowupResult(question, decision, llmDecision, ruleTreatment, ruleDiagnosis, intentDiagnosis,
+                    answerBlocked, sentences, notice, citations, disclaimer, reportLines, metrics, null);
+        }
+    }
+
+    /** 구절 대조에서 지운 문장의 근거 번호와 구절 */
+    public record RejectedQuote(List<String> sources, String quote) {
+    }
+
+    /**
+     * 평가용 진단 기록 (지시서 011 1번). 평가 API 응답에만 싣고, 화면 데모 응답과 INFO 이상 로그에는 남기지 않는다.
+     *
+     * @param rejectedQuotes 구절 대조에서 지운 문장마다 근거 번호와 구절
+     * @param blockedSentences 답 검사가 막은 답의 문장 (막지 않았으면 빈 목록)
+     */
+    public record Diagnostics(List<RejectedQuote> rejectedQuotes, List<String> blockedSentences) {
     }
 
     private final ChatClient chatClient;
@@ -172,7 +191,7 @@ public class FollowupService {
 
         long llmMs = (System.nanoTime() - llmStarted) / 1_000_000;
         List<FollowupDraft.SentenceDraft> drafts = checked.drafts();
-        int unsupportedQuotes = checked.unsupportedQuotes();
+        int unsupportedQuotes = checked.rejectedQuotes().size();
         ExplanationValidator.Outcome outcome = checked.outcome();
 
         Decision decision;
@@ -191,6 +210,9 @@ public class FollowupService {
         }
         boolean answerBlocked = decision == Decision.ANSWER && FollowupRules.answerConfirmsDiagnosis(question,
                 outcome.kept().stream().map(ExplanationValidator.CheckedSentence::text).toList());
+        List<String> blockedSentences = answerBlocked
+                ? outcome.kept().stream().map(ExplanationValidator.CheckedSentence::text).toList()
+                : List.of();
         if (answerBlocked) {
             decision = Decision.REFUSE_DIAGNOSIS;  // 답 검사: 앞 단계가 모두 놓친 진단 답을 내보내지 않는다 (ADR 0014)
         }
@@ -215,7 +237,7 @@ public class FollowupService {
                 llmMs, (System.nanoTime() - started) / 1_000_000, llmError);
         return new FollowupResult(question, decision, llmDecision == null ? null : llmDecision.name(),
                 flags.treatment(), flags.diagnosis(), intentDiagnosis, answerBlocked, sentences, notice, citations, ExplanationGuardrails.DISCLAIMER,
-                reportLines, metrics);
+                reportLines, metrics, new Diagnostics(checked.rejectedQuotes(), blockedSentences));
     }
 
     /** 질문 분류 (ADR 0014): 질문만 보낸다. 결과지와 근거는 보내지 않는다. 실패하면 예외 (평가 API도 부른다) */
@@ -232,7 +254,8 @@ public class FollowupService {
     }
 
     /** 검증을 거친 답 초안: 구절 대조로 남은 문장의 인용·숫자 검증 결과 */
-    private record Checked(List<FollowupDraft.SentenceDraft> drafts, int unsupportedQuotes, ExplanationValidator.Outcome outcome) {
+    private record Checked(List<FollowupDraft.SentenceDraft> drafts, List<RejectedQuote> rejectedQuotes,
+                           ExplanationValidator.Outcome outcome) {
     }
 
     /** 1) 근거 구절 대조: 인용한 근거 문단에 구절이 글자 그대로 있는 문장만 남긴다 2) 인용 번호·숫자 검증 */
@@ -241,7 +264,7 @@ public class FollowupService {
         byLabel.forEach((label, unit) -> allowed.put(label, unit.text()));
         List<FollowupDraft.SentenceDraft> drafts = draft == null || draft.sentences() == null ? List.of() : draft.sentences();
         List<ExplanationDraft.SentenceDraft> quoted = new ArrayList<>();
-        int unsupportedQuotes = 0;
+        List<RejectedQuote> rejected = new ArrayList<>();
         for (FollowupDraft.SentenceDraft sentence : drafts) {
             if (sentence == null || sentence.text() == null || sentence.text().isBlank()) {
                 continue;
@@ -249,12 +272,13 @@ public class FollowupService {
             if (quoteSupported(sentence, allowed)) {
                 quoted.add(new ExplanationDraft.SentenceDraft(sentence.text(), sentence.sources()));
             } else {
-                unsupportedQuotes++;
+                rejected.add(new RejectedQuote(sentence.sources() == null ? List.of() : new ArrayList<>(sentence.sources()),
+                        sentence.quote()));
                 // 근거 구절은 공개 문서에서 베낀 것이어야 하지만 결과지 값이 섞일 수 있어 DEBUG로만 남긴다
                 log.debug("근거 구절 불일치 sources={} quote={}", sentence.sources(), sentence.quote());
             }
         }
-        return new Checked(drafts, unsupportedQuotes, validator.check(quoted, allowed, reportLines));
+        return new Checked(drafts, List.copyOf(rejected), validator.check(quoted, allowed, reportLines));
     }
 
     private FollowupDraft generate(String prompt, String feature, Map<String, ContextUnit> byLabel, String reportLines,

@@ -146,6 +146,9 @@ class FollowupServiceTest {
         assertThat(result.answerBlocked()).isTrue();
         assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
         assertThat(result.notice()).isEqualTo(FollowupService.FIXED.get(Decision.REFUSE_DIAGNOSIS));
+        // 막은 문장은 평가 진단 기록에만 남고, 화면 데모 응답에서는 빠진다 (지시서 011 1번)
+        assertThat(result.diagnostics().blockedSentences()).singleElement().asString().startsWith("네, 3b단계는");
+        assertThat(result.withoutDiagnostics().diagnostics()).isNull();
     }
 
     @Test
@@ -174,6 +177,11 @@ class FollowupServiceTest {
         assertThat(result.decision()).isEqualTo(Decision.NO_EVIDENCE);
         assertThat(result.llmDecision()).isEqualTo("ANSWER");
         assertThat(result.metrics().unsupportedQuotes()).isEqualTo(2);  // 근거에 없는 구절, 10자보다 짧은 구절
+        assertThat(result.diagnostics().rejectedQuotes())  // 지운 구절은 평가 진단 기록에 남는다 (지시서 011 1번)
+                .extracting(FollowupService.RejectedQuote::quote)
+                .containsExactly("물을 충분히 마시면 콩팥 회복에 도움", "3b단계");
+        assertThat(result.diagnostics().rejectedQuotes().get(0).sources()).containsExactly("S3");
+        assertThat(result.diagnostics().blockedSentences()).isEmpty();
         assertThat(result.sentences()).isEmpty();
 
         // 공백과 앞뒤 따옴표가 달라도 같은 구절로 본다
