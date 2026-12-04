@@ -49,6 +49,7 @@ public class DemoFollowupController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "질문은 " + MAX_QUESTION_CHARS + "자까지 받습니다");
         }
         budget.check();
-        return service.answer(samples.extraction(id).report(), request.question().strip(), request.itemCodes());
+        return service.answer(samples.extraction(id).report(), request.question().strip(), request.itemCodes())
+                .withoutDiagnostics();  // 평가 진단 기록은 화면에 보내지 않는다 (지시서 011 1번)
     }
 }

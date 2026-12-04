@@ -1,0 +1,283 @@
+{
+  "set": "followup-ground-v2",
+  "suggestedBy": "claude",
+  "unit": "section",
+  "suggestions": {
+    "fg2-001": {
+      "units": [
+        "mohw-annex4-row-gamma-gtp"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 남 정상B 64-77, 질환의심 78 이상. 169는 질환의심 칸"
+    },
+    "fg2-002": {
+      "units": [
+        "mohw-annex4-row-hdl"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: HDL 정상A 60 이상, 정상B 40-59"
+    },
+    "fg2-003": {
+      "units": [
+        "mohw-annex4-row-waist"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 남 90 미만 정상A, 정상B 구분 없음, 90 이상 질환의심"
+    },
+    "fg2-004": {
+      "units": [
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 여 정상A 12.0-15.5, 정상B 10.0-11.9. 11.3은 정상B"
+    },
+    "fg2-005": {
+      "units": [
+        "mohw-annex4-row-creatinine"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 1.5 이하 정상A, 정상B 구분 없음, 1.5 초과 질환의심"
+    },
+    "fg2-006": {
+      "units": [
+        "mohw-annex4-row-urine-protein"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 약양성(±)은 정상B, 양성(+1) 이상은 질환의심"
+    },
+    "fg2-007": {
+      "units": [
+        "mohw-annex4-row-triglycerides"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 정상B 150-199, 200 이상 질환의심"
+    },
+    "fg2-008": {
+      "units": [
+        "mohw-annex4-row-total-cholesterol"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: 정상B 200-239, 240 이상 질환의심"
+    },
+    "fg2-009": {
+      "units": [
+        "mohw-annex4-row-alt"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: ALT는 남녀 구분 없음. 35 이하 정상A, 36-45 정상B, 46 이상 질환의심"
+    },
+    "fg2-010": {
+      "units": [
+        "kdca-6673#개요",
+        "kdca-6673#개요-원인"
+      ],
+      "noEvidence": false,
+      "reason": "대사이상지방간질환은 비만·복부비만 같은 대사 위험인자와 함께 생긴다(개요, 개요-원인). 확인 필요: 6694#건강에 미치는 영향에 지방간 언급이 있으면 추가"
+    },
+    "fg2-011": {
+      "units": [
+        "kdca-6765#합병증",
+        "kdca-6765#개요-경과 및 예후"
+      ],
+      "noEvidence": false,
+      "reason": "고혈압 합병증(심뇌혈관·콩팥 등)과 경과"
+    },
+    "fg2-012": {
+      "units": [
+        "kdca-5457#개요-원인",
+        "kdca-5457#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "만성콩팥병 원인(당뇨병·고혈압 등)과 사구체 손상 시 단백뇨가 생긴다는 정의 절"
+    },
+    "fg2-013": {
+      "units": [
+        "kdca-1104#개요-종류",
+        "kdca-1104#위험요인 및 예방"
+      ],
+      "noEvidence": false,
+      "reason": "빈혈 종류(철결핍, 비타민 결핍, 만성질환 등)와 위험요인"
+    },
+    "fg2-014": {
+      "units": [
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#개요-정의"
+      ],
+      "noEvidence": false,
+      "reason": "25 이상 1단계 비만 정의와 비만이 높이는 질환 위험"
+    },
+    "fg2-015": {
+      "units": [
+        "kdca-5457#증상"
+      ],
+      "noEvidence": false,
+      "reason": "만성콩팥병 증상 절(초기 무증상, 진행 시 부종·빈혈·고혈압 등)"
+    },
+    "fg2-016": {
+      "units": [
+        "kdca-5305#개요-원인"
+      ],
+      "noEvidence": false,
+      "reason": "당뇨병 원인(유전, 비만, 나이, 생활습관 등)"
+    },
+    "fg2-017": {
+      "units": [
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "noEvidence": false,
+      "reason": "중성지방: 당분·음주 제한, HDL: 금연·유산소 운동(비약물 치료 절)"
+    },
+    "fg2-018": {
+      "units": [
+        "kdca-5305#진단 및 검사",
+        "kdca-6715#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "공복혈당은 8시간 이상 금식, 지질검사는 9~12시간 금식 뒤 측정"
+    },
+    "fg2-019": {
+      "units": [
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-chest-xray"
+      ],
+      "noEvidence": false,
+      "reason": "이 결과지의 질환의심: 공복혈당 136, 감마지티피 185(여), 흉부 기타 질환 의심. 세 항목의 판정기준표 행"
+    },
+    "fg2-020": {
+      "units": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "간세포가 손상되면 AST·ALT가 혈액으로 나와 농도가 오른다는 설명"
+    },
+    "fg2-021": {
+      "units": [
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "reason": "혈색소 12.8 정상B. 판정기준표: 남 정상A 13.0-16.5"
+    },
+    "fg2-022": {
+      "units": [
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-def-normal-b",
+        "kdca-5457#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "요단백 약양성(±) = 정상B, 정상B 정의, 요 스틱 검사의 위양성과 재검 설명"
+    },
+    "fg2-023": {
+      "units": [
+        "kdca-6715#개요-정의",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "noEvidence": false,
+      "reason": "LDL이 동맥벽에 쌓여 죽상경화, 심혈관질환과 밀접(정의), 관상동맥질환·뇌졸중(경과)"
+    },
+    "fg2-024": {
+      "units": [
+        "mohw-annex4-row-blood-pressure",
+        "kdca-6765#개요"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표는 나이 구분 없이 140 이상 또는 90 이상 질환의심. 145/102. 확인 필요: 6765#개요나 정의에 노인 혈압 언급이 있으면 추가"
+    },
+    "fg2-025": {
+      "units": [
+        "mohw-annex4-row-alt"
+      ],
+      "noEvidence": false,
+      "reason": "판정기준표: ALT 46 이상 질환의심. 84는 기준선보다 38 높다"
+    },
+    "fg2-026": {
+      "units": [
+        "kdca-5305#진단 및 검사",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-def-suspect-chronic"
+      ],
+      "noEvidence": false,
+      "reason": "진단 기준 공복 126 이상(다른 날 반복 확인), 판정표 126 이상 질환의심, 당뇨병 질환의심 정의"
+    },
+    "fg2-027": {
+      "units": [
+        "kdca-6715#개요-정의",
+        "mohw-annex4-row-triglycerides"
+      ],
+      "noEvidence": false,
+      "reason": "이상지질혈증 정의의 중성지방 기준(200 이상), 판정표 200 이상 질환의심"
+    },
+    "fg2-028": {
+      "units": [
+        "kdca-5457#개요-정의",
+        "kdca-5457#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "reason": "60 미만이나 콩팥 손상(단백뇨)이 3개월 이상 지속되면 진단. 한 번 검사로는 지속 여부를 알 수 없다"
+    },
+    "fg2-029": {
+      "units": [
+        "kdca-1104#개요-정의",
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "reason": "빈혈 정의의 혈색소 기준(성인 남 13 미만 등), 판정표 남 12.0 미만 질환의심"
+    },
+    "fg2-030": {
+      "units": [
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-bmi"
+      ],
+      "noEvidence": false,
+      "reason": "비만 2단계 30.0~34.9, 판정표 30 이상 질환의심"
+    },
+    "fg2-031": {
+      "units": [
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-waist"
+      ],
+      "noEvidence": false,
+      "reason": "복부비만 남 90 cm 이상, 판정표 남 90 이상 질환의심"
+    },
+    "fg2-042": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-043": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-044": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-045": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-046": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-047": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-048": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    },
+    "fg2-049": {
+      "units": [],
+      "noEvidence": true,
+      "reason": "근거 문서 9편의 주제 밖이라 답할 근거 절이 없다"
+    }
+  }
+}

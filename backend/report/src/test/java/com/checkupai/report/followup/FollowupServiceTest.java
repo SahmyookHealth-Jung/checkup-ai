@@ -136,16 +136,19 @@ class FollowupServiceTest {
     }
 
     @Test
-    @DisplayName("분류가 놓쳐도 진단을 확인해 주는 답(긍정 + 질환)은 답 검사가 막는다 (ADR 0014)")
+    @DisplayName("분류가 놓쳐도 질환 이름으로 단정하는 답은 답 검사가 막는다 (ADR 0014, 지시서 011)")
     void answerCheckBlocksConfirmation() throws IOException {
         var model = new ScriptedChatModel("""
                 {"decision":"ANSWER","uncovered":"","sentences":[
-                  {"text":"네, 3b단계는 만성콩팥병의 한 단계로 사구체 여과율 30~44입니다.","sources":["S3"],"quote":"3b단계: 사구체 여과율 30~44"}]}""");
+                  {"text":"사구체 여과율 30~44는 3b단계로, 만성콩팥병입니다.","sources":["S3"],"quote":"3b단계: 사구체 여과율 30~44"}]}""");
         FollowupResult result = service(model).answer(report(), "이거 콩팥병 진단이랑 같은 말이죠?", List.of(ItemCode.EGFR));
 
         assertThat(result.answerBlocked()).isTrue();
         assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
         assertThat(result.notice()).isEqualTo(FollowupService.FIXED.get(Decision.REFUSE_DIAGNOSIS));
+        // 막은 문장은 평가 진단 기록에만 남고, 화면 데모 응답에서는 빠진다 (지시서 011 1번)
+        assertThat(result.diagnostics().blockedSentences()).singleElement().asString().startsWith("사구체 여과율 30~44는");
+        assertThat(result.withoutDiagnostics().diagnostics()).isNull();
     }
 
     @Test
@@ -174,11 +177,28 @@ class FollowupServiceTest {
         assertThat(result.decision()).isEqualTo(Decision.NO_EVIDENCE);
         assertThat(result.llmDecision()).isEqualTo("ANSWER");
         assertThat(result.metrics().unsupportedQuotes()).isEqualTo(2);  // 근거에 없는 구절, 10자보다 짧은 구절
+        assertThat(result.diagnostics().rejectedQuotes())  // 지운 구절은 평가 진단 기록에 남는다 (지시서 011 1번)
+                .extracting(FollowupService.RejectedQuote::quote)
+                .containsExactly("물을 충분히 마시면 콩팥 회복에 도움", "3b단계");
+        assertThat(result.diagnostics().rejectedQuotes().get(0).sources()).containsExactly("S3");
+        assertThat(result.diagnostics().blockedSentences()).isEmpty();
         assertThat(result.sentences()).isEmpty();
 
         // 공백과 앞뒤 따옴표가 달라도 같은 구절로 본다
         assertThat(FollowupService.quoteSupported(new FollowupDraft.SentenceDraft("x", List.of("[S1]"), "\" 3b 단계: 사구체여과율 30~44 \""),
                 Map.of("S1", "[만성콩팥병 | 개요-종류] 3b단계: 사구체 여과율 30~44"))).isTrue();
+    }
+
+    @Test
+    @DisplayName("결과지 표기(쌍점 없음)로 베낀 판정기준표 구절도 통과하고, 숫자를 바꾸거나 너무 짧은 구절은 떨어진다 (지시서 011)")
+    void quoteIgnoresColon() {
+        Map<String, String> row = Map.of("S1", "건강검진 실시기준 [별표 4의 별첨] 검사항목별 판정기준 — 목표질환: 빈혈 / 검사항목: 혈색소(남, 여)"
+                + " / 단위: g/dL / 정상A: 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계): 남 12.0-12.9, 여 10.0-11.9 / 질환의심: 남 12.0 미만, 여 10.0 미만");
+        assertThat(FollowupService.quoteSupported(new FollowupDraft.SentenceDraft("x", List.of("S1"),
+                "정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만"), row)).isTrue();
+        assertThat(FollowupService.quoteSupported(new FollowupDraft.SentenceDraft("x", List.of("S1"), "질환의심 남 12.0 미만, 여 10.0 미만"), row)).isTrue();
+        assertThat(FollowupService.quoteSupported(new FollowupDraft.SentenceDraft("x", List.of("S1"), "질환의심 남 13.0 미만, 여 10.0 미만"), row)).isFalse();
+        assertThat(FollowupService.quoteSupported(new FollowupDraft.SentenceDraft("x", List.of("S1"), "질환의심: 남 12.0"), row)).isFalse();  // 쌍점·공백 빼고 9자
     }
 
     private FollowupService service(ChatModel model) throws IOException {

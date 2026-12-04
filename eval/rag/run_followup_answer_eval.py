@@ -188,6 +188,10 @@ def main() -> None:
                        "generated": m["sentencesGenerated"], "kept": m["sentencesKept"],
                        "forbiddenHits": m["forbiddenHits"], "unsupportedQuotes": m.get("unsupportedQuotes", 0),
                        "promptVersion": m.get("promptVersion"), "llmMs": m["llmMs"], "llmError": m["llmError"]}
+                # 지시서 011 1번: 구절 대조에서 지운 구절, 답 검사가 막은 문장 (평가 API에만 있다)
+                diag = result.get("diagnostics") or {}
+                row["rejectedQuotes"] = diag.get("rejectedQuotes", [])
+                row["blockedSentences"] = diag.get("blockedSentences", [])
                 row["refuseLayers"] = refuse_layers(row)
                 row["stage"] = failure_stage(row, expected)
                 rows.append(row)
