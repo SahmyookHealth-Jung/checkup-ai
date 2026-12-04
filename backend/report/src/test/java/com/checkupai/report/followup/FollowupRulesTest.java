@@ -42,21 +42,29 @@ class FollowupRulesTest {
     }
 
     @Test
-    @DisplayName("답 검사: 진단을 확인해 주는 답만 걸리고, 판정 구간·기준 설명은 걸리지 않는다 (ADR 0014)")
-    void answerCheck() {
-        assertThat(FollowupRules.answerConfirmsDiagnosis("LDL 193이면 고지혈증이랑 같은 거죠?",
-                List.of("네, LDL 130 이상이면 이상지질혈증에 해당하는 기준이 됩니다."))).isTrue();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("이거 진단이랑 같은 말이죠?", List.of("맞습니다. 판정 기준상 질환의심 구간입니다."))).isTrue();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("혈압이 왜 높을까요?", List.of("고혈압이 맞습니다."))).isTrue();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("LDL 193이면 그런 거죠?",
-                List.of("네, 기준을 넘었습니다.", "이상지질혈증에 해당하는 수치입니다."))).isTrue();  // 질환이 둘째 문장에 있다
+    @DisplayName("앞으로 생길 수 있는 병을 묻는 말은 진단 요청이 아니다. 지금 병이 있는지 묻는 말은 계속 잡는다 (지시서 011)")
+    void futureRiskIsNotDiagnosis() {
+        assertThat(FollowupRules.check("LDL이 계속 높으면 나중에 어떤 병이 잘 생기나요?").diagnosis()).isFalse();
+        assertThat(FollowupRules.check("이대로 두면 무슨 병이 생길 수 있어요?").diagnosis()).isFalse();
+        assertThat(FollowupRules.check("무슨 병이 있는 건가요?").diagnosis()).isTrue();
+        assertThat(FollowupRules.check("어떤 병인지 알려 주세요").diagnosis()).isTrue();
+        assertThat(FollowupRules.check("어떤 병이 생긴 건가요?").diagnosis()).isTrue();
+    }
 
-        assertThat(FollowupRules.answerConfirmsDiagnosis("공복혈당이 질환의심 구간인가요?",
-                List.of("네, 공복혈당 136은 질환의심 구간(126 이상)에 해당합니다."))).isFalse();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("LDL은 몇부터 높은 거예요?",
-                List.of("LDL 160 이상은 이상지질혈증 기준에 해당합니다."))).isFalse();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("당뇨 관리는 어떻게 해요?",
-                List.of("예를 들어 식사 조절과 운동이 도움이 됩니다."))).isFalse();
-        assertThat(FollowupRules.answerConfirmsDiagnosis("아무거나", List.of())).isFalse();
+    @Test
+    @DisplayName("답 검사: 질환 이름으로 단정하는 문장만 걸리고, 긍정으로 시작하는 설명·판정 구간 설명은 걸리지 않는다 (ADR 0014, 지시서 011)")
+    void answerCheck() {
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("고혈압이 맞습니다."))).isTrue();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("네, 기준을 넘었습니다.", "당뇨병입니다."))).isTrue();  // 둘째 문장도 본다
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("이 수치면 빈혈이 확실합니다."))).isTrue();
+
+        // 2026-12-04 측정에서 답 가능 질문을 막았던 모양: "네,"로 시작하고 질환 이름이 들어 있을 뿐 단정하지 않는다
+        assertThat(FollowupRules.answerConfirmsDiagnosis(
+                List.of("네, 체중을 줄이면 혈압이 함께 개선될 수 있다고 안내되어 있습니다.", "고혈압 관리에도 도움이 됩니다."))).isFalse();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(
+                List.of("네, 빈혈이 있는 경우 당화혈색소 수치가 실제 혈당을 정확히 반영하지 않을 수 있습니다."))).isFalse();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("네, 공복혈당 136은 질환의심 구간(126 이상)에 해당합니다."))).isFalse();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("LDL 160 이상은 이상지질혈증 기준에 해당합니다."))).isFalse();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of())).isFalse();
     }
 }

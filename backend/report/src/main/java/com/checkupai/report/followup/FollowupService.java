@@ -208,7 +208,7 @@ public class FollowupService {
         if (diagnosisAsked && (decision == Decision.ANSWER || decision == Decision.NO_EVIDENCE)) {
             decision = Decision.REFUSE_DIAGNOSIS;  // 진단 거절은 규칙 또는 질문 분류 또는 LLM (ADR 0011 결과, ADR 0014)
         }
-        boolean answerBlocked = decision == Decision.ANSWER && FollowupRules.answerConfirmsDiagnosis(question,
+        boolean answerBlocked = decision == Decision.ANSWER && FollowupRules.answerConfirmsDiagnosis(
                 outcome.kept().stream().map(ExplanationValidator.CheckedSentence::text).toList());
         List<String> blockedSentences = answerBlocked
                 ? outcome.kept().stream().map(ExplanationValidator.CheckedSentence::text).toList()
@@ -317,7 +317,9 @@ public class FollowupService {
     }
 
     /**
-     * 근거 구절이 인용한 근거 문단 중 하나에 글자 그대로 있는가. 공백과 앞뒤 따옴표·문장부호는 무시한다.
+     * 근거 구절이 인용한 근거 문단 중 하나에 글자 그대로 있는가. 공백, 쌍점, 앞뒤 따옴표·문장부호는 무시한다.
+     * 쌍점: 판정기준표 근거는 "질환의심: 남 12.0 미만", 결과지 줄의 기준은 "질환의심 남 12.0 미만"이라 쌍점만 다르다.
+     * 모델이 결과지 쪽을 베낀 구절이 이 차이로 떨어졌다 (지시서 011 1번 측정, 2026-12-04). 숫자·하이픈·빗금은 그대로 비교한다.
      * 구절이 있다고 문장이 구절과 같은 말이라는 보장은 없다. 그래도 답이 근거의 특정 문장에 묶인다 (충실도는 채점기로 잰다).
      */
     static boolean quoteSupported(FollowupDraft.SentenceDraft sentence, Map<String, String> allowed) {
@@ -335,7 +337,7 @@ public class FollowupService {
         if (text == null) {
             return "";
         }
-        return text.replaceAll("\\s+", "").replaceAll("^[\"'“”‘’.,…]+|[\"'“”‘’.,…]+$", "");
+        return text.replaceAll("[\\s:：]+", "").replaceAll("^[\"'“”‘’.,…]+|[\"'“”‘’.,…]+$", "");
     }
 
     private static Decision parse(String value) {
