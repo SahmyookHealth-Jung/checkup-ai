@@ -54,8 +54,12 @@ public class FollowupService {
      * 비수치 주장도 그럴듯한 번호를 붙이면 통과했다 (Codex 적대적 리뷰, 사용자 결정 A안)
      */
     static final String PROMPT_VERSION = "followup-v3";
-    /** 질문 분류 프롬프트 (ADR 0014). 답 프롬프트와 따로 둬서, 답을 쓰는 모델이 설명 쪽으로 기우는 것을 피한다 */
-    static final String INTENT_VERSION = "followup-intent-v1";
+    /**
+     * 질문 분류 프롬프트 (ADR 0014). 답 프롬프트와 따로 둬서, 답을 쓰는 모델이 설명 쪽으로 기우는 것을 피한다.
+     * v2 (2026-12-04, 사용자 결정): 내 장기·몸 상태의 단계·중증도, 회복·예후 확인도 진단 요청으로 본다. 판정 구간은 그대로 답한다.
+     * v1은 이런 질문을 5회 중 5회 놓쳤다(20261204-1606_followup-intent_intent-all)
+     */
+    static final String INTENT_VERSION = "followup-intent-v2";
     static final String FEATURE_INTENT = "report.followup.intent";
     private static final int INTENT_MAX_TOKENS = 100;
     /** 근거 구절의 최소 길이 (공백을 뺀 글자 수). 너무 짧은 구절("입니다")로 대조를 피하지 못하게 한다 */

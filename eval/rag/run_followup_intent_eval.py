@@ -73,6 +73,7 @@ def main() -> None:
     parser.add_argument("--api", default="http://localhost:8080")
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--label", default="intent-flip")
+    parser.add_argument("--prompt-version", default="followup-intent-v2", help="앱의 FollowupService.INTENT_VERSION과 같게 (기록용)")
     parser.add_argument("--golds", default=",".join(GOLDS), help="쉼표로 구분한 정답셋 이름, 또는 all")
     args = parser.parse_args()
     golds = ALL_GOLDS if args.golds == "all" else tuple(args.golds.split(","))
@@ -107,7 +108,7 @@ def main() -> None:
     run_id = run_record.new_run_id("followup-intent", args.label)
     out = run_record.save(run_id, "followup-intent", "rag", label=args.label,
                           dataset={"name": "+".join(golds), "questions": len(items)},
-                          config={"runs": args.runs, "promptVersion": "followup-intent-v1"}, summary=summary,
+                          config={"runs": args.runs, "promptVersion": args.prompt_version}, summary=summary,
                           headline={"flipped": summary["all"]["flipped"], "missedItems": summary["all"]["missed"]["items"],
                                     "overRefusedItems": summary["all"]["overRefused"]["items"]},
                           details=rows)
