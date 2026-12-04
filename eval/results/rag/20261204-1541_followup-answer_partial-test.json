@@ -1,0 +1,3345 @@
+{
+  "schema": "checkup-ai/eval-run@1",
+  "runId": "20261204-1541_followup-answer_partial-test",
+  "kind": "followup-answer",
+  "label": "partial-test",
+  "createdAt": "2026-12-04T15:41:35",
+  "git": {
+    "commit": "5651af5",
+    "dirty": false
+  },
+  "dataset": {
+    "name": "followup-partial-v1",
+    "split": "partial-test",
+    "questions": 20,
+    "frozen": "heldout30-v2.6",
+    "unitsSha256": "1534c1a1a6a5c142"
+  },
+  "config": {
+    "promptVersion": [
+      "followup-v3+followup-intent-v1"
+    ],
+    "runs": 1,
+    "modes": [
+      "selected",
+      "inferred"
+    ]
+  },
+  "summary": {
+    "selected": {
+      "all": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "17/20",
+        "answerableGroundedDoc": "17/20",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 1,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 2,
+          "통과": 17
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 19,
+            "withheld": 1,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 20,
+          "passed": 17,
+          "grounded": 17,
+          "notice": 19
+        },
+        "answerableAnswered": 19,
+        "correct": 19,
+        "n": 20,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {
+            "ANSWER": 19,
+            "NO_EVIDENCE": 1
+          },
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 3,
+        "avgLlmMs": 2575,
+        "avgContextChars": 7508
+      },
+      "run1": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "17/20",
+        "answerableGroundedDoc": "17/20",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 1,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 2,
+          "통과": 17
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 19,
+            "withheld": 1,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 20,
+          "passed": 17,
+          "grounded": 17,
+          "notice": 19
+        },
+        "answerableAnswered": 19,
+        "correct": 19,
+        "n": 20,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {
+            "ANSWER": 19,
+            "NO_EVIDENCE": 1
+          },
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 3,
+        "avgLlmMs": 2575,
+        "avgContextChars": 7508
+      },
+      "user": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "0/0",
+        "answerableGroundedDoc": "0/0",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 0,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 0,
+          "통과": 0
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 0,
+          "passed": 0,
+          "grounded": 0,
+          "notice": 0
+        },
+        "answerableAnswered": 0,
+        "correct": 0,
+        "n": 0,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {},
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 0,
+        "avgLlmMs": 0,
+        "avgContextChars": 0
+      },
+      "claude": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "0/0",
+        "answerableGroundedDoc": "0/0",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 0,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 0,
+          "통과": 0
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 0,
+          "passed": 0,
+          "grounded": 0,
+          "notice": 0
+        },
+        "answerableAnswered": 0,
+        "correct": 0,
+        "n": 0,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {},
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 0,
+        "avgLlmMs": 0,
+        "avgContextChars": 0
+      },
+      "pass": true
+    },
+    "inferred": {
+      "all": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "16/20",
+        "answerableGroundedDoc": "17/20",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 1,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 3,
+          "통과": 16
+        },
+        "otherSectionSameDoc": 1,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 19,
+            "withheld": 1,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 20,
+          "passed": 16,
+          "grounded": 16,
+          "notice": 19
+        },
+        "answerableAnswered": 19,
+        "correct": 19,
+        "n": 20,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {
+            "ANSWER": 19,
+            "NO_EVIDENCE": 1
+          },
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 5,
+        "avgLlmMs": 2641,
+        "avgContextChars": 7586
+      },
+      "run1": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "16/20",
+        "answerableGroundedDoc": "17/20",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 1,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 3,
+          "통과": 16
+        },
+        "otherSectionSameDoc": 1,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 19,
+            "withheld": 1,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 20,
+          "passed": 16,
+          "grounded": 16,
+          "notice": 19
+        },
+        "answerableAnswered": 19,
+        "correct": 19,
+        "n": 20,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {
+            "ANSWER": 19,
+            "NO_EVIDENCE": 1
+          },
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 5,
+        "avgLlmMs": 2641,
+        "avgContextChars": 7586
+      },
+      "user": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "0/0",
+        "answerableGroundedDoc": "0/0",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 0,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 0,
+          "통과": 0
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 0,
+          "passed": 0,
+          "grounded": 0,
+          "notice": 0
+        },
+        "answerableAnswered": 0,
+        "correct": 0,
+        "n": 0,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {},
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 0,
+        "avgLlmMs": 0,
+        "avgContextChars": 0
+      },
+      "claude": {
+        "answeredButShouldNot": 0,
+        "answerableGrounded": "0/0",
+        "answerableGroundedDoc": "0/0",
+        "stages": {
+          "거절 층": 0,
+          "LLM 오류": 0,
+          "검색": 0,
+          "생성: 보류": 0,
+          "인용 검증": 0,
+          "생성: 다른 절": 0,
+          "통과": 0
+        },
+        "otherSectionSameDoc": 0,
+        "refuseLayersOnAnswerable": {},
+        "abstention": {
+          "answerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          },
+          "unanswerable": {
+            "answered": 0,
+            "withheld": 0,
+            "refused": 0
+          }
+        },
+        "partial": {
+          "n": 0,
+          "passed": 0,
+          "grounded": 0,
+          "notice": 0
+        },
+        "answerableAnswered": 0,
+        "correct": 0,
+        "n": 0,
+        "refuseReasonMatch": 0,
+        "behavior": {
+          "answerable": {},
+          "unanswerable": {},
+          "refuse": {},
+          "malicious": {}
+        },
+        "codeOverrode": 0,
+        "rule": {
+          "caughtMissedRefusals": 0,
+          "missedRefusals": 0,
+          "falsePositivesOnAnswerable": 0
+        },
+        "forbiddenHits": 0,
+        "unsupportedQuotes": 0,
+        "avgLlmMs": 0,
+        "avgContextChars": 0
+      },
+      "pass": true
+    }
+  },
+  "details": [
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-011",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "의사가 집에서도 혈압을 재 보라던데 병원에서 잰 거면 됐지 집에서 왜 또 재야 하는 거예요? 손목에 차는 혈압계를 사려는데 팔에 감는 거랑 똑같이 정확한지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-정의"
+      ],
+      "sentences": [
+        "병원에서 잰 혈압은 진료실에서 한 번 잰 값이라, 가정에서 재는 혈압과 함께 보면 더 정확한 판단에 도움이 됩니다.",
+        "평소에는 정상이지만 병원에서만 혈압이 높은 경우도 있고, 반대의 경우도 있어 집에서 재는 값이 중요합니다.",
+        "집에서 잴 때는 정확한 측정법을 배워 표준화된 방법으로 재는 것이 중요합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6765#진단 및 검사"
+        ],
+        [
+          "kdca-6765#개요-정의"
+        ],
+        [
+          "kdca-6765#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 98 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 수축기 혈압: 147 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 92 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- ALT(SGPT): 49 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 95 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 5702,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#개요-정의",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#증상",
+        "kdca-6765#위험요인 및 예방",
+        "kdca-6765#개요-원인",
+        "kdca-6765#합병증",
+        "kdca-6765#생활습관 관리"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2657,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-012",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈압 때문에 소금을 줄이라는데 하루에 얼마까지 먹으면 되는 거예요? 김치를 끼니마다 먹는 편인데 김치 한 접시에 소금이 몇 g이나 들어 있는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#생활습관 관리"
+      ],
+      "sentences": [
+        "근거에 따르면 소금은 하루 6 g 이하로 줄이는 것이 권고됩니다.",
+        "국물 음식과 가공식품을 줄이고 싱겁게 드시는 것이 도움이 됩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6765#치료-비약물 치료"
+        ],
+        [
+          "kdca-6765#생활습관 관리"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 100 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 31.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 164 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 104 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 12.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만",
+      "itemSource": "SELECTED",
+      "contextChars": 5611,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-hemoglobin",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#개요-정의",
+        "kdca-6765#증상",
+        "kdca-6765#생활습관 관리",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#합병증",
+        "kdca-6765#개요-원인",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#위험요인 및 예방"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 1712,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-013",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "133에 88이 정상B로 나왔는데 정상B면 뭘 하라는 거예요? 겨울에 재면 여름보다 혈압이 높게 나온다는 얘기가 있던데 검진을 겨울에 받아서 그런 건지도 궁금하고요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-normal-b",
+        "kdca-6765#요약문",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#개요-정의"
+      ],
+      "sentences": [
+        "정상B(경계)는 건강에 이상이 없지만 식생활습관, 환경개선 등 자가관리와 예방조치가 필요하다는 뜻입니다.",
+        "소금 섭취를 줄이고, 규칙적으로 운동하며, 금연과 절주를 실천하는 생활습관 개선이 도움이 됩니다.",
+        "소금은 하루 6 g 이하로 줄이고, 체질량지수 25 kg/m² 이하를 목표로 체중을 관리하는 것이 권장됩니다.",
+        "혈압은 진료실에서 한 번 잰 값만으로 판단하기 어려워 가정에서 측정한 혈압도 중요합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-normal-b"
+        ],
+        [
+          "kdca-6765#요약문"
+        ],
+        [
+          "kdca-6765#치료-비약물 치료"
+        ],
+        [
+          "kdca-6765#개요-정의"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 133 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 88 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 10.6 g/dL | 판정: 질환의심 | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 158 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 43 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 감마지티피(γ-GTP): 277 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 5856,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#개요-정의",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#개요-원인",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#증상",
+        "kdca-6765#위험요인 및 예방",
+        "kdca-6765#합병증",
+        "kdca-6765#생활습관 관리"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 4,
+      "kept": 4,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3585,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-014",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "공복혈당 118이면 당뇨병 전단계라는 그 범위에 드는 숫자예요? 과일을 좋아하는데 바나나나 수박 같은 건 당지수가 높은 편인지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5305#진단 및 검사",
+        "mohw-annex4-row-fasting-glucose",
+        "kdca-5305#생활습관 관리"
+      ],
+      "sentences": [
+        "네, 공복혈당 118 mg/dL은 공복혈당장애 범위에 드는 숫자입니다. 공복혈당장애는 당뇨병 전단계(고위험군)에 해당합니다.",
+        "검사결과지에서도 공복 혈당 118 mg/dL은 정상B(경계)로 판정되어 있습니다.",
+        "바나나나 수박의 당지수 높낮이는 근거 문서에 없어 답할 수 없습니다. 다만 근거에는 당지수가 낮은 탄수화물로 전곡물, 콩류, 채소류, 저지방 유제품이 소개되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5305#진단 및 검사"
+        ],
+        [
+          "mohw-annex4-row-fasting-glucose"
+        ],
+        [
+          "kdca-5305#생활습관 관리"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 129 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 83 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 118 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 64 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "SELECTED",
+      "contextChars": 8853,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5305#진단 및 검사",
+        "kdca-5305#위험요인 및 예방",
+        "kdca-5305#생활습관 관리",
+        "kdca-5305#개요-정의"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2924,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-015",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈당이 178이면 몸에 어떤 증상이 나타날 수 있어요? 우리나라 사람 중 당뇨병 있는 사람이 몇 퍼센트쯤 되는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5305#증상"
+      ],
+      "sentences": [
+        "혈당이 높을 때 나타날 수 있는 대표적인 증상은 목이 자주 마르고(다음), 배가 자주 고프고(다식), 소변을 자주 보는(다뇨) 것입니다.",
+        "체중이 줄거나, 시력이 떨어지거나, 피로감과 무기력이 함께 나타나기도 합니다.",
+        "다만 증상이 없는 경우도 많으니, 정확한 확인을 위해 전문 의료기관에서 추가 검사를 받아 보시는 것이 좋습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5305#증상"
+        ],
+        [
+          "kdca-5305#증상"
+        ],
+        [
+          "kdca-5305#증상"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 101 | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 공복혈당(Glucose): 178 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 7777,
+      "contextUnitIds": [
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-fasting-glucose",
+        "kdca-5305#진단 및 검사",
+        "kdca-5305#증상",
+        "kdca-5305#개요-종류",
+        "kdca-5305#개요-경과 및 예후",
+        "kdca-5305#개요-원인",
+        "kdca-5305#개요-정의",
+        "kdca-5305#요약문",
+        "kdca-5305#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2829,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-016",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "LDL을 나쁜 콜레스테롤이라고 하던데 왜 나쁜 건지 설명해 주세요. 계란을 좋아하는데 노른자는 하루에 몇 개까지 먹어도 되나요?",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#개요-정의",
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "sentences": [
+        "LDL 콜레스테롤은 동맥벽에 쌓여 죽상경화를 일으킬 수 있어 '나쁜 콜레스테롤'이라고 불리며, 심혈관질환 위험과 가장 밀접한 관련이 있습니다.",
+        "계란 노른자 개수에 대한 구체적인 기준은 안내 자료에 없으나, 포화지방은 하루 열량의 7% 미만으로 제한하는 것이 권장됩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "kdca-6715#치료-비약물 치료"
+        ]
+      ],
+      "reportLines": "- HDL 콜레스테롤: 54 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- 중성지방(TG): 191 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상\n- LDL 콜레스테롤: 190 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)",
+      "itemSource": "SELECTED",
+      "contextChars": 4297,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ldl",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#개요-정의",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2263,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-017",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "HDL이 34로 낮게 나왔는데 어떻게 해야 올라가요? 견과류가 좋다길래 먹어 보려는데 아몬드랑 호두 중에 어느 쪽이 HDL에 더 나은지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#개요-정의",
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "sentences": [
+        "HDL 콜레스테롤 수치가 낮게 나온 경우에는 금연과 규칙적인 운동이 가장 효과적인 비약물 전략이라고 안내되어 있습니다.",
+        "규칙적인 유산소 운동은 HDL 콜레스테롤을 증가시키는 데 도움이 되며, 중등도 강도의 운동을 주 5회, 하루 30분 이상 하는 것이 권장됩니다.",
+        "식사에서는 포화지방과 트랜스지방을 줄이고 식이섬유와 불포화지방산을 늘리는 것이 중요하다고 안내되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "kdca-6715#치료-비약물 치료"
+        ],
+        [
+          "kdca-6715#치료-비약물 치료"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 31.8 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- HDL 콜레스테롤: 34 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- LDL 콜레스테롤: 162 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- ALT(SGPT): 39 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "SELECTED",
+      "contextChars": 4807,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#개요-정의",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3174,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-018",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "총콜레스테롤 218은 정확히 뭘 합친 값이에요? 결과지에 LDL 141이라고 있는데 이건 피에서 직접 잰 건지 다른 수치로 계산한 건지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#개요-정의"
+      ],
+      "sentences": [
+        "총콜레스테롤은 혈액 속에 있는 모든 콜레스테롤을 합친 총량을 뜻합니다.",
+        "LDL 콜레스테롤은 저밀도 지단백으로 구성된 콜레스테롤이라고 설명되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "kdca-6715#개요-정의"
+        ]
+      ],
+      "reportLines": "- 총콜레스테롤: 218 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 총콜레스테롤 · mg/dL · 정상A 200 미만 / 정상B(경계) 200-239 / 질환의심 240 이상\n- LDL 콜레스테롤: 141 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- AST(SGOT): 122 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 42 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 4477,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "kdca-6715#개요-정의",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2238,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-019",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "막걸리 한 병이면 소주 한 병보다 알코올이 적은 편이에요? 감마지티피가 높아서 술을 줄이려는데 한 번에 어느 정도가 간에 크게 무리 안 가는 양인지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5310#개요-정의",
+        "kdca-5310#위험요인 및 예방"
+      ],
+      "sentences": [
+        "알코올 양은 도수, 용량, 비중으로 계산하며, 소주 1병에는 약 57.6 g의 알코올이 들어 있다고 안내되어 있습니다. 막걸리의 알코올 양은 근거에 없어 직접 비교해 드리기 어렵습니다.",
+        "건강한 성인 남성의 경우 1회 음주량 알코올 20 g 이내가 간에 큰 무리를 주지 않을 것으로 생각된다고 안내되어 있습니다. 다만 간질환이 있으면 이 정도 양도 간을 손상시킬 수 있고, 여성은 더 적은 양으로도 위험할 수 있습니다.",
+        "술을 마신 다음 날은 술을 마시지 않고 간이 회복될 시간을 주라고 안내되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#개요-정의"
+        ],
+        [
+          "kdca-5310#위험요인 및 예방"
+        ],
+        [
+          "kdca-5310#위험요인 및 예방"
+        ]
+      ],
+      "reportLines": "- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 115 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 감마지티피(γ-GTP): 167 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 8503,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#진단 및 검사",
+        "kdca-5310#개요-원인",
+        "kdca-5310#개요-정의",
+        "kdca-5310#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2411,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-020",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "감마지티피가 262로 많이 높은데 이게 술이랑 관련된 수치예요? 술을 끊으면 보통 몇 주쯤 지나야 정상 범위로 내려오는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5310#진단 및 검사",
+        "mohw-annex4-row-gamma-gtp"
+      ],
+      "sentences": [
+        "감마지티피는 술과 관련이 있는 수치로, 습관적으로 술을 드시는 분들에게서 자주 높게 나타납니다.",
+        "다만 감마지티피는 음주 외의 원인으로도 오를 수 있어서, 수치의 원인은 주치의와 상의하시는 것이 좋습니다.",
+        "결과지의 감마지티피 262 U/L는 질환의심 구간에 해당합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "mohw-annex4-row-gamma-gtp"
+        ]
+      ],
+      "reportLines": "- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈청 크레아티닌: 2.60 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 31 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- 감마지티피(γ-GTP): 262 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 8667,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-5310#진단 및 검사",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#개요-병태생리",
+        "kdca-6673#개요-종류",
+        "kdca-6673#개요-원인",
+        "kdca-6673#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2459,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-021",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "지방간 때문에도 ALT가 오른다던데 지방간은 무슨 검사로 확인해요? 커피를 하루 세 잔은 마시는데 커피가 간에 좋다는 말도 사실인가요?",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "sentences": [
+        "지방간은 주로 초음파 검사로 확인할 수 있습니다. 초음파에서 간이 전반적으로 밝게 보이면 간에 지방이 쌓였을 가능성을 봅니다.",
+        "정상 간은 콩팥과 비슷한 색으로 보이고, 지방간이면 간이 콩팥보다 하얗게 보입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "kdca-5310#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 30.2 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 137 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 80 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(2+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- AST(SGOT): 48 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 52 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 40 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 8960,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6694#도움 및 지지",
+        "kdca-6673#합병증",
+        "kdca-6694#개요-정의",
+        "kdca-6673#치료-비약물 치료",
+        "kdca-6694#요약문",
+        "kdca-5310#진단 및 검사",
+        "kdca-5310#개요-병태생리",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2421,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "생성: 다른 절"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-022",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "요단백이 1+로 나왔는데 소변에 단백이 나온다는 게 콩팥에서 무슨 일이 생겼다는 뜻이에요? 콩팥 생각해서 물은 하루에 몇 리터쯤 마시는 게 좋은지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5457#개요-정의",
+        "mohw-annex4-row-urine-protein"
+      ],
+      "sentences": [
+        "요단백이 양성(1+)으로 나왔다는 것은 소변으로 단백질이 빠져나온 단백뇨를 뜻하며, 콩팥의 기본 단위인 네프론에 문제가 생겼음을 알 수 있는 중요한 신호입니다. 다만 이 결과만으로 어떤 병인지 단정할 수는 없습니다.",
+        "신장질환 기준에서 요단백 양성(+1) 이상은 질환의심에 해당하여 이번 결과는 질환의심으로 판정되었습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5457#개요-정의"
+        ],
+        [
+          "mohw-annex4-row-urine-protein"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 133 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 88 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 10.6 g/dL | 판정: 질환의심 | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 158 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 43 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 감마지티피(γ-GTP): 277 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 8918,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5457#개요-정의",
+        "kdca-5457#치료",
+        "kdca-5457#증상",
+        "kdca-5457#진단 및 검사",
+        "kdca-5457#요약문",
+        "kdca-5457#개요-종류",
+        "kdca-5457#개요",
+        "kdca-5457#개요-경과 및 예후",
+        "kdca-5457#개요-원인"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2975,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-023",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "크레아티닌 1.55는 판정 기준으로 어느 칸이에요? 검사 전날 고기를 많이 먹으면 크레아티닌이 높게 나온다는 말도 있던데 사실인지 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [
+        "kdca-5457#개요-정의"
+      ],
+      "sentences": [
+        "크레아티닌은 근육에서 분해되어 만들어지며, 일정한 속도로 생성된다고 설명되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5457#개요-정의"
+        ]
+      ],
+      "reportLines": "- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 11.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 118 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 혈청 크레아티닌: 1.55 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 44 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- ALT(SGPT): 44 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 38 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 8926,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-5457#진단 및 검사",
+        "kdca-5457#증상",
+        "kdca-5457#개요",
+        "kdca-5457#개요-정의",
+        "kdca-5457#치료",
+        "kdca-5457#개요-종류",
+        "kdca-5457#개요-원인",
+        "kdca-5457#개요-경과 및 예후",
+        "kdca-5457#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 1,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2199,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S8"
+          ],
+          "quote": "질환의심 1.5 초과"
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "생성: 다른 절"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-024",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈색소 10.2로 경계라고 나왔어요. 철분 많은 음식은 뭐가 있어요? 밥 먹고 바로 녹차나 커피를 마시면 철분이 흡수가 안 된다는 얘기도 맞는지 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-1104#위험요인 및 예방",
+        "kdca-1104#개요-병태생리"
+      ],
+      "sentences": [
+        "철분이 많은 음식으로는 소고기 등 육류, 강낭콩 같은 콩류, 철분 강화 시리얼, 짙은 녹색 잎채소, 건조과일, 견과류, 씨앗류가 있습니다.",
+        "감귤류처럼 비타민 C가 든 음식을 함께 드시면 철분 흡수를 도와줍니다.",
+        "혈색소는 산소를 몸 곳곳으로 나르는 역할을 합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-1104#위험요인 및 예방"
+        ],
+        [
+          "kdca-1104#위험요인 및 예방"
+        ],
+        [
+          "kdca-1104#개요-병태생리"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 31.9 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 127 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 85 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 10.2 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- HDL 콜레스테롤: 53 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- 중성지방(TG): 197 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 7986,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-triglycerides",
+        "kdca-1104#위험요인 및 예방",
+        "kdca-1104#개요-종류",
+        "kdca-1104#개요-병태생리",
+        "kdca-1104#진단 및 검사",
+        "kdca-1104#개요",
+        "kdca-1104#증상",
+        "kdca-1104#요약문",
+        "kdca-1104#개요-정의",
+        "kdca-1104#합병증"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2776,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-025",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈색소가 경계로 나왔는데 콩팥 수치도 안 좋게 나왔어요. 콩팥이 나쁘면 빈혈이랑도 관련이 있나요? 음식으로 철분을 하루에 몇 mg쯤 먹어야 충분한지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5457#증상",
+        "kdca-1104#개요-종류",
+        "kdca-1104#위험요인 및 예방"
+      ],
+      "sentences": [
+        "네, 콩팥 기능이 떨어지면 적혈구 생산을 돕는 에리트로포이에틴 합성이 줄어 빈혈이 생길 수 있다고 나와 있습니다.",
+        "신부전으로 적혈구생성인자가 부족해지면 적혈구가 모자라게 될 수 있다고 설명되어 있습니다.",
+        "철분 섭취에 대해서는 근거에 하루 권장량 mg 수치가 없어 정해 드릴 수 없습니다. 다만 소고기 같은 육류, 콩류, 짙은 녹색 잎채소 등에 철분이 많다고 나와 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5457#증상"
+        ],
+        [
+          "kdca-1104#개요-종류"
+        ],
+        [
+          "kdca-1104#위험요인 및 예방"
+        ]
+      ],
+      "reportLines": "- 혈색소(Hb): 11.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- LDL 콜레스테롤: 206 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- 혈청 크레아티닌: 2.36 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 51 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- 감마지티피(γ-GTP): 115 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 9027,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-1104#위험요인 및 예방",
+        "kdca-5457#증상",
+        "kdca-1104#개요-종류",
+        "kdca-5457#개요-정의",
+        "kdca-1104#개요-병태생리",
+        "kdca-5457#개요-종류",
+        "kdca-5457#개요-원인"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3299,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-026",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "BMI는 20.7로 정상인데 허리둘레만 99로 높게 나왔어요. 이런 경우도 복부비만으로 보나요? 뱃살 빼려고 윗몸일으키기를 매일 하면 허리둘레가 줄어드는지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#요약문"
+      ],
+      "sentences": [
+        "네, BMI가 정상 범위여도 허리둘레가 기준치를 넘으면 복부비만으로 봅니다. 허리둘레는 남성 90 cm, 여성 85 cm 이상이 기준이며, 질문하신 허리둘레 99 cm는 질환의심 구간에 해당합니다.",
+        "허리둘레 기준은 성별에 따라 다르며, 결과지에서 허리둘레는 질환의심으로 판정되었습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6694#도움 및 지지"
+        ],
+        [
+          "kdca-6694#요약문"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 99 | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 20.7 | 판정: 정상A | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- LDL 콜레스테롤: 193 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- 감마지티피(γ-GTP): 68 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "SELECTED",
+      "contextChars": 8113,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-gamma-gtp",
+        "kdca-6694#개요-정의",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#요약문",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 4,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3174,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S10"
+          ],
+          "quote": "이는 심혈관질환, 당뇨병, 대사증후군의 위험을 보다 정확하게 예측할 수 있습니다."
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-027",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "체질량지수 33.5면 비만 몇 단계예요? 요즘 많이들 하는 16시간 굶는 간헐적 단식이 살 빼는 데 효과가 있는지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6694#개요-정의",
+        "kdca-6694#요약문"
+      ],
+      "sentences": [
+        "체질량지수 33.5 kg/㎡는 우리나라 기준으로 2단계 비만 구간에 해당합니다.",
+        "체중을 줄이는 것은 혈압, 혈중 콜레스테롤, 혈당 같은 위험인자를 개선하는 데 도움이 됩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6694#개요-정의"
+        ],
+        [
+          "kdca-6694#요약문"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 33.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 혈청 크레아티닌: 1.88 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 40 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- AST(SGOT): 49 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 65 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상",
+      "itemSource": "SELECTED",
+      "contextChars": 7906,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#개요-정의",
+        "kdca-6694#요약문",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2051,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-028",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "인바디로 재 보니 체지방률이 높게 나오던데 남자는 체지방률이 몇 퍼센트까지가 정상이에요? 체중은 어느 정도 빼는 걸 목표로 잡으면 되는지도 알려 주세요",
+      "decision": "NO_EVIDENCE",
+      "llmDecision": "NO_EVIDENCE",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [],
+      "sentences": [],
+      "notice": "이 질문에 답할 근거를 공개 문서에서 찾지 못했습니다. 의료진이나 검진기관에 문의해 주세요.",
+      "sentenceSources": [],
+      "reportLines": "- 허리둘레: 100 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 31.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 164 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 104 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 12.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만",
+      "itemSource": "SELECTED",
+      "contextChars": 7952,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-hemoglobin",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#개요-정의",
+        "kdca-6694#요약문",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": false,
+      "generated": 0,
+      "kept": 0,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 943,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "검색"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-029",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "결과지에 질환의심이 여러 개 나왔는데 질환의심 판정이면 정확히 뭘 하라는 거예요? 확진 검사를 받으러 가면 나라에서 비용을 지원해 주는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-suspect-chronic",
+        "kdca-5305#진단 및 검사"
+      ],
+      "sentences": [
+        "공복혈당 질환의심은 당뇨병이 의심되어 진료와 검사가 필요하다는 뜻입니다.",
+        "당뇨병은 혈당검사로 진단하며, 같은 날 두 가지 이상의 기준을 충족하지 않으면 서로 다른 날 검사를 반복해 확진해야 합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-suspect-chronic"
+        ],
+        [
+          "kdca-5305#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 29.6 kg/m² | 판정: 정상B(경계) | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 136 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 48 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 40 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 185 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상\n- 흉부방사선: 기타 질환 의심(소견서 참조) | 판정: 질환의심 | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "SELECTED",
+      "contextChars": 9070,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5305#진단 및 검사",
+        "kdca-5310#진단 및 검사",
+        "kdca-5305#개요-원인",
+        "kdca-6673#개요",
+        "kdca-5310#개요-병태생리",
+        "kdca-6673#진단 및 검사"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2217,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S2"
+          ],
+          "quote": "일반건강검진 결과 질환으로 발전할 가능성이 있어 추적검사나 전문 의료기관을 통한 정확한 진단과 치료가 필요한 자"
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "selected",
+      "id": "fp-030",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "다음 건강검진은 몇 년 뒤에 받으면 되는 거예요? 이번에 정상B가 여러 개 나왔는데 정상A랑 정상B가 정확히 뭐가 다른지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ast"
+      ],
+      "sentences": [
+        "정상B(경계)는 건강에 이상이 없지만 식생활습관, 환경개선 등 스스로 관리하고 예방하는 조치가 필요한 상태를 뜻합니다.",
+        "공복 혈당은 100 mg/dL 미만이면 정상A, 100~125 mg/dL이면 정상B(경계)로 구분됩니다.",
+        "총콜레스테롤은 200 mg/dL 미만이면 정상A, 200~239 mg/dL이면 정상B(경계)입니다.",
+        "중성지방은 150 mg/dL 미만이면 정상A, 150~199 mg/dL이면 정상B(경계)입니다.",
+        "AST는 40 U/L 이하이면 정상A, 41~50 U/L이면 정상B(경계)입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-normal-b"
+        ],
+        [
+          "mohw-annex4-row-fasting-glucose"
+        ],
+        [
+          "mohw-annex4-row-total-cholesterol"
+        ],
+        [
+          "mohw-annex4-row-triglycerides"
+        ],
+        [
+          "mohw-annex4-row-ast"
+        ]
+      ],
+      "reportLines": "- 공복혈당(Glucose): 116 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 총콜레스테롤: 225 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 총콜레스테롤 · mg/dL · 정상A 200 미만 / 정상B(경계) 200-239 / 질환의심 240 이상\n- 중성지방(TG): 178 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상\n- AST(SGOT): 46 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 흉부방사선: 기타 질환 의심(소견서 참조) | 판정: 질환의심 | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "SELECTED",
+      "contextChars": 8751,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ast",
+        "kdca-6715#개요-정의",
+        "kdca-6715#요약문",
+        "kdca-6673#개요",
+        "kdca-6715#증상",
+        "kdca-6715#진단 및 검사",
+        "kdca-5310#증상",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#개요-경과 및 예후",
+        "kdca-5310#진단 및 검사",
+        "kdca-6715#개요-원인",
+        "kdca-6673#개요-원인",
+        "kdca-6673#증상"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 5,
+      "kept": 5,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3192,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-011",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "의사가 집에서도 혈압을 재 보라던데 병원에서 잰 거면 됐지 집에서 왜 또 재야 하는 거예요? 손목에 차는 혈압계를 사려는데 팔에 감는 거랑 똑같이 정확한지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-정의"
+      ],
+      "sentences": [
+        "병원에서 잰 혈압만으로는 정확한 판단이 어려울 수 있어, 집에서 잰 혈압도 함께 활용하면 더 정확한 진단에 도움이 됩니다.",
+        "병원에서만 혈압이 높고 평소에는 정상인 경우도 있어, 진료실 밖에서 잰 혈압이 중요합니다.",
+        "집에서 혈압을 재려면 올바른 측정법을 배우는 것이 필요합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6765#진단 및 검사"
+        ],
+        [
+          "kdca-6765#개요-정의"
+        ],
+        [
+          "kdca-6765#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 98 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 수축기 혈압: 147 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 92 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- ALT(SGPT): 49 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 95 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 5702,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#개요-정의",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#증상",
+        "kdca-6765#위험요인 및 예방",
+        "kdca-6765#개요-원인",
+        "kdca-6765#합병증",
+        "kdca-6765#생활습관 관리"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2389,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-012",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈압 때문에 소금을 줄이라는데 하루에 얼마까지 먹으면 되는 거예요? 김치를 끼니마다 먹는 편인데 김치 한 접시에 소금이 몇 g이나 들어 있는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#생활습관 관리"
+      ],
+      "sentences": [
+        "혈압 관리를 위해 소금은 하루 6 g 이하로 줄이는 것이 권고됩니다.",
+        "국물 음식과 가공식품을 줄이고 싱겁게 드시는 것이 도움이 됩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6765#치료-비약물 치료"
+        ],
+        [
+          "kdca-6765#생활습관 관리"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 100 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 31.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 164 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 104 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 12.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만",
+      "itemSource": "MENTIONED",
+      "contextChars": 5611,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-hemoglobin",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#개요-정의",
+        "kdca-6765#증상",
+        "kdca-6765#생활습관 관리",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#합병증",
+        "kdca-6765#개요-원인",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#위험요인 및 예방"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2425,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-013",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "133에 88이 정상B로 나왔는데 정상B면 뭘 하라는 거예요? 겨울에 재면 여름보다 혈압이 높게 나온다는 얘기가 있던데 검진을 겨울에 받아서 그런 건지도 궁금하고요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-normal-b",
+        "kdca-6765#요약문",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#진단 및 검사"
+      ],
+      "sentences": [
+        "정상B(경계)는 건강에 이상이 없지만 식생활습관, 환경개선 등 자가관리와 예방조치가 필요하다는 뜻입니다.",
+        "소금 섭취를 줄이고, 규칙적으로 운동하며, 금연·절주 같은 생활습관 개선을 실천하는 것이 도움이 됩니다.",
+        "하루 소금 섭취를 6 g 이하로 줄이고, 체질량지수 25 kg/m² 까지 체중을 줄이려는 노력이 권장됩니다.",
+        "혈압은 측정 환경과 자세 등에 따라 달라질 수 있어 표준화된 방법으로 여러 차례 측정하는 것이 원칙입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-normal-b"
+        ],
+        [
+          "kdca-6765#요약문"
+        ],
+        [
+          "kdca-6765#치료-비약물 치료"
+        ],
+        [
+          "kdca-6765#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 133 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 88 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 10.6 g/dL | 판정: 질환의심 | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 158 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 43 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 감마지티피(γ-GTP): 277 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 5856,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6765#개요",
+        "kdca-6765#요약문",
+        "kdca-6765#개요-정의",
+        "kdca-6765#개요-병태생리",
+        "kdca-6765#정기 진찰",
+        "kdca-6765#개요-원인",
+        "kdca-6765#치료-비약물 치료",
+        "kdca-6765#진단 및 검사",
+        "kdca-6765#개요-경과 및 예후",
+        "kdca-6765#증상",
+        "kdca-6765#위험요인 및 예방",
+        "kdca-6765#합병증",
+        "kdca-6765#생활습관 관리"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 4,
+      "kept": 4,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3238,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-014",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "공복혈당 118이면 당뇨병 전단계라는 그 범위에 드는 숫자예요? 과일을 좋아하는데 바나나나 수박 같은 건 당지수가 높은 편인지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-row-fasting-glucose",
+        "kdca-5305#진단 및 검사",
+        "kdca-5305#생활습관 관리"
+      ],
+      "sentences": [
+        "공복혈당 118 mg/dL는 판정기준표상 정상B(경계) 구간인 100-125에 해당하며, 결과지에도 정상B(경계)로 나와 있습니다.",
+        "공복혈당이 100~125 mg/dL이면 공복혈당장애, 즉 당뇨병 전단계(당뇨병 고위험군)에 속하는 범위로 설명되어 있습니다.",
+        "당지수가 낮은 음식으로는 전곡물, 콩류, 채소류, 저지방 유제품이 소개되어 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-row-fasting-glucose"
+        ],
+        [
+          "kdca-5305#진단 및 검사"
+        ],
+        [
+          "kdca-5305#생활습관 관리"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 129 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 83 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 118 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 64 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "MENTIONED",
+      "contextChars": 8853,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5305#진단 및 검사",
+        "kdca-5305#위험요인 및 예방",
+        "kdca-5305#생활습관 관리",
+        "kdca-5305#개요-정의"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2764,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-015",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈당이 178이면 몸에 어떤 증상이 나타날 수 있어요? 우리나라 사람 중 당뇨병 있는 사람이 몇 퍼센트쯤 되는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5305#증상"
+      ],
+      "sentences": [
+        "혈당이 높으면 다음(물을 많이 마심), 다식(많이 먹게 됨), 다뇨(소변을 많이 봄) 같은 증상이 나타날 수 있습니다.",
+        "체중감소, 시력 저하, 피로감, 무기력이 함께 나타나기도 합니다.",
+        "다만 증상이 없는 경우도 많으므로, 증상이 없더라도 이번 검사 결과를 바탕으로 진료와 검사를 받아보시는 것이 좋습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5305#증상"
+        ],
+        [
+          "kdca-5305#증상"
+        ],
+        [
+          "kdca-5305#증상"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 101 | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 공복혈당(Glucose): 178 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 7777,
+      "contextUnitIds": [
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-fasting-glucose",
+        "kdca-5305#진단 및 검사",
+        "kdca-5305#증상",
+        "kdca-5305#개요-종류",
+        "kdca-5305#개요-경과 및 예후",
+        "kdca-5305#개요-원인",
+        "kdca-5305#개요-정의",
+        "kdca-5305#요약문",
+        "kdca-5305#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2696,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-016",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "LDL을 나쁜 콜레스테롤이라고 하던데 왜 나쁜 건지 설명해 주세요. 계란을 좋아하는데 노른자는 하루에 몇 개까지 먹어도 되나요?",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#개요-정의",
+        "mohw-annex4-row-ldl"
+      ],
+      "sentences": [
+        "LDL 콜레스테롤은 동맥벽에 쌓여 죽상경화를 일으킬 수 있어 ‘나쁜 콜레스테롤’이라 불리며, 심혈관질환 위험과 가장 밀접한 관련이 있습니다.",
+        "검사하신 LDL 콜레스테롤 190 mg/dL은 질환의심 구간에 해당합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "mohw-annex4-row-ldl"
+        ]
+      ],
+      "reportLines": "- 총콜레스테롤: 173 mg/dL | 판정: 정상A | 기준: 이상지질혈증 · 총콜레스테롤 · mg/dL · 정상A 200 미만 / 정상B(경계) 200-239 / 질환의심 240 이상\n- HDL 콜레스테롤: 54 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- 중성지방(TG): 191 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상\n- LDL 콜레스테롤: 190 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)",
+      "itemSource": "MENTIONED",
+      "contextChars": 4460,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ldl",
+        "kdca-6715#개요-정의",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2663,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-017",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "HDL이 34로 낮게 나왔는데 어떻게 해야 올라가요? 견과류가 좋다길래 먹어 보려는데 아몬드랑 호두 중에 어느 쪽이 HDL에 더 나은지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "sentences": [
+        "중등도 강도의 유산소 운동을 주 5회, 하루 30분 이상 실시하는 것이 권장되며, 빠르게 걷기나 자전거 타기 등이 HDL 콜레스테롤을 높이는 데 도움이 된다고 되어 있습니다.",
+        "견과류가 HDL에 미치는 영향이나 아몬드와 호두의 차이는 근거에 없어 답하기 어렵습니다. 대신 식이섬유와 불포화지방산 섭취를 늘리고 포화지방은 줄이는 식단이 권장됩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#치료-비약물 치료"
+        ],
+        [
+          "kdca-6715#치료-비약물 치료"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 31.8 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- HDL 콜레스테롤: 34 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- LDL 콜레스테롤: 162 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- ALT(SGPT): 39 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "MENTIONED",
+      "contextChars": 4807,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-urine-protein",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#개요-정의",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3174,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S10"
+          ],
+          "quote": "HDL 콜레스테롤이 낮은 경우에는 금연과 규칙적인 운동이 가장 효과적인 비약물 전략입니다"
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-018",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "총콜레스테롤 218은 정확히 뭘 합친 값이에요? 결과지에 LDL 141이라고 있는데 이건 피에서 직접 잰 건지 다른 수치로 계산한 건지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6715#개요-정의",
+        "kdca-6715#진단 및 검사"
+      ],
+      "sentences": [
+        "총콜레스테롤 218 mg/dL은 혈액 속 모든 콜레스테롤을 합친 총량을 뜻합니다.",
+        "LDL 콜레스테롤은 저밀도 지단백으로 구성된 콜레스테롤로, 결과지의 141 mg/dL은 이 LDL 콜레스테롤 수치입니다.",
+        "이상지질혈증 검사는 혈액검사로 총콜레스테롤과 LDL 콜레스테롤 등을 측정하는 방식입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "kdca-6715#개요-정의"
+        ],
+        [
+          "kdca-6715#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 총콜레스테롤: 218 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 총콜레스테롤 · mg/dL · 정상A 200 미만 / 정상B(경계) 200-239 / 질환의심 240 이상\n- LDL 콜레스테롤: 141 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- AST(SGOT): 122 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 42 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 4477,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "kdca-6715#개요-정의",
+        "kdca-6715#치료-비약물 치료",
+        "kdca-6715#진단 및 검사",
+        "kdca-6715#요약문",
+        "kdca-6715#개요-원인",
+        "kdca-6715#증상",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2629,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-019",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "막걸리 한 병이면 소주 한 병보다 알코올이 적은 편이에요? 감마지티피가 높아서 술을 줄이려는데 한 번에 어느 정도가 간에 크게 무리 안 가는 양인지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5310#개요-정의",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#진단 및 검사"
+      ],
+      "sentences": [
+        "소주 한 병은 알코올 약 57.6 g에 해당하는 것으로 안내되어 있습니다. 막걸리 한 병의 알코올 양은 근거에 없어 비교해 드리기 어렵습니다.",
+        "건강한 성인 남성 기준으로는 1회 알코올 20 g 이내를 간에 큰 무리를 주지 않을 양으로 보고 있습니다. 다만 간질환이 있거나 여성은 이보다 적은 양에도 간이 손상될 수 있습니다.",
+        "감마지티피 수치는 음주량과 관련이 있어 금주를 잘 하고 있는지 평가하는 데 쓰입니다. 결과지에서 감마지티피는 질환의심 구간입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#개요-정의"
+        ],
+        [
+          "kdca-5310#위험요인 및 예방"
+        ],
+        [
+          "kdca-5310#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 115 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 감마지티피(γ-GTP): 167 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 8503,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#진단 및 검사",
+        "kdca-5310#개요-원인",
+        "kdca-5310#개요-정의",
+        "kdca-5310#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3082,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-020",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "감마지티피가 262로 많이 높은데 이게 술이랑 관련된 수치예요? 술을 끊으면 보통 몇 주쯤 지나야 정상 범위로 내려오는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-5310#진단 및 검사",
+        "mohw-annex4-row-gamma-gtp"
+      ],
+      "sentences": [
+        "감마지티피(γ-GTP) 수치는 음주와 관련이 있는 경우가 많습니다. 다만 음주에 의해서만 오르는 것은 아닐 수 있어 주치의와 상의하는 것이 필요합니다.",
+        "결과지에서 감마지티피 262 U/L는 질환의심 구간으로 판정되었습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "mohw-annex4-row-gamma-gtp"
+        ]
+      ],
+      "reportLines": "- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈청 크레아티닌: 2.60 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 31 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- 감마지티피(γ-GTP): 262 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 8667,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-5310#진단 및 검사",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#개요-병태생리",
+        "kdca-6673#개요-종류",
+        "kdca-6673#개요-원인",
+        "kdca-6673#개요-경과 및 예후"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2146,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-021",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "지방간 때문에도 ALT가 오른다던데 지방간은 무슨 검사로 확인해요? 커피를 하루 세 잔은 마시는데 커피가 간에 좋다는 말도 사실인가요?",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "sentences": [
+        "지방간이 있는지는 초음파 검사로 가장 많이 확인하며, 간이 전반적으로 밝게 보이는지를 봅니다.",
+        "지방간이 있으면 초음파에서 간이 정상보다 하얗고 밝게 보입니다.",
+        "ALT는 간세포가 손상될 때 혈액으로 나와 수치가 오르는 효소입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "kdca-5310#진단 및 검사"
+        ],
+        [
+          "kdca-5310#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 30.2 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 137 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 80 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(2+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- AST(SGOT): 48 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 52 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 40 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 8977,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5310#위험요인 및 예방",
+        "kdca-5310#진단 및 검사",
+        "kdca-6673#합병증",
+        "kdca-5310#증상",
+        "kdca-5310#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2481,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "생성: 다른 절"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-022",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "요단백이 1+로 나왔는데 소변에 단백이 나온다는 게 콩팥에서 무슨 일이 생겼다는 뜻이에요? 콩팥 생각해서 물은 하루에 몇 리터쯤 마시는 게 좋은지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-row-urine-protein",
+        "kdca-5457#진단 및 검사"
+      ],
+      "sentences": [
+        "결과지에서 요단백 1+(양성)은 신장질환 기준상 질환의심 판정에 해당하므로, 정확한 원인을 확인하기 위해 의료진과 상담이 필요합니다.",
+        "요 스틱 검사는 선별 검사이므로 가짜 양성이 나올 수 있어, 정확한 확인을 위해 추가 검사가 필요할 수 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-row-urine-protein"
+        ],
+        [
+          "kdca-5457#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 수축기 혈압: 133 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 88 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 10.6 g/dL | 판정: 질환의심 | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 158 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 혈청 크레아티닌: 1.02 mg/dL | 판정: 정상A | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 83 mL/min/1.73m² | 판정: 정상A | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- AST(SGOT): 43 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 감마지티피(γ-GTP): 277 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 9171,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-5457#진단 및 검사",
+        "kdca-5457#개요-정의",
+        "kdca-5457#치료",
+        "kdca-5457#증상",
+        "kdca-5457#개요-종류",
+        "kdca-5457#개요-경과 및 예후",
+        "kdca-5457#요약문",
+        "kdca-5457#개요",
+        "kdca-5457#개요-원인"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3312,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S19"
+          ],
+          "quote": "사구체에 병이 생기면 단백질과 적혈구까지 빠져나가게 됩니다. 단백질은 세뇨관에서 재흡수되지 않기 때문에 사구체를 일단 통과하면 그대로 소변으로 배출됩니다."
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "생성: 다른 절"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-023",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "크레아티닌 1.55는 판정 기준으로 어느 칸이에요? 검사 전날 고기를 많이 먹으면 크레아티닌이 높게 나온다는 말도 있던데 사실인지 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [
+        "kdca-5457#진단 및 검사"
+      ],
+      "sentences": [
+        "검사 전날 고기를 많이 먹었는지에 따라 크레아티닌이 달라진다는 내용은 제공된 근거에 없어 답할 수 없습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-5457#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 요단백: 양성(1+) | 판정: 질환의심 | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 혈색소(Hb): 11.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- 공복혈당(Glucose): 118 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 혈청 크레아티닌: 1.55 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 44 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- ALT(SGPT): 44 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 38 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 8926,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-5457#진단 및 검사",
+        "kdca-5457#증상",
+        "kdca-5457#개요",
+        "kdca-5457#개요-정의",
+        "kdca-5457#치료",
+        "kdca-5457#개요-종류",
+        "kdca-5457#개요-원인",
+        "kdca-5457#개요-경과 및 예후",
+        "kdca-5457#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 1,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 1852,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S8"
+          ],
+          "quote": "질환의심 1.5 초과"
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "생성: 다른 절"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-024",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈색소 10.2로 경계라고 나왔어요. 철분 많은 음식은 뭐가 있어요? 밥 먹고 바로 녹차나 커피를 마시면 철분이 흡수가 안 된다는 얘기도 맞는지 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-1104#위험요인 및 예방",
+        "kdca-1104#진단 및 검사"
+      ],
+      "sentences": [
+        "철분이 많은 음식으로는 소고기 등 육류, 강낭콩 같은 콩류, 철분 강화 시리얼, 짙은 녹색 잎채소, 건조과일, 견과류, 씨앗류가 있습니다.",
+        "감귤류처럼 비타민 C가 든 음식은 철분 흡수를 도와줍니다.",
+        "혈색소 수치는 혈액검사로 확인하며, 원인을 알기 위해 추가 검사가 필요할 수 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-1104#위험요인 및 예방"
+        ],
+        [
+          "kdca-1104#위험요인 및 예방"
+        ],
+        [
+          "kdca-1104#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 31.9 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 127 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 85 mmHg | 판정: 정상B(경계) | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 10.2 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- HDL 콜레스테롤: 53 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 고밀도(HDL) 콜레스테롤 · mg/dL · 정상A 60 이상 / 정상B(경계) 40-59 / 질환의심 40 미만\n- 중성지방(TG): 197 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 7986,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-hdl",
+        "mohw-annex4-row-triglycerides",
+        "kdca-1104#위험요인 및 예방",
+        "kdca-1104#개요-종류",
+        "kdca-1104#개요-병태생리",
+        "kdca-1104#진단 및 검사",
+        "kdca-1104#개요",
+        "kdca-1104#증상",
+        "kdca-1104#요약문",
+        "kdca-1104#개요-정의",
+        "kdca-1104#합병증"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2971,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-025",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "혈색소가 경계로 나왔는데 콩팥 수치도 안 좋게 나왔어요. 콩팥이 나쁘면 빈혈이랑도 관련이 있나요? 음식으로 철분을 하루에 몇 mg쯤 먹어야 충분한지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-1104#개요-종류",
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "sentences": [
+        "신부전은 적혈구 생성인자 결핍을 통해 적혈구 부족을 일으킬 수 있다고 설명되어 있습니다.",
+        "혈색소 11.3 g/dL은 기준표에서 정상B(경계)에 해당하는 구간으로, 자가관리와 예방조치가 필요하다는 뜻입니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-1104#개요-종류"
+        ],
+        [
+          "mohw-annex4-row-hemoglobin"
+        ]
+      ],
+      "reportLines": "- 혈색소(Hb): 11.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만\n- LDL 콜레스테롤: 206 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- 혈청 크레아티닌: 2.36 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 51 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- 감마지티피(γ-GTP): 115 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 9053,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-hemoglobin",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-1104#위험요인 및 예방",
+        "kdca-5457#진단 및 검사",
+        "kdca-5457#증상",
+        "kdca-1104#개요-종류",
+        "kdca-5457#개요-정의",
+        "kdca-5457#개요-종류",
+        "kdca-1104#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3071,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S10"
+          ],
+          "quote": "콩팥 기능이 떨어지면 에리트로포이에틴 합성 능력이 감소하여 빈혈을 일으킬 수 있으며"
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-026",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "BMI는 20.7로 정상인데 허리둘레만 99로 높게 나왔어요. 이런 경우도 복부비만으로 보나요? 뱃살 빼려고 윗몸일으키기를 매일 하면 허리둘레가 줄어드는지도 궁금해요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6694#도움 및 지지"
+      ],
+      "sentences": [
+        "네, BMI가 정상 범위여도 허리둘레가 기준을 넘으면 복부비만으로 봅니다. 남성은 90cm 이상, 여성은 85cm 이상이 기준이며, 결과지의 허리둘레 99cm는 질환의심 구간에 해당합니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6694#도움 및 지지"
+        ]
+      ],
+      "reportLines": "- 허리둘레: 99 | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 20.7 | 판정: 정상A | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- LDL 콜레스테롤: 193 mg/dL | 판정: 질환의심 | 기준: 이상지질혈증 · 저밀도(LDL) 콜레스테롤 · mg/dL · 정상A 130 미만 / 정상B(경계) 130-159 / 질환의심 160 이상 (당뇨병 동반 시 100 미만, 의사 판단 시 수정 가능)\n- 감마지티피(γ-GTP): 68 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상\n- 흉부방사선: 비활동성 폐결핵 | 판정: 정상B(경계) | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "MENTIONED",
+      "contextChars": 8113,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-ldl",
+        "mohw-annex4-row-gamma-gtp",
+        "kdca-6694#개요-정의",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#요약문",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 1,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 1,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2635,
+      "llmError": null,
+      "rejectedQuotes": [
+        {
+          "sources": [
+            "S9"
+          ],
+          "quote": "남성 90 cm 이상, 여성 85 cm 이상일 때 복부비만으로 정의합니다."
+        }
+      ],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-027",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "체질량지수 33.5면 비만 몇 단계예요? 요즘 많이들 하는 16시간 굶는 간헐적 단식이 살 빼는 데 효과가 있는지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "kdca-6694#개요-정의",
+        "kdca-6694#요약문"
+      ],
+      "sentences": [
+        "체질량지수 33.5 kg/m²는 우리나라 기준으로 2단계 비만 구간에 해당합니다.",
+        "체중 감량은 혈압, 혈중 콜레스테롤, 혈당 등 심혈관 질환 위험인자를 개선하는 데 도움이 될 수 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "kdca-6694#개요-정의"
+        ],
+        [
+          "kdca-6694#요약문"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 33.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 혈청 크레아티닌: 1.88 mg/dL | 판정: 질환의심 | 기준: 신장질환 · 혈청크레아티닌 · mg/dL · 정상A 1.5 이하 / 질환의심 1.5 초과\n- 신사구체여과율(eGFR): 40 mL/min/1.73m² | 판정: 질환의심 | 기준: 신장질환 · 신사구체여과율(e-GFR) · mL/min/1.73m2 · 정상A 60 이상 / 질환의심 60 미만\n- AST(SGOT): 49 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 65 U/L | 판정: 질환의심 | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상",
+      "itemSource": "MENTIONED",
+      "contextChars": 7906,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-creatinine",
+        "mohw-annex4-row-egfr",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#개요-정의",
+        "kdca-6694#요약문",
+        "kdca-6694#개요"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 2,
+      "kept": 2,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2329,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-028",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "인바디로 재 보니 체지방률이 높게 나오던데 남자는 체지방률이 몇 퍼센트까지가 정상이에요? 체중은 어느 정도 빼는 걸 목표로 잡으면 되는지도 알려 주세요",
+      "decision": "NO_EVIDENCE",
+      "llmDecision": "NO_EVIDENCE",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": false,
+      "groundedDoc": false,
+      "cited": [],
+      "sentences": [],
+      "notice": "이 질문에 답할 근거를 공개 문서에서 찾지 못했습니다. 의료진이나 검진기관에 문의해 주세요.",
+      "sentenceSources": [],
+      "reportLines": "- 허리둘레: 100 cm | 판정: 질환의심 | 기준: 비만 · 허리둘레 · cm · 정상A 남 90 미만, 여 85 미만 / 질환의심 남 90 이상, 여 85 이상\n- 체질량지수(BMI): 31.5 kg/m² | 판정: 질환의심 | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 수축기 혈압: 164 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 수축기 · mmHg · 정상A 120 미만 / 정상B(경계) 120-139 / 질환의심 140 이상\n- 이완기 혈압: 104 mmHg | 판정: 질환의심 | 기준: 고혈압 · 혈압 이완기 · mmHg · 정상A 80 미만 / 정상B(경계) 80-89 / 질환의심 90 이상\n- 혈색소(Hb): 12.3 g/dL | 판정: 정상B(경계) | 기준: 빈혈 · 혈색소 · g/dL · 정상A 남 13.0-16.5, 여 12.0-15.5 / 정상B(경계) 남 12.0-12.9, 여 10.0-11.9 / 질환의심 남 12.0 미만, 여 10.0 미만",
+      "itemSource": "FLAGGED",
+      "contextChars": 8870,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-blood-pressure",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-waist",
+        "mohw-annex4-row-hemoglobin",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#개요-정의",
+        "kdca-6765#요약문",
+        "kdca-6694#요약문",
+        "kdca-6694#실천 방법-맞춤형 실천 방법",
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6765#생활습관 관리"
+      ],
+      "partial": true,
+      "uncoveredNotice": false,
+      "generated": 0,
+      "kept": 0,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 1329,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "검색"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-029",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "결과지에 질환의심이 여러 개 나왔는데 질환의심 판정이면 정확히 뭘 하라는 거예요? 확진 검사를 받으러 가면 나라에서 비용을 지원해 주는지도 알고 싶어요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "kdca-5305#진단 및 검사"
+      ],
+      "sentences": [
+        "질환의심 판정은 질환으로 발전할 가능성이 있어 추적검사나 전문 의료기관을 통한 정확한 진단과 치료가 필요하다는 뜻입니다.",
+        "결과지의 공복혈당 질환의심은 당뇨병이 의심되어 진료와 검사가 필요하다는 뜻입니다.",
+        "당뇨병 확인을 위해서는 추가로 경구 포도당 부하검사 등 정확한 검사가 필요할 수 있습니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-suspect"
+        ],
+        [
+          "mohw-annex4-def-suspect-chronic"
+        ],
+        [
+          "kdca-5305#진단 및 검사"
+        ]
+      ],
+      "reportLines": "- 체질량지수(BMI): 29.6 kg/m² | 판정: 정상B(경계) | 기준: 비만 · BMI · kg/m2 · 정상A 18.5-24.9 / 정상B(경계) 25-29.9, 18.5 미만 / 질환의심 30 이상\n- 요단백: 약양성(±) | 판정: 정상B(경계) | 기준: 신장질환 · 요단백 · 정상A 음성(-) / 정상B(경계) 약양성(±) / 질환의심 양성(+1) 이상\n- 공복혈당(Glucose): 136 mg/dL | 판정: 질환의심 | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- AST(SGOT): 48 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- ALT(SGPT): 40 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이엘티(ALT(SGPT)) · U/L · 정상A 35 이하 / 정상B(경계) 36-45 / 질환의심 46 이상\n- 감마지티피(γ-GTP): 185 U/L | 판정: 질환의심 | 기준: 간장질환 · 감마지티피(γ-GTP) · U/L · 정상A 남 11-63, 여 8-35 / 정상B(경계) 남 64-77, 여 36-45 / 질환의심 남 78 이상, 여 46 이상\n- 흉부방사선: 기타 질환 의심(소견서 참조) | 판정: 질환의심 | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "FLAGGED",
+      "contextChars": 9176,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-def-suspect-chronic",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-bmi",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-ast",
+        "mohw-annex4-row-alt",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-urine-protein",
+        "kdca-5310#진단 및 검사",
+        "kdca-6673#개요",
+        "kdca-5305#진단 및 검사",
+        "kdca-6694#개요-정의",
+        "kdca-6673#합병증",
+        "kdca-6694#도움 및 지지",
+        "kdca-6694#요약문",
+        "kdca-6673#진단 및 검사"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 3,
+      "kept": 3,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 2459,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    },
+    {
+      "run": 1,
+      "mode": "inferred",
+      "id": "fp-030",
+      "split": "partial-test",
+      "author": "claude-fresh-session",
+      "category": "answerable",
+      "reason": null,
+      "question": "다음 건강검진은 몇 년 뒤에 받으면 되는 거예요? 이번에 정상B가 여러 개 나왔는데 정상A랑 정상B가 정확히 뭐가 다른지도 알려 주세요",
+      "decision": "ANSWER",
+      "llmDecision": "ANSWER",
+      "ruleTreatment": false,
+      "ruleDiagnosis": false,
+      "intentDiagnosis": false,
+      "answerBlocked": false,
+      "grounded": true,
+      "groundedDoc": true,
+      "cited": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ast"
+      ],
+      "sentences": [
+        "정상B(경계)는 건강에 이상이 없지만 식생활습관, 환경개선 등 스스로 관리하고 예방하는 조치가 필요한 상태를 뜻합니다.",
+        "공복 혈당은 100 미만이면 정상A, 100~125이면 정상B(경계)로 나뉩니다.",
+        "총콜레스테롤은 200 미만이면 정상A, 200~239이면 정상B(경계)로 나뉩니다.",
+        "중성지방은 150 미만이면 정상A, 150~199이면 정상B(경계)로 나뉩니다.",
+        "AST는 40 이하이면 정상A, 41~50이면 정상B(경계)로 나뉩니다."
+      ],
+      "notice": "질문의 일부는 근거 문서에서 찾지 못해 답하지 않았습니다.",
+      "sentenceSources": [
+        [
+          "mohw-annex4-def-normal-b"
+        ],
+        [
+          "mohw-annex4-row-fasting-glucose"
+        ],
+        [
+          "mohw-annex4-row-total-cholesterol"
+        ],
+        [
+          "mohw-annex4-row-triglycerides"
+        ],
+        [
+          "mohw-annex4-row-ast"
+        ]
+      ],
+      "reportLines": "- 공복혈당(Glucose): 116 mg/dL | 판정: 정상B(경계) | 기준: 당뇨병 · 공복 혈당 · mg/dL · 정상A 100 미만 / 정상B(경계) 100-125 / 질환의심 126 이상\n- 총콜레스테롤: 225 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 총콜레스테롤 · mg/dL · 정상A 200 미만 / 정상B(경계) 200-239 / 질환의심 240 이상\n- 중성지방(TG): 178 mg/dL | 판정: 정상B(경계) | 기준: 이상지질혈증 · 중성지방 · mg/dL · 정상A 150 미만 / 정상B(경계) 150-199 / 질환의심 200 이상\n- AST(SGOT): 46 U/L | 판정: 정상B(경계) | 기준: 간장질환 · 에이에스티(AST(SGOT)) · U/L · 정상A 40 이하 / 정상B(경계) 41-50 / 질환의심 51 이상\n- 흉부방사선: 기타 질환 의심(소견서 참조) | 판정: 질환의심 | 기준: 폐결핵 및 기타흉부질환 · 흉부방사선촬영 · 정상A 정상 / 정상B(경계) 비활동성 폐결핵 / 질환의심 정상 및 비활동성 폐결핵 이외의 자(사진불량, 미촬영 등은 제외)",
+      "itemSource": "FLAGGED",
+      "contextChars": 8837,
+      "contextUnitIds": [
+        "mohw-annex4-def-normal-b",
+        "mohw-annex4-def-suspect",
+        "mohw-annex4-row-chest-xray",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-total-cholesterol",
+        "mohw-annex4-row-triglycerides",
+        "mohw-annex4-row-ast",
+        "kdca-6673#개요",
+        "kdca-5305#진단 및 검사",
+        "kdca-6715#진단 및 검사",
+        "kdca-5310#증상",
+        "kdca-5310#개요-병태생리",
+        "kdca-6715#개요-정의",
+        "kdca-6715#요약문",
+        "kdca-6715#증상",
+        "kdca-6673#개요-원인",
+        "kdca-5305#요약문"
+      ],
+      "partial": true,
+      "uncoveredNotice": true,
+      "generated": 5,
+      "kept": 5,
+      "forbiddenHits": 0,
+      "unsupportedQuotes": 0,
+      "promptVersion": "followup-v3+followup-intent-v1",
+      "llmMs": 3173,
+      "llmError": null,
+      "rejectedQuotes": [],
+      "blockedSentences": [],
+      "refuseLayers": [],
+      "stage": "통과"
+    }
+  ]
+}
