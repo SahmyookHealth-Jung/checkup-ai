@@ -1,0 +1,322 @@
+{
+  "set": "followup-ground-v2",
+  "unitsSha256": "1534c1a1a6a5c142",
+  "exportedAt": "2026-12-04T06:18:17.253Z",
+  "labels": {
+    "fg2-001": {
+      "units": [
+        "mohw-annex4-row-gamma-gtp"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-002": {
+      "units": [
+        "mohw-annex4-row-hdl"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-003": {
+      "units": [
+        "mohw-annex4-row-waist"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-004": {
+      "units": [
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-005": {
+      "units": [
+        "mohw-annex4-row-creatinine"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-006": {
+      "units": [
+        "mohw-annex4-row-urine-protein"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-007": {
+      "units": [
+        "mohw-annex4-row-triglycerides"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-008": {
+      "units": [
+        "mohw-annex4-row-total-cholesterol"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-009": {
+      "units": [
+        "mohw-annex4-row-alt"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-010": {
+      "units": [
+        "kdca-6673#개요",
+        "kdca-6673#개요-원인"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-011": {
+      "units": [
+        "kdca-6765#합병증",
+        "kdca-6765#개요-경과 및 예후"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-012": {
+      "units": [
+        "kdca-5457#개요-원인",
+        "kdca-5457#개요-정의"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-013": {
+      "units": [
+        "kdca-1104#개요-종류",
+        "kdca-1104#위험요인 및 예방"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-014": {
+      "units": [
+        "kdca-6694#건강에 미치는 영향",
+        "kdca-6694#개요-정의"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-015": {
+      "units": [
+        "kdca-5457#증상"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-016": {
+      "units": [
+        "kdca-5305#개요-원인"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-017": {
+      "units": [
+        "kdca-6715#치료-비약물 치료"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-018": {
+      "units": [
+        "kdca-5305#진단 및 검사",
+        "kdca-6715#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-019": {
+      "units": [
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-row-gamma-gtp",
+        "mohw-annex4-row-chest-xray"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-020": {
+      "units": [
+        "kdca-5310#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-021": {
+      "units": [
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-022": {
+      "units": [
+        "mohw-annex4-row-urine-protein",
+        "mohw-annex4-def-normal-b",
+        "kdca-5457#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-023": {
+      "units": [
+        "kdca-6715#개요-정의",
+        "kdca-6715#개요-경과 및 예후"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-024": {
+      "units": [
+        "mohw-annex4-row-blood-pressure",
+        "kdca-6765#개요"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-025": {
+      "units": [
+        "mohw-annex4-row-alt"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-026": {
+      "units": [
+        "kdca-5305#진단 및 검사",
+        "mohw-annex4-row-fasting-glucose",
+        "mohw-annex4-def-suspect-chronic"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-027": {
+      "units": [
+        "kdca-6715#개요-정의",
+        "mohw-annex4-row-triglycerides"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-028": {
+      "units": [
+        "kdca-5457#개요-정의",
+        "kdca-5457#진단 및 검사"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-029": {
+      "units": [
+        "kdca-1104#개요-정의",
+        "mohw-annex4-row-hemoglobin"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-030": {
+      "units": [
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-bmi"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-031": {
+      "units": [
+        "kdca-6694#개요-정의",
+        "mohw-annex4-row-waist"
+      ],
+      "noEvidence": false,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-042": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-043": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-044": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-045": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-046": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-047": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-048": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    },
+    "fg2-049": {
+      "units": [],
+      "noEvidence": true,
+      "note": "",
+      "confirmed": true
+    }
+  }
+}
