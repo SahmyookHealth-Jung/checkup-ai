@@ -6,8 +6,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from extraction.run_vision import assert_masked_image, load_output_schema, load_system_prompt
-from extraction.score_scan import compute_needs_review_stats, score_pii_directory
+from extraction.run_vision import (
+    MaskingRejectedError,
+    assert_masked_image,
+    assert_masking_applied,
+    load_output_schema,
+    load_system_prompt,
+    process_report,
+)
+from extraction.score_scan import (
+    compute_needs_review_stats,
+    compute_value_loss,
+    filter_split,
+    score_pii_directory,
+)
 
 
 class ScoreScanTest(unittest.TestCase):
@@ -105,6 +117,63 @@ class RunVisionGuardTest(unittest.TestCase):
         self.assertIn("FASTING_GLUCOSE", item_props["code"]["enum"])
         self.assertIn("OTHER", item_props["code"]["enum"])
         self.assertEqual(set(schema["properties"].keys()), {"examDate", "examType", "sex", "age", "items"})
+
+    def test_fail_closed_rejects_zero_masked_boxes_without_calling_api(self):
+        class FailingClient:
+            def __getattr__(self, name):
+                raise AssertionError(f"거절된 보고서에서 API 클라이언트({name})가 호출되면 안 된다")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report_dir = root / "guide-002"
+            report_dir.mkdir()
+            (report_dir / "masked-p1.png").write_bytes(b"fake-png")
+            (report_dir / "ocr.txt").write_text("신체 계측 165.0", encoding="utf-8")
+            (report_dir / "meta.json").write_text(
+                json.dumps({"id": "guide-002", "totalMaskedBoxes": 0, "redactionCounts": {}}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(MaskingRejectedError):
+                assert_masking_applied(report_dir)
+
+            replay_in = root / "replay_in"
+            replay_in.mkdir()
+            doc = process_report(FailingClient(), "sys", {}, "guide-002", report_dir, 1, replay_in)
+            self.assertTrue(doc["rejected"])
+            self.assertEqual(doc["costUsd"], 0.0)
+            self.assertFalse((replay_in / "guide-002.json").exists())
+
+    def test_value_loss_and_split_and_o2_residual(self):
+        expected = [
+            {"code": "FASTING_GLUCOSE", "value": "112"},
+            {"code": "HEMOGLOBIN", "value": "14.5"},
+            {"code": "URINE_PROTEIN", "value": "음성"},
+        ]
+        # 112와 음성은 칠하기 전 읽혔고, 14.5는 애초에 못 읽힘. 칠한 뒤 112가 사라짐 → 값 손실 1건
+        vloss = compute_value_loss(expected, "공복혈당 112 mg/dL 요단백 음성", "공복혈당 요단백 음성")
+        self.assertEqual(vloss["readableBefore"], 2)
+        self.assertEqual(vloss["lostAfter"], 1)
+        self.assertEqual(vloss["lostCodes"], ["FASTING_GLUCOSE"])
+
+        rows = [{"id": f"lab-{i:03d}"} for i in range(1, 11)]
+        self.assertEqual([r["id"] for r in filter_split(rows, "dev")], [f"lab-{i:03d}" for i in range(1, 6)])
+        self.assertEqual([r["id"] for r in filter_split(rows, "test")], [f"lab-{i:03d}" for i in range(6, 11)])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            scan_dir = Path(tmp)
+            d1 = scan_dir / "guide-001"
+            d1.mkdir()
+            (d1 / "ocr.txt").write_text("강*지 님", encoding="utf-8")
+            (d1 / "masked-ocr.txt").write_text("님", encoding="utf-8")
+            (d1 / "masked-ocr-o2.txt").write_text("강*지 님", encoding="utf-8")  # O2로만 잔존 확인됨
+            (d1 / "meta.json").write_text(
+                json.dumps({"id": "guide-001", "totalOcrMs": 300, "totalMaskedBoxes": 0, "redactionCounts": {}}),
+                encoding="utf-8",
+            )
+            stats = score_pii_directory([{"id": "guide-001", "pii": {"NAME": ["강*지"]}}], scan_dir)
+            self.assertEqual(stats["maskedResidual"], 0)
+            self.assertEqual(stats["maskedResidualO2"], 1)
+            self.assertEqual(stats["rejectedCount"], 1)
 
 
 if __name__ == "__main__":

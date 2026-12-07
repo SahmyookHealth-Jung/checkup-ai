@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -39,26 +40,87 @@ from .metrics import METRIC_VERSION, Score, score_document, score_failed_documen
 # Haiku 5.5 가격 (100만 토큰당 달러, application.yml과 동일)
 HAIKU_PRICE_IN = 0.10
 HAIKU_PRICE_OUT = 0.50
+_SEQ_RE = re.compile(r"-(\d+)$")
+_NUMERIC_RE = re.compile(r"^[-+]?\d+(?:\.\d+)?$")
+_NUM_CHUNK_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
 
 def squash(text: str) -> str:
     return "".join((text or "").split())
 
 
+def filter_split(rows: list[dict], split: str) -> list[dict]:
+    """지시서 017: 양식별 -001~005를 dev, -006~010을 test로 나눈다."""
+    if split == "all":
+        return list(rows)
+    out = []
+    for row in rows:
+        match = _SEQ_RE.search(row["id"])
+        if not match:
+            continue
+        seq = int(match.group(1))
+        if (split == "dev" and 1 <= seq <= 5) or (split == "test" and 6 <= seq <= 10):
+            out.append(row)
+    return out
+
+
+def is_rejected_by_mask_guard(meta: dict) -> bool:
+    """닫힌 쪽 안전장치: 칠한 식별정보가 0개이면 외부 전송을 거절한다."""
+    boxes = int(meta.get("totalMaskedBoxes") or 0)
+    redactions = sum(int(v) for v in (meta.get("redactionCounts") or {}).values())
+    return boxes <= 0 or redactions <= 0
+
+
+def ocr_contains_value(text: str, value: str | None) -> bool:
+    """SourceText.containsValue와 같은 규칙으로 OCR 텍스트에 항목 값이 있는지 확인한다."""
+    if not value or not value.strip():
+        return False
+    trimmed = value.strip()
+    if _NUMERIC_RE.match(trimmed):
+        return bool(re.search(rf"(?<![\d.]){re.escape(trimmed)}(?!\d|\.\d)", text))
+    squashed = squash(text)
+    if not all(tok in squashed for tok in trimmed.split()):
+        return False
+    for chunk in _NUM_CHUNK_RE.findall(trimmed):
+        if not re.search(rf"(?<![\d.,]){re.escape(chunk)}(?![\d]|[.,]\d)", text):
+            return False
+    return True
+
+
+def compute_value_loss(expected_items: list[dict], pre_ocr_text: str, post_ocr_text: str) -> dict:
+    """과잉 칠하기(값 손실): 칠하기 전 OCR에서 읽히던 정답 항목 값이 칠한 뒤 OCR에서 사라진 개수."""
+    readable_before = 0
+    lost_after = 0
+    lost_codes: list[str] = []
+    for item in expected_items:
+        val = item.get("value")
+        if ocr_contains_value(pre_ocr_text, val):
+            readable_before += 1
+            if not ocr_contains_value(post_ocr_text, val):
+                lost_after += 1
+                lost_codes.append(str(item.get("code")))
+    return {"readableBefore": readable_before, "lostAfter": lost_after, "lostCodes": lost_codes}
+
+
 def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
-    """스캔셋의 manifest.jsonl pii와 scanMask 출력(ocr.txt, masked-ocr.txt, meta.json)으로
-    칠하기 전 OCR 탐지율과 칠한 이미지의 식별정보 잔존율(근사치)을 계산한다.
+    """스캔셋의 manifest.jsonl pii와 scanMask 출력(ocr.txt, masked-ocr.txt, masked-ocr-o2.txt, meta.json)으로
+    칠하기 전 OCR 탐지율과 칠한 이미지의 식별정보 잔존율(같은 OCR / O2 OCR)을 계산한다.
 
     주의: 기록에는 식별정보 원문 값을 절대 넣지 않는다(종류와 건수, 보고서 id만 남긴다).
     """
     total_pii = 0
     pre_ocr_found = 0
     masked_residual = 0
+    masked_residual_o2 = 0
+    has_o2_check = False
+    rejected_reports: list[str] = []
     pre_by_type: Counter[str] = Counter()
     total_by_type: Counter[str] = Counter()
     residual_by_type: Counter[str] = Counter()
+    residual_o2_by_type: Counter[str] = Counter()
     redactor_unmatched_reports: list[dict] = []
     residual_reports: list[dict] = []
+    residual_o2_reports: list[dict] = []
     per_doc: list[dict] = []
 
     for row in manifest_rows:
@@ -66,14 +128,23 @@ def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
         doc_dir = scan_dir / report_id
         ocr_sq = squash((doc_dir / "ocr.txt").read_text(encoding="utf-8"))
         masked_sq = squash((doc_dir / "masked-ocr.txt").read_text(encoding="utf-8"))
+        o2_file = doc_dir / "masked-ocr-o2.txt"
+        masked_o2_sq = squash(o2_file.read_text(encoding="utf-8")) if o2_file.exists() else None
+        if masked_o2_sq is not None:
+            has_o2_check = True
         meta = json.loads((doc_dir / "meta.json").read_text(encoding="utf-8"))
         redaction_counts = meta.get("redactionCounts") or {}
+        rejected = is_rejected_by_mask_guard(meta)
+        if rejected:
+            rejected_reports.append(report_id)
 
         pii = row.get("pii") or {}
         doc_total = 0
         doc_pre = 0
         doc_res = 0
+        doc_res_o2 = 0
         doc_res_types: list[str] = []
+        doc_res_o2_types: list[str] = []
         doc_unmatched_types: list[str] = []
 
         for pii_type, values in pii.items():
@@ -84,6 +155,7 @@ def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
                 total_by_type[pii_type] += 1
                 in_pre = bool(val_sq) and val_sq in ocr_sq
                 in_masked = bool(val_sq) and val_sq in masked_sq
+                in_masked_o2 = bool(val_sq) and masked_o2_sq is not None and val_sq in masked_o2_sq
                 if in_pre:
                     pre_ocr_found += 1
                     doc_pre += 1
@@ -93,11 +165,18 @@ def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
                     doc_res += 1
                     residual_by_type[pii_type] += 1
                     doc_res_types.append(pii_type)
+                if in_masked_o2:
+                    masked_residual_o2 += 1
+                    doc_res_o2 += 1
+                    residual_o2_by_type[pii_type] += 1
+                    doc_res_o2_types.append(pii_type)
             if values and (redaction_counts.get(pii_type, 0) < len(values)):
                 doc_unmatched_types.append(pii_type)
 
         if doc_res_types:
             residual_reports.append({"id": report_id, "types": sorted(set(doc_res_types)), "count": doc_res})
+        if doc_res_o2_types:
+            residual_o2_reports.append({"id": report_id, "types": sorted(set(doc_res_o2_types)), "count": doc_res_o2})
         if doc_unmatched_types:
             redactor_unmatched_reports.append(
                 {
@@ -114,11 +193,13 @@ def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
                 "totalPii": doc_total,
                 "preMaskOcrFound": doc_pre,
                 "maskedResidual": doc_res,
+                "maskedResidualO2": doc_res_o2 if masked_o2_sq is not None else None,
+                "rejected": rejected,
                 "maskedBoxes": meta.get("totalMaskedBoxes", 0),
                 "ocrMs": meta.get("totalOcrMs", 0),
                 "maskedOcrMs": meta.get("totalMaskedOcrMs", 0),
                 "redactionCounts": redaction_counts,
-                "suspectUnmasked": bool(doc_res_types or doc_unmatched_types),
+                "suspectUnmasked": bool(doc_res_types or doc_res_o2_types or doc_unmatched_types),
             }
         )
 
@@ -128,16 +209,22 @@ def score_pii_directory(manifest_rows: list[dict], scan_dir: Path) -> dict:
         "preMaskOcrFoundRate": round(pre_ocr_found / total_pii, 4) if total_pii else 0.0,
         "maskedResidual": masked_residual,
         "maskedResidualRate": round(masked_residual / total_pii, 4) if total_pii else 0.0,
+        "maskedResidualO2": masked_residual_o2 if has_o2_check else None,
+        "maskedResidualO2Rate": round(masked_residual_o2 / total_pii, 4) if (has_o2_check and total_pii) else None,
+        "rejectedReports": rejected_reports,
+        "rejectedCount": len(rejected_reports),
         "note": "masked-ocr.txt 기반 포함 비교는 OCR이 못 읽은 것과 가린 것을 구분하지 못하는 근사치다",
         "byType": {
             t: {
                 "total": total_by_type[t],
                 "preMaskOcrFound": pre_by_type[t],
                 "maskedResidual": residual_by_type[t],
+                "maskedResidualO2": residual_o2_by_type[t] if has_o2_check else None,
             }
             for t in sorted(total_by_type)
         },
         "residualReports": residual_reports,
+        "residualO2Reports": residual_o2_reports if has_o2_check else None,
         "redactorUnmatchedReports": redactor_unmatched_reports,
         "documents": per_doc,
     }
@@ -498,6 +585,174 @@ def score_vision_conditions(
     return out
 
 
+def build_replay_inputs_from_vision(vision_run_path: Path, scan_dir: Path, data_dir: Path,
+                                    out_dir: Path, split: str = "all") -> None:
+    """015에 저장한 비전 출력(vision_run.json)에 새 OCR 글자(ocr.txt)를 원문으로 넣어 재생 입력을 만든다(모델 호출 0회)."""
+    rows, _ = _load_manifest_and_expected(data_dir)
+    rows = filter_split(rows, split)
+    vrun = json.loads(vision_run_path.read_text(encoding="utf-8"))
+    vdocs = {d["id"]: d for d in vrun["documents"]}
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    written = 0
+    for row in rows:
+        rid = row["id"]
+        vdoc = vdocs[rid]
+        parsed = vdoc.get("parsed")
+        if not parsed or vdoc.get("error"):
+            continue
+        ocr_txt = (scan_dir / rid / "ocr.txt").resolve()
+        if not ocr_txt.exists():
+            raise FileNotFoundError(f"ocr.txt 없음: {ocr_txt}")
+        header = {k: parsed.get(k) for k in ("examDate", "examType", "sex", "age")}
+        (out_dir / f"{rid}.json").write_text(
+            json.dumps(
+                {
+                    "id": rid,
+                    "source": str(ocr_txt),
+                    "header": header,
+                    "firstPassItems": parsed.get("items") or [],
+                    "retryItems": None,
+                    "retryInput": None,
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        written += 1
+    print(f"재생 입력 생성 완료(split={split}): {written}개 → {out_dir}")
+
+
+def score_ocr_variant(
+    vision_run_path: Path,
+    replayed_dir: Path,
+    scan_dir: Path,
+    data_dir: Path,
+    *,
+    level: str,
+    variant: str,
+    split: str,
+    extra_code: bool,
+    label: str,
+) -> Path:
+    """지시서 017: 모델 재호출 없이 OCR 변형(O0~O3)의 잔존(같은 OCR/O2)·거절·값 손실·② 재생 F1·OCR 시간을 채점한다."""
+    all_rows, all_expected = _load_manifest_and_expected(data_dir)
+    rows = filter_split(all_rows, split)
+    expected_by_id = {r["id"]: all_expected[r["id"]] for r in rows}
+
+    pii_stats = score_pii_directory(rows, scan_dir)
+    ocr_ms_by_id = {d["id"]: d["ocrMs"] for d in pii_stats["documents"]}
+
+    vrun = json.loads(vision_run_path.read_text(encoding="utf-8"))
+    vdocs = {d["id"]: d for d in vrun["documents"]}
+
+    cond2_pred: dict[str, list[dict] | None] = {}
+    errors_by_id: dict[str, str | None] = {}
+    first_lists: list[list[dict]] = []
+    replay_outs: list[dict] = []
+    total_readable_before = 0
+    total_lost_after = 0
+    value_loss_docs: list[dict] = []
+
+    for row in rows:
+        rid = row["id"]
+        vdoc = vdocs[rid]
+        err = vdoc.get("error")
+        errors_by_id[rid] = err
+        first_items = ((vdoc.get("parsed") or {}).get("items")) if not err else None
+        replay_file = replayed_dir / f"{rid}.json"
+        if not err and replay_file.exists():
+            rout = json.loads(replay_file.read_text(encoding="utf-8"))
+            cond2_pred[rid] = rout.get("validatedItems") or []
+            first_lists.append(first_items or [])
+            replay_outs.append(rout)
+        else:
+            cond2_pred[rid] = None
+
+        pre_text = (scan_dir / rid / "ocr.txt").read_text(encoding="utf-8")
+        post_text = (scan_dir / rid / "masked-ocr.txt").read_text(encoding="utf-8")
+        vloss = compute_value_loss(expected_by_id[rid], pre_text, post_text)
+        total_readable_before += vloss["readableBefore"]
+        total_lost_after += vloss["lostAfter"]
+        if vloss["lostAfter"] > 0:
+            value_loss_docs.append({"id": rid, **vloss})
+
+    c2_total, c2_tpl, c2_docs = _score_by_template(expected_by_id, cond2_pred, errors_by_id)
+    c2_fields = score_fields(c2_total.matches)
+    nr_stats = compute_needs_review_stats(first_lists, replay_outs)
+
+    n = len(rows)
+    avg_ocr_ms = round(sum(ocr_ms_by_id.values()) / n) if n else 0
+
+    summary = {
+        "level": level,
+        "variant": variant,
+        "split": split,
+        "extraCode": extra_code,
+        "metric": METRIC_VERSION,
+        "documents": n,
+        "modelCalls": 0,
+        "costUsd": 0.0,
+        "pii": {k: v for k, v in pii_stats.items() if k != "documents"},
+        "rejectedReports": pii_stats["rejectedCount"],
+        "valueLoss": {
+            "readableBefore": total_readable_before,
+            "lostAfter": total_lost_after,
+            "rate": round(total_lost_after / total_readable_before, 4) if total_readable_before else 0.0,
+            "affectedReports": value_loss_docs,
+        },
+        "condition2_replay": {
+            "itemF1": c2_total.summary(),
+            "byTemplate": {t: s.summary() for t, s in sorted(c2_tpl.items())},
+            "fieldAccuracy": c2_fields,
+            "judgmentAccuracy": c2_fields["centerJudgment"]["accuracy"],
+            "needsReview": nr_stats,
+        },
+        "avgOcrMs": avg_ocr_ms,
+    }
+
+    run_id = run_record.new_run_id("scan-ocr-improve", label)
+    out = run_record.save(
+        run_id,
+        "scan-ocr-improve",
+        "extraction",
+        label=label,
+        dataset={"name": data_dir.name, "level": level, "split": split, "documents": n},
+        config={
+            "variant": variant,
+            "split": split,
+            "extraCode": extra_code,
+            "visionSource": str(vision_run_path),
+            "modelCalls": 0,
+        },
+        summary=summary,
+        headline={
+            "split": split,
+            "level": level,
+            "variant": variant,
+            "extraCode": extra_code,
+            "residualSame": f"{pii_stats['maskedResidual']}/{pii_stats['totalPii']}",
+            "residualO2": (
+                f"{pii_stats['maskedResidualO2']}/{pii_stats['totalPii']}"
+                if pii_stats["maskedResidualO2"] is not None
+                else None
+            ),
+            "rejected": pii_stats["rejectedCount"],
+            "valueLoss": total_lost_after,
+            "cond2F1": summary["condition2_replay"]["itemF1"]["f1"],
+            "needsReviewRate": nr_stats["rate"],
+            "avgOcrMs": avg_ocr_ms,
+        },
+        details={
+            "condition2": c2_docs,
+            "piiDocuments": pii_stats["documents"],
+        },
+    )
+    print(f"OCR 개선 채점 저장: {out} (runId={run_id})")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="스캔 결과지 평가 채점기 (ADR 0018)")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -522,13 +777,45 @@ def main() -> None:
     p_vis.add_argument("--level", choices=["light", "heavy"], required=True)
     p_vis.add_argument("--label", required=True)
 
+    p_rep = sub.add_parser("build-replay-inputs", help="저장된 비전 출력 + 새 ocr.txt로 재생 입력 생성")
+    p_rep.add_argument("--vision-run", type=Path, required=True)
+    p_rep.add_argument("--scan-dir", type=Path, required=True)
+    p_rep.add_argument("--data", type=Path, required=True)
+    p_rep.add_argument("--out", type=Path, required=True)
+    p_rep.add_argument("--split", choices=["dev", "test", "all"], default="all")
+
+    p_var = sub.add_parser("score-ocr-variant", help="지시서 017: OCR 변형(O0~O3) 모델 재호출 없는 채점")
+    p_var.add_argument("--vision-run", type=Path, required=True)
+    p_var.add_argument("--replayed", type=Path, required=True)
+    p_var.add_argument("--scan-dir", type=Path, required=True)
+    p_var.add_argument("--data", type=Path, required=True)
+    p_var.add_argument("--level", choices=["light", "heavy"], required=True)
+    p_var.add_argument("--variant", choices=["O0", "O1", "O2", "O3"], required=True)
+    p_var.add_argument("--split", choices=["dev", "test", "all"], required=True)
+    p_var.add_argument("--extra-code", action="store_true")
+    p_var.add_argument("--label", required=True)
+
     args = parser.parse_args()
     if args.cmd == "prepare-ocr-dataset":
         prepare_ocr_dataset(args.scan_dir, args.data, args.out)
     elif args.cmd == "score-ocr":
         score_ocr_condition(args.eval_result, args.scan_dir, args.data, args.level, args.label)
-    else:
+    elif args.cmd == "score-vision":
         score_vision_conditions(args.vision_run, args.replayed, args.scan_dir, args.data, args.level, args.label)
+    elif args.cmd == "build-replay-inputs":
+        build_replay_inputs_from_vision(args.vision_run, args.scan_dir, args.data, args.out, split=args.split)
+    else:
+        score_ocr_variant(
+            args.vision_run,
+            args.replayed,
+            args.scan_dir,
+            args.data,
+            level=args.level,
+            variant=args.variant,
+            split=args.split,
+            extra_code=args.extra_code,
+            label=args.label,
+        )
 
 
 if __name__ == "__main__":

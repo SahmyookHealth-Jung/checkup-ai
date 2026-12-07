@@ -135,10 +135,29 @@ def load_output_schema(
     }
 
 
+class MaskingRejectedError(RuntimeError):
+    """식별정보 마스킹이 0건이어서 닫힌 쪽(fail-closed)으로 외부 전송을 거절했을 때 발생."""
+
+
 def assert_masked_image(path: Path) -> None:
     """칠하지 않은 이미지의 외부 전송을 코드 차원에서 차단한다."""
     if not path.name.startswith("masked-") or path.suffix.lower() != ".png":
         raise ValueError(f"칠하지 않은 이미지는 외부로 보낼 수 없다: {path}")
+
+
+def assert_masking_applied(report_scan_dir: Path) -> dict:
+    """meta.json을 확인해 칠한 식별정보가 0개이면 닫힌 쪽으로 외부 전송을 거절한다 (지시서 017)."""
+    meta_path = report_scan_dir / "meta.json"
+    if not meta_path.exists():
+        raise MaskingRejectedError(f"meta.json 없음(닫힌 쪽 거절): {report_scan_dir}")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    boxes = int(meta.get("totalMaskedBoxes") or 0)
+    redactions = sum(int(v) for v in (meta.get("redactionCounts") or {}).values())
+    if boxes <= 0 or redactions <= 0:
+        raise MaskingRejectedError(
+            f"칠한 식별정보 0건으로 외부 전송 거절(boxes={boxes}, redactions={redactions}): {report_scan_dir.name}"
+        )
+    return meta
 
 
 def find_masked_pages(report_scan_dir: Path) -> list[Path]:
@@ -258,6 +277,68 @@ def call_vision(client, system_prompt: str, schema: dict, masked_pages: list[Pat
     return {**record, "cached": False}
 
 
+def process_report(client, system_prompt: str, schema: dict, report_id: str, report_scan: Path,
+                   repeat: int, replay_in: Path) -> dict:
+    """단일 보고서에 닫힌 쪽 마스킹 검사를 적용한 뒤 비전 호출을 수행한다."""
+    try:
+        assert_masking_applied(report_scan)
+    except MaskingRejectedError as e:
+        return {
+            "id": report_id,
+            "pages": 0,
+            "cached": False,
+            "rejected": True,
+            "usage": {},
+            "costUsd": 0.0,
+            "latencyMs": 0,
+            "stopReason": None,
+            "error": str(e),
+            "parsed": None,
+        }
+
+    masked_pages = find_masked_pages(report_scan)
+    ocr_txt = (report_scan / "ocr.txt").resolve()
+    if not ocr_txt.exists():
+        raise FileNotFoundError(f"ocr.txt 없음: {ocr_txt}")
+
+    try:
+        res = call_vision(client, system_prompt, schema, masked_pages, repeat)
+    except Exception as e:
+        res = {"error": f"{type(e).__name__}: {e}", "usage": {}, "costUsd": 0.0, "latencyMs": 0, "cached": False}
+
+    usage = res.get("usage") or {}
+    cost = float(res.get("costUsd") or 0.0)
+    parsed = res.get("parsed")
+    if parsed and not res.get("error"):
+        header = {k: parsed.get(k) for k in ("examDate", "examType", "sex", "age")}
+        (replay_in / f"{report_id}.json").write_text(
+            json.dumps(
+                {
+                    "id": report_id,
+                    "source": str(ocr_txt),
+                    "header": header,
+                    "firstPassItems": parsed.get("items") or [],
+                    "retryItems": None,
+                    "retryInput": None,
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+    return {
+        "id": report_id,
+        "pages": len(masked_pages),
+        "cached": res.get("cached", False),
+        "rejected": False,
+        "usage": usage,
+        "costUsd": cost,
+        "latencyMs": res.get("latencyMs"),
+        "stopReason": res.get("stopReason"),
+        "error": res.get("error"),
+        "parsed": parsed,
+    }
+
+
 def _all_ids(data: Path) -> list[str]:
     rows = [json.loads(line) for line in (data / "manifest.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     return [row["id"] for row in rows]
@@ -291,61 +372,26 @@ def main() -> None:
 
     for idx, report_id in enumerate(ids, start=1):
         report_scan = args.scan_dir / report_id
-        masked_pages = find_masked_pages(report_scan)
-        ocr_txt = (report_scan / "ocr.txt").resolve()
-        if not ocr_txt.exists():
-            raise FileNotFoundError(f"ocr.txt 없음: {ocr_txt}")
-
-        print(f"[{idx}/{len(ids)}] {datetime.now():%H:%M:%S} {report_id} ({len(masked_pages)}장)...", flush=True)
-        try:
-            res = call_vision(client, system_prompt, schema, masked_pages, args.repeat)
-        except Exception as e:
-            res = {"error": f"{type(e).__name__}: {e}", "usage": {}, "costUsd": 0.0, "latencyMs": 0, "cached": False}
-
-        usage = res.get("usage") or {}
-        cost = float(res.get("costUsd") or 0.0)
+        print(f"[{idx}/{len(ids)}] {datetime.now():%H:%M:%S} {report_id}...", flush=True)
+        doc = process_report(client, system_prompt, schema, report_id, report_scan, args.repeat, replay_in)
+        documents.append(doc)
+        usage = doc.get("usage") or {}
+        cost = float(doc.get("costUsd") or 0.0)
         spent_usd += cost
         total_input_tokens += usage.get("input_tokens", 0)
         total_output_tokens += usage.get("output_tokens", 0)
 
-        parsed = res.get("parsed")
-        if parsed and not res.get("error"):
-            header = {k: parsed.get(k) for k in ("examDate", "examType", "sex", "age")}
-            (replay_in / f"{report_id}.json").write_text(
-                json.dumps(
-                    {
-                        "id": report_id,
-                        "source": str(ocr_txt),
-                        "header": header,
-                        "firstPassItems": parsed.get("items") or [],
-                        "retryItems": None,
-                        "retryInput": None,
-                    },
-                    ensure_ascii=False,
-                ),
-                encoding="utf-8",
+        if doc.get("rejected"):
+            print(f"      → 거절(닫힌 쪽): {doc['error']}", flush=True)
+        else:
+            parsed = doc.get("parsed")
+            print(
+                f"      → {'캐시' if doc.get('cached') else str(round((doc.get('latencyMs') or 0) / 1000, 1)) + '초'}"
+                f" | in={usage.get('input_tokens', 0)} out={usage.get('output_tokens', 0)} | ${cost:.5f}"
+                f" | 항목 {len((parsed or {}).get('items') or [])}개"
+                + (f" | 오류: {doc['error'][:80]}" if doc.get("error") else ""),
+                flush=True,
             )
-
-        documents.append(
-            {
-                "id": report_id,
-                "pages": len(masked_pages),
-                "cached": res.get("cached", False),
-                "usage": usage,
-                "costUsd": cost,
-                "latencyMs": res.get("latencyMs"),
-                "stopReason": res.get("stopReason"),
-                "error": res.get("error"),
-                "parsed": parsed,
-            }
-        )
-        print(
-            f"      → {'캐시' if res.get('cached') else str(round((res.get('latencyMs') or 0) / 1000, 1)) + '초'}"
-            f" | in={usage.get('input_tokens', 0)} out={usage.get('output_tokens', 0)} | ${cost:.5f}"
-            f" | 항목 {len((parsed or {}).get('items') or [])}개"
-            + (f" | 오류: {res['error'][:80]}" if res.get("error") else ""),
-            flush=True,
-        )
         if spent_usd > args.max_cost_usd:
             print(f"비용 상한 초과(${spent_usd:.4f} > ${args.max_cost_usd:.2f}), 중단한다.", flush=True)
             break
@@ -357,7 +403,8 @@ def main() -> None:
         "maxTokens": MAX_TOKENS,
         "repeat": args.repeat,
         "documents": len(documents),
-        "failed": sum(1 for d in documents if d.get("error")),
+        "rejected": sum(1 for d in documents if d.get("rejected")),
+        "failed": sum(1 for d in documents if d.get("error") and not d.get("rejected")),
         "totalInputTokens": total_input_tokens,
         "totalOutputTokens": total_output_tokens,
         "totalCostUsd": round(spent_usd, 6),
