@@ -27,3 +27,12 @@ tasks.register<JavaExec>("piiLeakCheck") {
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("com.checkupai.report.extraction.PersonalInfoLeakCheck")
 }
+
+// 스캔 결과지 로컬 OCR 및 식별정보 마스킹 (ADR 0018, 지시서 015): 모델을 부르지 않는다.
+// 사용: ./gradlew :report:scanMask --args="<스캔셋 폴더> <출력 폴더>"
+tasks.register<JavaExec>("scanMask") {
+    group = "verification"
+    description = "스캔 PNG를 로컬 Tesseract 컨테이너로 OCR하고 식별정보 상자를 검게 칠한다"
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("com.checkupai.report.extraction.ScanMaskRun")
+}
