@@ -20,6 +20,8 @@ dependencies {
     implementation(libs.spring.ai.starter.model.ollama)
     implementation(libs.spring.ai.starter.model.anthropic)
     implementation(libs.spring.ai.starter.vector.store.pgvector)
+
+    testImplementation(libs.json.schema.validator)
 }
 
 // 센터 API 키 발급 (ADR 0016 결정 11): DB에는 해시와 앞 10자만 저장하고 평문은 표준 출력에 한 번만 찍는다.

@@ -1376,3 +1376,10 @@
 - 사용자 결정(추천안 그대로): 4단계 소견 풀이 보류, 스캔 결과지는 Haiku 비전 + 로컬 OCR로 가리고 대조([ADR 0018](adr/0018-스캔-결과지-입력.md)), Gemini 계열 채점기로 교차 채점(ADR 0009 보완), B의 센터 C 정답셋은 B 지시서 때 별도 세션이 쓴다.
 - 지시서 014(교차 채점)와 015(스캔 결과지 측정)를 썼다. 스캔은 이미지에 정규식을 걸 수 없어서, OCR 낱말 상자로 식별정보를 칠한 이미지만 보내는 설계가 필요했다(ADR 0006·0017과 맞추기 위해).
 - Gemini 넘김 순서: 010 → 013 → 015(사용자가 Tesseract 설치) → 012(정답셋 세션 뒤). 014(교차 채점)는 Gemini API를 쓰지 않기로 해 보류했다(사용자).
+
+## 2026-12-07: 5단계 마무리 — 센터 API OpenAPI 3.1 계약과 응답 검사 테스트 (지시서 010, Gemini 구현)
+
+- 5단계(SaaS 증명) 마지막 지시서 010을 수행했다(ADR 0016 결정 26). 실행 의존성과 제품 코드(컨트롤러·서비스·record·`PublicDemoConfig`·Flyway)는 건드리지 않았다.
+- **검사 라이브러리 확인:** 1순위 `com.atlassian.oai:openapi-request-validator-mockmvc:3.0.0`(`swagger-request-validator-mockmvc` 이전 아티팩트)은 `networknt 2.0.1`(Jackson 2)을 요구해 `spring-ai-client-chat:2.0.1`이 올려 둔 `com.networknt:json-schema-validator:3.0.1`(Jackson 3)과 충돌(`NoSuchMethodError`)했다. 2순위 `com.networknt:json-schema-validator:3.0.1`을 `:app` `testImplementation`으로 채택해 Jackson 3(`YAMLMapper` + Draft 2020-12)과 충돌 없이 연동했다.
+- **산출물:** `docs/api/openapi.yaml`(5개 `/api/v1/**` 경로, `additionalProperties: false`, nullable 타입 배열, 기존 합성 예시 재사용, `care-cards`는 LLM 미호출이므로 429 제외, 키 패턴 `grep` 0건), `ApiContractIT`(5개 경로 × 200·401·400 + `ask` 예산 초과 429 + 미선언 필드 음성 확인), `README.md`·`docs/SAAS_BRIEF.md`(5단계 완료) 연결.
+- **검증:** `./gradlew build` 통과, `./gradlew :app:integrationTest` 26건 통과(`ApiContractIT` 7건 포함), `CareCardResponse.Metrics.totalExams` 임시 개명 시 계약 테스트 실패 확인 후 원복.

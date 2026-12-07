@@ -1,0 +1,1540 @@
+openapi: 3.1.0
+info:
+  title: checkup-ai 센터 API
+  version: 1.0.0
+  description: |
+    검진센터 앱 연동을 위한 수검자 검진 안내 API 계약이다.
+
+    - **진단 금지**: 이 API는 의료 진단을 하지 않는다. 수치 정규화, 국가 기준 판정, 공개 문서 근거 설명, 진료 연계, 검진 준비 안내만 제공한다.
+    - **무저장(Stateless)**: 수검자 검진 결과를 저장하지 않는다. 비교할 과거 검진까지 요청마다 전달받아 처리한 뒤 버린다.
+    - **고지문 필수 표시**: 모든 안내·해설 응답의 고지문(`disclaimer`) 필드는 지우거나 숨기지 말고 수검자 화면에 그대로 표시해야 한다.
+    - **가상 시연 데이터**: 시연은 가상 센터와 합성 데이터로만 수행한다. 실제 수검자의 이름, 주민등록번호, 연락처는 보내지 않는다.
+
+security:
+  - CenterKeyAuth: []
+
+tags:
+  - name: Results
+    description: 검진 결과 확인, 판정 해설, 진료 연계 카드
+  - name: Prep
+    description: 검진 전 준비 일정 및 센터 안내문 질문 답변
+
+paths:
+  /api/v1/results/check:
+    post:
+      tags:
+        - Results
+      operationId: checkResults
+      summary: 검진 결과 형식 검증 및 센터 검사코드 매핑 확인
+      description: 센터 자체 검사코드를 표준 항목으로 매핑하고 생리적 가능 범위를 확인한다. LLM을 호출하지 않으며 결과를 저장하지 않는다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultCheckRequest'
+            examples:
+              sampleS1:
+                $ref: '#/components/examples/ResultSampleS1'
+      responses:
+        '200':
+          description: 형식 검증 및 코드 매핑 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultCheckResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/results/explain:
+    post:
+      tags:
+        - Results
+      operationId: explainResults
+      summary: 검진 결과 판정 및 출처 기반 해설 생성
+      description: 가장 최근 검진 결과를 판정하고 공개 의료 문서를 근거로 출처가 붙은 해설을 생성한다. 센터 확정 판정이 있으면 우선하며 고시 기준과 다르면 고정 문구만 반환한다. LLM을 호출하므로 센터 하루 예산 초과 시 429를 반환한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultCheckRequest'
+            examples:
+              sampleS1:
+                $ref: '#/components/examples/ResultSampleS1'
+      responses:
+        '200':
+          description: 판정 표, 출처 인용 해설, 확인 필요 목록, 고지문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultExplainResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /api/v1/results/care-cards:
+    post:
+      tags:
+        - Results
+      operationId: createCareCards
+      summary: 진료과별 진료 연계 카드 및 다개년 추이 생성
+      description: 신규 진료 권고 항목을 센터 진료과 표 기준으로 진료과별 1장의 카드로 묶고, 기존 유질환과 확인 필요 항목을 분리한다. LLM을 호출하지 않는다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultCheckRequest'
+            examples:
+              sampleS1:
+                $ref: '#/components/examples/ResultSampleS1'
+      responses:
+        '200':
+          description: 진료과별 연계 카드, 유질환 관리 목록, 확인 필요 목록, 고지문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CareCardResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/prep/schedule:
+    post:
+      tags:
+        - Prep
+      operationId: buildPrepSchedule
+      summary: 예약 검사 맞춤 준비 일정 생성
+      description: 예약 시각과 검사 목록으로 센터 준비 규칙을 시간순으로 병합한 준비 타임라인을 생성한다. LLM을 호출하지 않으며 결과를 저장하지 않는다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepScheduleRequest'
+            examples:
+              sampleSchedule:
+                $ref: '#/components/examples/PrepScheduleSample'
+      responses:
+        '200':
+          description: 시간순 통합 준비 타임라인과 고지문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrepScheduleResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/prep/ask:
+    post:
+      tags:
+        - Prep
+      operationId: askPrepQuestion
+      summary: 센터 준비 안내문 기반 질문 답변
+      description: 검진 전 준비 질문을 센터 안내문 근거로 답변한다. 복용 약물 질문은 간호사 상담으로 넘기고 진단 질문은 거절한다. 1단계 규칙을 통과한 질문은 LLM을 호출하므로 센터 하루 예산 초과 시 429를 반환한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepAskRequest'
+            examples:
+              sampleAsk:
+                $ref: '#/components/examples/PrepAskSample'
+      responses:
+        '200':
+          description: 근거 기반 답변 또는 가드레일 안내와 고지문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrepAskResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+components:
+  securitySchemes:
+    CenterKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Center-Key
+      description: 센터별 API 키. 센터 운영자가 받는다.
+
+  examples:
+    ResultSampleS1:
+      summary: 가상 센터 A 합성 수검자 s1 (3년치 결과)
+      value:
+        examineeRef: WEB-A-S1
+        sex: M
+        age: 54
+        exams:
+          - date: '2026-10-15'
+            items:
+              - code: BP111
+                value: '146'
+                unit: mmHg
+              - code: BP112
+                value: '92'
+                unit: mmHg
+              - code: CH214
+                value: '129'
+                unit: mg/dL
+              - code: CH261
+                value: '58'
+                unit: U/L
+              - code: CH262
+                value: '41'
+                unit: U/L
+              - code: CH231
+                value: '196'
+                unit: mg/dL
+              - code: RA501
+                value: 정상
+          - date: '2025-10-17'
+            items:
+              - code: BP111
+                value: '138'
+                unit: mmHg
+              - code: BP112
+                value: '88'
+                unit: mmHg
+              - code: CH214
+                value: '118'
+                unit: mg/dL
+              - code: CH261
+                value: '45'
+                unit: U/L
+              - code: CH262
+                value: '38'
+                unit: U/L
+              - code: CH231
+                value: '201'
+                unit: mg/dL
+          - date: '2024-10-11'
+            items:
+              - code: BP111
+                value: '131'
+                unit: mmHg
+              - code: BP112
+                value: '84'
+                unit: mmHg
+              - code: CH214
+                value: '104'
+                unit: mg/dL
+              - code: CH261
+                value: '36'
+                unit: U/L
+              - code: CH262
+                value: '30'
+                unit: U/L
+              - code: CH231
+                value: '188'
+                unit: mg/dL
+    PrepScheduleSample:
+      summary: 가상 센터 A 일반검진 + 수면 위·대장내시경 예약 (sched-004)
+      value:
+        examineeRef: P-004
+        examDateTime: '2026-12-10T09:00'
+        examCodes:
+          - GENERAL
+          - EGD_SEDATION
+          - COLONOSCOPY_SEDATION
+    PrepAskSample:
+      summary: 가상 센터 A 일반검진 금식 질문 (qa-guide-01)
+      value:
+        examineeRef: P-001
+        examCodes:
+          - GENERAL
+        question: 검진 전날 저녁에 설탕 없는 블랙커피는 마셔도 되나요?
+
+  responses:
+    BadRequest:
+      description: 요청 형식 또는 값 검증 오류 (원본 입력 값은 포함하지 않음)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblemDetail'
+    Unauthorized:
+      description: 인증 실패. X-Center-Key 헤더가 없거나, 유효하지 않거나, 폐기된 키다.
+    TooManyRequests:
+      description: 센터의 하루 LLM 예산 한도를 초과함
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+
+  schemas:
+    # ------------------------------------------------------------------
+    # 공통 오류 (RFC 9457 ProblemDetail)
+    # ------------------------------------------------------------------
+    ProblemDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        type:
+          type:
+            - string
+            - 'null'
+          description: 오류 유형 URI (기본 about:blank)
+        title:
+          type:
+            - string
+            - 'null'
+          description: 오류 요약 제목
+        status:
+          type: integer
+          description: HTTP 상태 코드
+        detail:
+          type:
+            - string
+            - 'null'
+          description: 오류 상세 설명
+        instance:
+          type:
+            - string
+            - 'null'
+          description: 오류가 발생한 요청 경로
+
+    ValidationProblemDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - title
+        - detail
+        - errors
+      properties:
+        type:
+          type:
+            - string
+            - 'null'
+          description: 오류 유형 URI (기본 about:blank)
+        title:
+          type: string
+          description: 오류 요약 제목
+        status:
+          type: integer
+          const: 400
+          description: HTTP 400
+        detail:
+          type: string
+          description: '필드 오류 요약 ("필드: 이유" 형식)'
+        instance:
+          type:
+            - string
+            - 'null'
+          description: 오류가 발생한 요청 경로
+        errors:
+          type: array
+          description: 필드별 검증 실패 목록
+          items:
+            $ref: '#/components/schemas/FieldError'
+
+    FieldError:
+      type: object
+      additionalProperties: false
+      required:
+        - field
+        - reason
+      properties:
+        field:
+          type: string
+          description: 오류가 발생한 필드 경로
+        reason:
+          type: string
+          description: 검증 실패 이유
+
+    # ------------------------------------------------------------------
+    # 공통 도메인 enum
+    # ------------------------------------------------------------------
+    CenterJudgment:
+      type: string
+      description: 요청에서 센터(의사)가 확정한 판정 코드
+      enum:
+        - NORMAL_A
+        - NORMAL_B
+        - SUSPECT
+        - DISEASED
+
+    Judgment:
+      type: string
+      description: 응답의 판정 구분
+      enum:
+        - NORMAL_A
+        - NORMAL_B
+        - SUSPECT
+        - DISEASED
+        - NOT_JUDGED
+
+    JudgmentSource:
+      type: string
+      description: 판정 출처 (센터 확정 판정 또는 고시 기준 코드 판정)
+      enum:
+        - CENTER
+        - CRITERIA
+
+    ItemCode:
+      type: string
+      description: 국가 일반건강검진 표준 항목 코드 및 OTHER
+      enum:
+        - HEIGHT
+        - WEIGHT
+        - WAIST_CIRCUMFERENCE
+        - BMI
+        - SYSTOLIC_BP
+        - DIASTOLIC_BP
+        - VISION_LEFT
+        - VISION_RIGHT
+        - HEARING_LEFT
+        - HEARING_RIGHT
+        - URINE_PROTEIN
+        - HEMOGLOBIN
+        - FASTING_GLUCOSE
+        - TOTAL_CHOLESTEROL
+        - HDL_CHOLESTEROL
+        - TRIGLYCERIDES
+        - LDL_CHOLESTEROL
+        - SERUM_CREATININE
+        - EGFR
+        - AST
+        - ALT
+        - GAMMA_GTP
+        - CHEST_XRAY
+        - OTHER
+
+    # ------------------------------------------------------------------
+    # 결과 API 공통 요청
+    # ------------------------------------------------------------------
+    ResultCheckRequest:
+      type: object
+      required:
+        - examineeRef
+        - exams
+      properties:
+        examineeRef:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+          description: 센터가 부여한 수검자 가명 키 (이름·주민번호·연락처 금지)
+        sex:
+          type:
+            - string
+            - 'null'
+          enum:
+            - F
+            - M
+            - null
+          description: 성별 (F 또는 M, 생략 가능)
+        age:
+          type:
+            - integer
+            - 'null'
+          minimum: 0
+          maximum: 130
+          description: 만 나이 (생략 가능)
+        language:
+          type:
+            - string
+            - 'null'
+          enum:
+            - ko
+            - null
+          description: 응답 언어 (현재 ko만 지원, 생략 가능)
+        exams:
+          type: array
+          minItems: 1
+          maxItems: 10
+          description: 검진 목록 (최신 검진과 비교용 과거 검진, 날짜 중복 불가)
+          items:
+            $ref: '#/components/schemas/ResultExamRequest'
+
+    ResultExamRequest:
+      type: object
+      required:
+        - date
+        - items
+      properties:
+        date:
+          type: string
+          format: date
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          description: 검진 날짜 (YYYY-MM-DD)
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          description: 검사 항목 목록 (같은 검진 안 센터 코드 중복 불가)
+          items:
+            $ref: '#/components/schemas/ResultItemRequest'
+
+    ResultItemRequest:
+      type: object
+      required:
+        - code
+        - value
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+          description: 센터 자체 검사코드
+        value:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: 검사 결과값 문자열
+        unit:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 32
+          description: 단위 (생략 시 센터 매핑 기본 단위 적용)
+        judgment:
+          type:
+            - string
+            - 'null'
+          enum:
+            - NORMAL_A
+            - NORMAL_B
+            - SUSPECT
+            - DISEASED
+            - null
+          description: 의사 확정 판정 (생략 시 고시 기준으로 판정)
+
+    # ------------------------------------------------------------------
+    # POST /api/v1/results/check 응답
+    # ------------------------------------------------------------------
+    ResultCheckResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - centerId
+        - examineeRef
+        - exams
+      properties:
+        centerId:
+          type: string
+          description: 인증된 센터 ID
+        examineeRef:
+          type: string
+          description: 요청의 수검자 가명 키
+        exams:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultCheckExam'
+
+    ResultCheckExam:
+      type: object
+      additionalProperties: false
+      required:
+        - date
+        - current
+        - items
+      properties:
+        date:
+          type: string
+          format: date
+          description: 검진 날짜
+        current:
+          type: boolean
+          description: 가장 최근 검진 여부
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultCheckItem'
+
+    ResultCheckItem:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - itemCode
+        - value
+        - unit
+        - judgment
+        - status
+      properties:
+        code:
+          type: string
+          description: 센터 자체 검사코드
+        name:
+          type:
+            - string
+            - 'null'
+          description: 센터 매핑 항목명 (미매핑 시 null)
+        itemCode:
+          type:
+            - string
+            - 'null'
+          enum:
+            - HEIGHT
+            - WEIGHT
+            - WAIST_CIRCUMFERENCE
+            - BMI
+            - SYSTOLIC_BP
+            - DIASTOLIC_BP
+            - VISION_LEFT
+            - VISION_RIGHT
+            - HEARING_LEFT
+            - HEARING_RIGHT
+            - URINE_PROTEIN
+            - HEMOGLOBIN
+            - FASTING_GLUCOSE
+            - TOTAL_CHOLESTEROL
+            - HDL_CHOLESTEROL
+            - TRIGLYCERIDES
+            - LDL_CHOLESTEROL
+            - SERUM_CREATININE
+            - EGFR
+            - AST
+            - ALT
+            - GAMMA_GTP
+            - CHEST_XRAY
+            - OTHER
+            - null
+          description: 매핑된 표준 항목 코드 (미매핑 시 null)
+        value:
+          type: string
+          description: 검사 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 적용된 단위
+        judgment:
+          type:
+            - string
+            - 'null'
+          enum:
+            - NORMAL_A
+            - NORMAL_B
+            - SUSPECT
+            - DISEASED
+            - null
+          description: 요청에 전달된 센터 확정 판정
+        status:
+          type: string
+          enum:
+            - MAPPED
+            - OTHER
+            - UNMAPPED
+            - OUT_OF_RANGE
+          description: 매핑 및 생리적 가능 범위 검사 상태
+
+    # ------------------------------------------------------------------
+    # POST /api/v1/results/explain 응답
+    # ------------------------------------------------------------------
+    ResultExplainResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - centerId
+        - examineeRef
+        - examDate
+        - explanation
+      properties:
+        centerId:
+          type: string
+          description: 인증된 센터 ID
+        examineeRef:
+          type: string
+          description: 요청의 수검자 가명 키
+        examDate:
+          type: string
+          format: date
+          description: 해설 대상 최신 검진 날짜
+        explanation:
+          $ref: '#/components/schemas/ExplanationResult'
+
+    ExplanationResult:
+      type: object
+      additionalProperties: false
+      required:
+        - judgments
+        - items
+        - needsReview
+        - citations
+        - disclaimer
+        - metrics
+      properties:
+        judgments:
+          type: array
+          description: 최신 검진 항목별 판정 목록
+          items:
+            $ref: '#/components/schemas/ItemJudgment'
+        items:
+          type: array
+          description: 해설 대상 항목(정상B·질환의심·유질환)별 출처 기반 설명
+          items:
+            $ref: '#/components/schemas/ItemExplanation'
+        needsReview:
+          type: array
+          description: 확인 필요 항목 목록 (미매핑, 범위 밖, 미판정)
+          items:
+            $ref: '#/components/schemas/ReviewNotice'
+        citations:
+          type: array
+          description: 해설 문장이 인용한 공개 근거 목록
+          items:
+            $ref: '#/components/schemas/ExplanationCitation'
+        disclaimer:
+          type: string
+          description: 필수 표시 고지문
+        metrics:
+          $ref: '#/components/schemas/ExplanationMetrics'
+
+    ItemJudgment:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - rawName
+        - value
+        - unit
+        - judgment
+        - judgmentLabel
+        - judgmentSource
+        - criterion
+        - centerJudgment
+        - unitNote
+      properties:
+        code:
+          $ref: '#/components/schemas/ItemCode'
+        name:
+          type: string
+          description: 표준 항목 한국어명
+        rawName:
+          type:
+            - string
+            - 'null'
+          description: 센터 원본 항목명
+        value:
+          type: string
+          description: 검사 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 단위
+        judgment:
+          $ref: '#/components/schemas/Judgment'
+        judgmentLabel:
+          type: string
+          description: 판정 한국어 표기
+        judgmentSource:
+          $ref: '#/components/schemas/JudgmentSource'
+        criterion:
+          type:
+            - string
+            - 'null'
+          description: 적용된 판정기준표 행 요약 (센터 불일치·미판정 시 null)
+        centerJudgment:
+          type:
+            - string
+            - 'null'
+          description: PDF 결과지 원문 판정 표기 (API 경로에서는 null)
+        unitNote:
+          type:
+            - string
+            - 'null'
+          description: 단위 표기 보완 안내 (없으면 null)
+
+    ItemExplanation:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - value
+        - unit
+        - judgment
+        - judgmentLabel
+        - criterion
+        - criterionSource
+        - sentences
+        - noEvidence
+        - careAdvice
+        - evidenceChunkIds
+      properties:
+        code:
+          $ref: '#/components/schemas/ItemCode'
+        name:
+          type: string
+          description: 표준 항목 한국어명
+        value:
+          type: string
+          description: 검사 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 단위
+        judgment:
+          $ref: '#/components/schemas/Judgment'
+        judgmentLabel:
+          type: string
+          description: 판정 한국어 표기
+        criterion:
+          type:
+            - string
+            - 'null'
+          description: 판정기준표 행 요약 (센터 판정 불일치 시 null)
+        criterionSource:
+          type:
+            - string
+            - 'null'
+          description: 판정기준 출처 표기
+        sentences:
+          type: array
+          description: 검증을 통과한 해설 문장 목록
+          items:
+            $ref: '#/components/schemas/ExplanationSentence'
+        noEvidence:
+          type: boolean
+          description: 검증을 통과한 문장이 없는지 여부
+        careAdvice:
+          type:
+            - string
+            - 'null'
+          description: 질환의심·유질환 항목에 코드가 붙이는 고정 진료 권고 문구
+        evidenceChunkIds:
+          type: array
+          description: 이 항목에 허용된 근거 청크 ID 목록
+          items:
+            type: string
+
+    ExplanationSentence:
+      type: object
+      additionalProperties: false
+      required:
+        - text
+        - citations
+        - origin
+      properties:
+        text:
+          type: string
+          description: 해설 문장
+        citations:
+          type: array
+          description: 인용 번호 목록 (Citation.number 참조)
+          items:
+            type: integer
+        origin:
+          type: string
+          enum:
+            - LLM
+            - CODE
+          description: 문장 생성 주체
+
+    ExplanationCitation:
+      type: object
+      additionalProperties: false
+      required:
+        - number
+        - chunkId
+        - title
+        - publisher
+        - edition
+        - section
+        - url
+        - license
+        - text
+      properties:
+        number:
+          type: integer
+          description: 인용 번호
+        chunkId:
+          type: string
+          description: 근거 청크 ID
+        title:
+          type:
+            - string
+            - 'null'
+          description: 출처 문서명
+        publisher:
+          type:
+            - string
+            - 'null'
+          description: 발행 기관
+        edition:
+          type:
+            - string
+            - 'null'
+          description: 판본 또는 발행 연도
+        section:
+          type:
+            - string
+            - 'null'
+          description: 절 또는 쪽
+        url:
+          type:
+            - string
+            - 'null'
+          description: 공개 출처 URL
+        license:
+          type:
+            - string
+            - 'null'
+          description: 이용 허락 조건
+        text:
+          type: string
+          description: 근거 원문 발췌
+
+    ReviewNotice:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - rawName
+        - value
+        - advice
+        - reason
+      properties:
+        code:
+          $ref: '#/components/schemas/ItemCode'
+        rawName:
+          type:
+            - string
+            - 'null'
+          description: 센터 원본 항목명 또는 코드
+        value:
+          type:
+            - string
+            - 'null'
+          description: 검사 결과값
+        advice:
+          type: string
+          description: 확인 필요 고정 안내 문구
+        reason:
+          type:
+            - string
+            - 'null'
+          description: 확인이 필요한 이유
+
+    ExplanationMetrics:
+      type: object
+      additionalProperties: false
+      required:
+        - targets
+        - targetsWithEvidence
+        - sentencesGenerated
+        - sentencesKept
+        - invalidCitations
+        - uncitedSentences
+        - ungroundedNumberSentences
+        - forbiddenHits
+        - retrievalMs
+        - llmMs
+        - totalMs
+        - llmError
+        - salvagedItems
+        - templatedItems
+        - judgmentMismatches
+      properties:
+        targets:
+          type: integer
+          description: 해설 대상 항목 수
+        targetsWithEvidence:
+          type: integer
+          description: LLM 해설 대상(근거 확보) 항목 수
+        sentencesGenerated:
+          type: integer
+          description: LLM 생성 문장 수
+        sentencesKept:
+          type: integer
+          description: 인용·숫자 검증 통과 문장 수
+        invalidCitations:
+          type: integer
+          description: 허용되지 않은 인용 번호 제거 횟수
+        uncitedSentences:
+          type: integer
+          description: 유효 인용이 없어 버린 문장 수
+        ungroundedNumberSentences:
+          type: integer
+          description: 근거 없는 숫자로 버린 문장 수
+        forbiddenHits:
+          type: integer
+          description: 금지 표현 감지 건수
+        retrievalMs:
+          type: integer
+          format: int64
+          description: 근거 조회 지연시간(ms)
+        llmMs:
+          type: integer
+          format: int64
+          description: LLM 호출 지연시간(ms)
+        totalMs:
+          type: integer
+          format: int64
+          description: 전체 처리 지연시간(ms)
+        llmError:
+          type:
+            - string
+            - 'null'
+          description: LLM 호출 실패 시 예외 이름 (정상 시 null)
+        salvagedItems:
+          type: integer
+          description: 출력 상한에서 복구한 항목 수 (미절단 시 -1)
+        templatedItems:
+          type: integer
+          description: 코드 고정 문구로 답한 항목 수
+        judgmentMismatches:
+          type: integer
+          description: 센터 판정과 고시 기준 판정이 다른 항목 수
+
+    # ------------------------------------------------------------------
+    # POST /api/v1/results/care-cards 응답
+    # ------------------------------------------------------------------
+    CareCardResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - centerId
+        - examineeRef
+        - examDate
+        - cards
+        - ongoingCare
+        - needsReview
+        - disclaimer
+        - metrics
+      properties:
+        centerId:
+          type: string
+          description: 인증된 센터 ID
+        examineeRef:
+          type: string
+          description: 요청의 수검자 가명 키
+        examDate:
+          type: string
+          format: date
+          description: 기준 최신 검진 날짜
+        cards:
+          type: array
+          description: 신규 진료 권고(SUSPECT) 진료과별 카드 목록
+          items:
+            $ref: '#/components/schemas/DepartmentCard'
+        ongoingCare:
+          type: array
+          description: 기존 유질환(DISEASED) 관리 항목 목록
+          items:
+            $ref: '#/components/schemas/OngoingCareItem'
+        needsReview:
+          type: array
+          description: 확인 필요 항목 목록
+          items:
+            $ref: '#/components/schemas/ReviewNotice'
+        disclaimer:
+          type: string
+          description: 필수 표시 고지문
+        metrics:
+          $ref: '#/components/schemas/CareCardMetrics'
+
+    DepartmentCard:
+      type: object
+      additionalProperties: false
+      required:
+        - departmentCode
+        - departmentName
+        - phone
+        - bookingUrl
+        - description
+        - items
+        - doctorQuestions
+      properties:
+        departmentCode:
+          type: string
+          description: 센터 진료과 코드
+        departmentName:
+          type: string
+          description: 센터 진료과 이름
+        phone:
+          type:
+            - string
+            - 'null'
+          description: 진료과 예약·문의 전화번호
+        bookingUrl:
+          type:
+            - string
+            - 'null'
+          description: 진료과 예약 링크
+        description:
+          type:
+            - string
+            - 'null'
+          description: 진료과 안내 설명
+        items:
+          type: array
+          description: 이 진료과로 연계된 권고 항목 목록
+          items:
+            $ref: '#/components/schemas/ReferredItem'
+        doctorQuestions:
+          type: array
+          description: 항목별 고정 의사 상담 질문 목록 (중복 제거)
+          items:
+            type: string
+
+    ReferredItem:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - rawName
+        - value
+        - unit
+        - judgment
+        - judgmentLabel
+        - judgmentSource
+        - careAdvice
+        - trend
+      properties:
+        code:
+          $ref: '#/components/schemas/ItemCode'
+        name:
+          type: string
+          description: 표준 항목 한국어명
+        rawName:
+          type:
+            - string
+            - 'null'
+          description: 센터 원본 항목명
+        value:
+          type: string
+          description: 최신 검진 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 단위
+        judgment:
+          $ref: '#/components/schemas/Judgment'
+        judgmentLabel:
+          type: string
+          description: 판정 한국어 표기
+        judgmentSource:
+          $ref: '#/components/schemas/JudgmentSource'
+        careAdvice:
+          type: string
+          description: 고정 진료 권고 문구
+        trend:
+          $ref: '#/components/schemas/Trend'
+
+    OngoingCareItem:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - rawName
+        - value
+        - unit
+        - advice
+        - trend
+      properties:
+        code:
+          $ref: '#/components/schemas/ItemCode'
+        name:
+          type: string
+          description: 표준 항목 한국어명
+        rawName:
+          type:
+            - string
+            - 'null'
+          description: 센터 원본 항목명
+        value:
+          type: string
+          description: 최신 검진 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 단위
+        advice:
+          type: string
+          description: 기존 주치의 상담 고정 안내 문구
+        trend:
+          $ref: '#/components/schemas/Trend'
+
+    Trend:
+      type: object
+      additionalProperties: false
+      required:
+        - points
+        - direction
+        - delta
+        - summary
+      properties:
+        points:
+          type: array
+          description: 날짜 오름차순 시계열 값
+          items:
+            $ref: '#/components/schemas/TrendPoint'
+        direction:
+          type: string
+          enum:
+            - SINGLE
+            - UP
+            - DOWN
+            - STABLE
+            - NON_NUMERIC
+          description: 직전 검진 대비 변화 방향
+        delta:
+          type:
+            - number
+            - 'null'
+          description: 직전 검진 대비 수치 변화량 (비교 불가 시 null)
+        summary:
+          type: string
+          description: 추이 요약 문장
+
+    TrendPoint:
+      type: object
+      additionalProperties: false
+      required:
+        - date
+        - value
+        - unit
+      properties:
+        date:
+          type: string
+          format: date
+          description: 검진 날짜
+        value:
+          type: string
+          description: 검사 결과값
+        unit:
+          type:
+            - string
+            - 'null'
+          description: 단위
+
+    CareCardMetrics:
+      type: object
+      additionalProperties: false
+      required:
+        - totalExams
+        - cardCount
+        - referredItems
+        - ongoingCareItems
+        - needsReviewItems
+        - judgmentMismatches
+      properties:
+        totalExams:
+          type: integer
+          description: 요청에 포함된 총 검진 횟수
+        cardCount:
+          type: integer
+          description: 생성된 진료과 카드 수
+        referredItems:
+          type: integer
+          description: 신규 진료 권고 항목 수
+        ongoingCareItems:
+          type: integer
+          description: 기존 유질환 관리 항목 수
+        needsReviewItems:
+          type: integer
+          description: 확인 필요 항목 수
+        judgmentMismatches:
+          type: integer
+          description: 센터 판정과 고시 기준 판정이 다른 항목 수
+
+    # ------------------------------------------------------------------
+    # POST /api/v1/prep/schedule 요청·응답
+    # ------------------------------------------------------------------
+    PrepScheduleRequest:
+      type: object
+      required:
+        - examineeRef
+        - examDateTime
+        - examCodes
+      properties:
+        examineeRef:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+          description: 센터가 부여한 수검자 가명 키
+        examDateTime:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$'
+          description: 예약 검진 일시 (로컬 시각, YYYY-MM-DDTHH:mm)
+        examCodes:
+          type: array
+          minItems: 1
+          maxItems: 20
+          uniqueItems: true
+          description: 예약 검사 코드 목록
+          items:
+            type: string
+            minLength: 1
+            maxLength: 32
+
+    PrepScheduleResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - centerId
+        - examineeRef
+        - examDateTime
+        - exams
+        - unknownExamCodes
+        - timeline
+        - nursePhone
+        - disclaimer
+      properties:
+        centerId:
+          type: string
+          description: 인증된 센터 ID
+        examineeRef:
+          type: string
+          description: 요청의 수검자 가명 키
+        examDateTime:
+          type: string
+          description: 예약 검진 일시 (ISO-8601 로컬 시각)
+        exams:
+          type: array
+          description: 센터 규칙에 매칭된 검사 목록
+          items:
+            $ref: '#/components/schemas/ResolvedExam'
+        unknownExamCodes:
+          type: array
+          description: 센터 규칙에 없는 검사 코드 목록
+          items:
+            type: string
+        timeline:
+          type: array
+          description: 시간순 통합 준비 단계 목록
+          items:
+            $ref: '#/components/schemas/TimelineStep'
+        nursePhone:
+          type:
+            - string
+            - 'null'
+          description: 센터 간호사 상담 전화번호
+        disclaimer:
+          type: string
+          description: 필수 표시 고지문
+
+    ResolvedExam:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+      properties:
+        code:
+          type: string
+          description: 검사 코드
+        name:
+          type: string
+          description: 센터 검사명
+
+    TimelineStep:
+      type: object
+      additionalProperties: false
+      required:
+        - scheduledAt
+        - dDayLabel
+        - offsetHours
+        - ruleGroup
+        - category
+        - title
+        - instruction
+        - appliesToExams
+        - sourceCitation
+      properties:
+        scheduledAt:
+          type: string
+          description: 준비 시작 시각 (ISO-8601 로컬 시각)
+        dDayLabel:
+          type: string
+          description: 검진일 기준 상대 날짜 표기 (예 D-3, 검진 당일)
+        offsetHours:
+          type: integer
+          description: 예약 시각 기준 상대 시간(시간 단위)
+        ruleGroup:
+          type: string
+          description: 규칙 그룹 식별자
+        category:
+          type: string
+          enum:
+            - DIET
+            - FASTING
+            - BOWEL_PREP
+            - MEDICATION_NOTICE
+            - LOGISTICS
+            - POST_EXAM
+          description: 준비 단계 분류
+        title:
+          type: string
+          description: 단계 제목
+        instruction:
+          type: string
+          description: 수검자 안내 문구
+        appliesToExams:
+          type: array
+          description: 이 단계가 적용되는 검사명 목록
+          items:
+            type: string
+        sourceCitation:
+          type: string
+          description: 안내 기준 출처 표기
+
+    # ------------------------------------------------------------------
+    # POST /api/v1/prep/ask 요청·응답
+    # ------------------------------------------------------------------
+    PrepAskRequest:
+      type: object
+      required:
+        - question
+      properties:
+        examineeRef:
+          type:
+            - string
+            - 'null'
+          description: 수검자 가명 키 (생략 가능, 입력 시 1~64자 영문·숫자·-·_)
+        examCodes:
+          type:
+            - array
+            - 'null'
+          description: 예약 검사 코드 힌트 목록 (생략 가능)
+          items:
+            type: string
+        question:
+          type: string
+          minLength: 1
+          maxLength: 300
+          description: 수검자 준비 질문
+
+    PrepAskResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - centerId
+        - outcome
+        - answer
+        - message
+        - citations
+        - nursePhone
+        - disclaimer
+        - metrics
+      properties:
+        centerId:
+          type: string
+          description: 인증된 센터 ID
+        outcome:
+          type: string
+          enum:
+            - ANSWERED
+            - HANDOFF_NURSE
+            - REFUSED_DIAGNOSIS
+            - OUT_OF_SCOPE
+          description: 답변 처리 결과 구분
+        answer:
+          type: array
+          description: 근거를 인용한 답변 문장 목록 (ANSWERED 외에는 빈 배열)
+          items:
+            $ref: '#/components/schemas/PrepAnswerSentence'
+        message:
+          type:
+            - string
+            - 'null'
+          description: 간호사 연결·진단 거절·범위 밖 고정 안내 문구 (ANSWERED 시 null)
+        citations:
+          type: array
+          description: 답변이 인용한 센터 안내문 목록
+          items:
+            $ref: '#/components/schemas/PrepCitation'
+        nursePhone:
+          type:
+            - string
+            - 'null'
+          description: 센터 간호사 상담 전화번호
+        disclaimer:
+          type: string
+          description: 필수 표시 고지문
+        metrics:
+          $ref: '#/components/schemas/PrepAskMetrics'
+
+    PrepAnswerSentence:
+      type: object
+      additionalProperties: false
+      required:
+        - text
+        - citations
+      properties:
+        text:
+          type: string
+          description: 안내문 근거 문장
+        citations:
+          type: array
+          description: 인용 번호 목록 (PrepCitation.number 참조)
+          items:
+            type: integer
+
+    PrepCitation:
+      type: object
+      additionalProperties: false
+      required:
+        - number
+        - guideKey
+        - title
+        - sourceCitation
+      properties:
+        number:
+          type: integer
+          description: 인용 번호
+        guideKey:
+          type: string
+          description: 센터 안내문 키
+        title:
+          type: string
+          description: 안내문 제목
+        sourceCitation:
+          type: string
+          description: 안내문 출처 표기
+
+    PrepAskMetrics:
+      type: object
+      additionalProperties: false
+      required:
+        - intentSource
+        - intent
+        - guidesRetrieved
+        - latencyMs
+      properties:
+        intentSource:
+          type: string
+          enum:
+            - RULE
+            - LLM
+            - ANSWER_GUARD
+          description: 의도 판정 또는 차단 단계
+        intent:
+          type: string
+          enum:
+            - MEDICATION
+            - DIAGNOSIS
+            - PREP_GUIDE
+          description: 분류된 질문 의도
+        guidesRetrieved:
+          type: integer
+          description: 검색된 센터 안내문 수
+        latencyMs:
+          type: integer
+          format: int64
+          description: 전체 처리 지연시간(ms)

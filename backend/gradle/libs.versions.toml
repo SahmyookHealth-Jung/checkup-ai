@@ -1,5 +1,6 @@
 # 버전은 이 파일에서만 관리한다. 개별 라이브러리 버전은 Spring Boot / Spring AI BOM이 정한다.
 [versions]
+json-schema-validator = "3.0.1"
 jsqlparser = "5.3"
 spring-boot = "4.1.2"
 spring-ai = "2.0.1"
@@ -33,6 +34,9 @@ jsqlparser = { module = "com.github.jsqlparser:jsqlparser", version.ref = "jsqlp
 spring-ai-starter-model-ollama = { module = "org.springframework.ai:spring-ai-starter-model-ollama" }
 spring-ai-starter-model-anthropic = { module = "org.springframework.ai:spring-ai-starter-model-anthropic" }
 spring-ai-starter-vector-store-pgvector = { module = "org.springframework.ai:spring-ai-starter-vector-store-pgvector" }
+
+# 테스트 전용 OpenAPI 계약 검증 (ADR 0016 결정 26)
+json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "json-schema-validator" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
