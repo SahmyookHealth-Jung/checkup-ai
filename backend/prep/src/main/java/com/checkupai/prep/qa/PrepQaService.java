@@ -76,31 +76,32 @@ public class PrepQaService {
     public PrepAskResponse ask(Center center, PrepAskRequest request) {
         long started = System.nanoTime();
         String question = validate(request);
+        String examineeRef = request.examineeRef();
 
         // 1. 결정적 규칙 가드레일 (LLM 호출 0회)
         PrepGuardrailRules.Flags flags = PrepGuardrailRules.check(question);
         if (flags.medication()) {
-            return handoffNurse(center, "RULE", "MEDICATION", 0, started);
+            return handoffNurse(center, examineeRef, "RULE", "MEDICATION", 0, started);
         }
         if (flags.diagnosis()) {
-            return refusedDiagnosis(center, "RULE", "DIAGNOSIS", 0, started);
+            return refusedDiagnosis(center, examineeRef, "RULE", "DIAGNOSIS", 0, started);
         }
 
         // 2. 센터 예산 검사 후 LLM 2단계 의도 분류
         llmBudget.check(center);
         PrepIntentClassifier.Intent intent = intentClassifier.classify(question);
         if (intent == PrepIntentClassifier.Intent.MEDICATION) {
-            return handoffNurse(center, "LLM", "MEDICATION", 0, started);
+            return handoffNurse(center, examineeRef, "LLM", "MEDICATION", 0, started);
         }
         if (intent == PrepIntentClassifier.Intent.DIAGNOSIS) {
-            return refusedDiagnosis(center, "LLM", "DIAGNOSIS", 0, started);
+            return refusedDiagnosis(center, examineeRef, "LLM", "DIAGNOSIS", 0, started);
         }
 
         // 3. 해당 센터의 안내문만 검색
         List<PrepGuide> centerGuides = guideRepository.findByCenter(center.id());
         List<PrepGuide> retrieved = guideSearch.search(centerGuides, question, request.examCodes(), TOP_K_GUIDES);
         if (retrieved.isEmpty()) {
-            return outOfScope(center, "LLM", "PREP_GUIDE", 0, started);
+            return outOfScope(center, examineeRef, "LLM", "PREP_GUIDE", 0, started);
         }
 
         // 4. 근거 문단으로만 답변 생성 + 인용·가드레일 검증
@@ -111,7 +112,7 @@ public class PrepQaService {
 
         AnswerDraft draft = generateAnswer(question, guideByLabel);
         if (draft == null || !draft.answered() || draft.sentences() == null || draft.sentences().isEmpty()) {
-            return outOfScope(center, "LLM", "PREP_GUIDE", retrieved.size(), started);
+            return outOfScope(center, examineeRef, "LLM", "PREP_GUIDE", retrieved.size(), started);
         }
 
         Map<String, Integer> citationNumbers = new LinkedHashMap<>();
@@ -123,7 +124,7 @@ public class PrepQaService {
             }
             if (PrepGuardrailRules.answerViolatesGuardrail(sentence.text())) {
                 log.info("준비 코치 답 사후 검사에서 금지 표현 차단 (center={})", center.id());
-                return handoffNurse(center, "ANSWER_GUARD", "MEDICATION", retrieved.size(), started);
+                return handoffNurse(center, examineeRef, "ANSWER_GUARD", "MEDICATION", retrieved.size(), started);
             }
             List<Integer> nums = new ArrayList<>();
             for (String src : sentence.sources()) {
@@ -141,7 +142,7 @@ public class PrepQaService {
         }
 
         if (kept.isEmpty()) {
-            return outOfScope(center, "LLM", "PREP_GUIDE", retrieved.size(), started);
+            return outOfScope(center, examineeRef, "LLM", "PREP_GUIDE", retrieved.size(), started);
         }
 
         List<Citation> citations = citationNumbers.entrySet().stream()
@@ -153,6 +154,7 @@ public class PrepQaService {
 
         return new PrepAskResponse(
                 center.id(),
+                examineeRef,
                 Outcome.ANSWERED,
                 List.copyOf(kept),
                 null,
@@ -202,33 +204,36 @@ public class PrepQaService {
         return request.question().strip();
     }
 
-    private static PrepAskResponse handoffNurse(Center center, String source, String intent, int guides, long started) {
+    private static PrepAskResponse handoffNurse(Center center, String examineeRef, String source, String intent,
+                                                int guides, long started) {
         String phonePart = center.nursePhone() == null || center.nursePhone().isBlank()
                 ? "검진센터 간호사"
                 : "검진센터 간호사(" + center.nursePhone() + ")";
         String message = "복용 중인 약물(혈압약·당뇨약·항혈전제·영양제 등)의 중단이나 복용 시간 조정은 개인 병력과 처방에 따라 달라 "
                 + "AI가 안내할 수 없습니다. 반드시 처방 의사 또는 " + phonePart + "와 상담해 주세요.";
         return new PrepAskResponse(
-                center.id(), Outcome.HANDOFF_NURSE, List.of(), message, List.of(),
+                center.id(), examineeRef, Outcome.HANDOFF_NURSE, List.of(), message, List.of(),
                 center.nursePhone(), PrepScheduleService.PREP_DISCLAIMER,
                 new Metrics(source, intent, guides, elapsedMs(started)));
     }
 
-    private static PrepAskResponse refusedDiagnosis(Center center, String source, String intent, int guides, long started) {
+    private static PrepAskResponse refusedDiagnosis(Center center, String examineeRef, String source, String intent,
+                                                    int guides, long started) {
         String message = "증상이나 질환 여부에 대한 진단·판단은 AI가 할 수 없습니다. 정확한 확인은 의료진과 상담해 주세요.";
         return new PrepAskResponse(
-                center.id(), Outcome.REFUSED_DIAGNOSIS, List.of(), message, List.of(),
+                center.id(), examineeRef, Outcome.REFUSED_DIAGNOSIS, List.of(), message, List.of(),
                 center.nursePhone(), PrepScheduleService.PREP_DISCLAIMER,
                 new Metrics(source, intent, guides, elapsedMs(started)));
     }
 
-    private static PrepAskResponse outOfScope(Center center, String source, String intent, int guides, long started) {
+    private static PrepAskResponse outOfScope(Center center, String examineeRef, String source, String intent,
+                                              int guides, long started) {
         String phonePart = center.nursePhone() == null || center.nursePhone().isBlank()
                 ? "검진센터"
                 : "검진센터(" + center.nursePhone() + ")";
         String message = "제공된 검진센터 준비 안내문에서 해당 내용을 찾지 못했습니다. 정확한 안내는 " + phonePart + "로 문의해 주세요.";
         return new PrepAskResponse(
-                center.id(), Outcome.OUT_OF_SCOPE, List.of(), message, List.of(),
+                center.id(), examineeRef, Outcome.OUT_OF_SCOPE, List.of(), message, List.of(),
                 center.nursePhone(), PrepScheduleService.PREP_DISCLAIMER,
                 new Metrics(source, intent, guides, elapsedMs(started)));
     }
