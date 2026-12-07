@@ -46,7 +46,9 @@ public final class ExtractionReplay {
         }
         for (Path in : inputs) {
             Input doc = mapper.readValue(in.toFile(), Input.class);
-            String text = reader.read(Files.readAllBytes(Path.of(doc.pdf())), "report.pdf");
+            Path sourcePath = resolveSourcePath(doc);
+            String filename = sourcePath.getFileName() == null ? "report.pdf" : sourcePath.getFileName().toString();
+            String text = reader.read(Files.readAllBytes(sourcePath), filename);
             Header header = doc.header() == null ? new Header(null, null, null, null) : doc.header();
             CheckupReport first = new CheckupReport(header.examDate(), header.examType(), header.sex(), header.age(),
                     doc.firstPassItems() == null ? List.of() : doc.firstPassItems());
@@ -81,11 +83,19 @@ public final class ExtractionReplay {
         System.out.println("재생 " + inputs.size() + "개 → " + outDir);
     }
 
+    static Path resolveSourcePath(Input doc) {
+        String path = (doc.source() != null && !doc.source().isBlank()) ? doc.source() : doc.pdf();
+        if (path == null || path.isBlank()) {
+            throw new IllegalArgumentException("재생 입력에 source 또는 pdf 경로가 없다: " + doc.id());
+        }
+        return Path.of(path);
+    }
+
     record Header(LocalDate examDate, CheckupReport.ExamType examType, CheckupReport.Sex sex, Integer age) {
     }
 
-    record Input(String id, String pdf, Header header, List<ReportItem> firstPassItems, List<ReportItem> retryItems,
-                 List<String> retryInput) {
+    record Input(String id, String pdf, String source, Header header, List<ReportItem> firstPassItems,
+                 List<ReportItem> retryItems, List<String> retryInput) {
     }
 
     /**

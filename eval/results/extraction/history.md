@@ -26,3 +26,5 @@
 | 2026-11-10T17:57:10 | validated-v2.4-noretry (지표 v2) | claude-haiku-5-5 | extraction-v1 | heldout-v1 full(10) | pdf | **1.000** | 1.000 | 1.000 | 0 | 5초 | 4220/1507 | 1.000 | 100.0/100.0/94.4 |
 | 2026-11-10T17:58:07 | validated-v2.4-noretry (지표 v2) | claude-haiku-5-5 | extraction-v1 | heldout-v2 full(10) | pdf | **0.995** | 1.000 | 0.990 | 0 | 5초 | 4201/1392 | 0.995 | 100.0/100.0/90.3 |
 | 2026-11-10T17:59:07 | validated-v2.4-noretry (지표 v2) | claude-haiku-5-5 | extraction-v1 | heldout-v3 full(10) | pdf | **1.000** | 1.000 | 1.000 | 0 | 5초 | 4454/1489 | 1.000 | 72.6/92.7/82.7 |
+| 2026-12-07T15:41:55 | validated-v2.7-noretry (지표 v2) | claude-haiku-5-5 | extraction-v1 | heldout-scan-light full(30) | txt | **0.875** | 0.939 | 0.818 | 0 | 5초 | 4022/1401 | 0.901 | 57.7/95.6/77.2 |
+| 2026-12-07T15:43:32 | validated-v2.7-noretry (지표 v2) | claude-haiku-5-5 | extraction-v1 | heldout-scan-heavy full(30) | txt | **0.368** | 0.835 | 0.236 | 2 | 3초 | 6035/612 | 0.364 | 53.3/86.2/67.1 |
