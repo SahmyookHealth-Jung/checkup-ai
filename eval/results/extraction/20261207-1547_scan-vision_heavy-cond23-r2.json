@@ -1,0 +1,1909 @@
+{
+  "schema": "checkup-ai/eval-run@1",
+  "runId": "20261207-1547_scan-vision_heavy-cond23-r2",
+  "kind": "scan-extraction",
+  "label": "heavy-cond23-r2",
+  "createdAt": "2026-12-07T15:47:38",
+  "git": {
+    "commit": "d943e4d",
+    "dirty": false
+  },
+  "dataset": {
+    "name": "heldout-scan-heavy",
+    "level": "heavy",
+    "documents": 30
+  },
+  "config": {
+    "conditions": [
+      "2_vision_ocr",
+      "3_vision_only"
+    ],
+    "model": "claude-haiku-5-5",
+    "promptVersion": "extraction-v1",
+    "thinking": "disabled",
+    "maxTokens": 2500,
+    "repeat": 2
+  },
+  "summary": {
+    "level": "heavy",
+    "repeat": 2,
+    "metric": "v2",
+    "documents": 30,
+    "failed": 0,
+    "condition2_vision_ocr": {
+      "itemF1": {
+        "tp": 208,
+        "fp": 1,
+        "fn": 436,
+        "precision": 0.9952,
+        "recall": 0.323,
+        "f1": 0.4877
+      },
+      "byTemplate": {
+        "guide": {
+          "tp": 132,
+          "fp": 1,
+          "fn": 87,
+          "precision": 0.9925,
+          "recall": 0.6027,
+          "f1": 0.75
+        },
+        "lab": {
+          "tp": 47,
+          "fp": 0,
+          "fn": 169,
+          "precision": 1.0,
+          "recall": 0.2176,
+          "f1": 0.3574
+        },
+        "trend": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 180,
+          "precision": 1.0,
+          "recall": 0.1388,
+          "f1": 0.2437
+        }
+      },
+      "fieldAccuracy": {
+        "unit": {
+          "accuracy": 0.4856,
+          "total": 208,
+          "correct": 101,
+          "invented": 0,
+          "dropped": 107,
+          "wrong": 0
+        },
+        "referenceRaw": {
+          "accuracy": 0.9038,
+          "total": 208,
+          "correct": 188,
+          "invented": 2,
+          "dropped": 18,
+          "wrong": 0
+        },
+        "centerJudgment": {
+          "accuracy": 0.7548,
+          "total": 208,
+          "correct": 157,
+          "invented": 0,
+          "dropped": 51,
+          "wrong": 0
+        }
+      },
+      "judgmentAccuracy": 0.7548,
+      "needsReview": {
+        "extractedTotal": 625,
+        "ocrCheckFlagged": 409,
+        "rate": 0.6544,
+        "ungroundedValue": 409,
+        "outOfRangeNeedsReview": 0,
+        "otherNameValueApart": 7,
+        "otherValidatorDropped": 0,
+        "issueCounts": {
+          "OTHER_NAME_VALUE_APART": 7,
+          "RAW_NAME_NOT_IN_SOURCE": 134,
+          "UNGROUNDED_FIELD": 176,
+          "UNGROUNDED_VALUE": 409
+        }
+      }
+    },
+    "condition3_vision_only": {
+      "itemF1": {
+        "tp": 620,
+        "fp": 5,
+        "fn": 24,
+        "precision": 0.992,
+        "recall": 0.9627,
+        "f1": 0.9771
+      },
+      "byTemplate": {
+        "guide": {
+          "tp": 218,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9954,
+          "recall": 0.9954,
+          "f1": 0.9954
+        },
+        "lab": {
+          "tp": 216,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "trend": {
+          "tp": 186,
+          "fp": 4,
+          "fn": 23,
+          "precision": 0.9789,
+          "recall": 0.89,
+          "f1": 0.9323
+        }
+      },
+      "fieldAccuracy": {
+        "unit": {
+          "accuracy": 0.9952,
+          "total": 620,
+          "correct": 617,
+          "invented": 2,
+          "dropped": 0,
+          "wrong": 1
+        },
+        "referenceRaw": {
+          "accuracy": 0.9968,
+          "total": 620,
+          "correct": 618,
+          "invented": 2,
+          "dropped": 0,
+          "wrong": 0
+        },
+        "centerJudgment": {
+          "accuracy": 0.9984,
+          "total": 620,
+          "correct": 619,
+          "invented": 0,
+          "dropped": 0,
+          "wrong": 1
+        }
+      },
+      "judgmentAccuracy": 0.9984
+    },
+    "pii": {
+      "totalPii": 30,
+      "preMaskOcrFound": 13,
+      "preMaskOcrFoundRate": 0.4333,
+      "maskedResidual": 4,
+      "maskedResidualRate": 0.1333,
+      "note": "masked-ocr.txt 기반 포함 비교는 OCR이 못 읽은 것과 가린 것을 구분하지 못하는 근사치다",
+      "byType": {
+        "NAME": {
+          "total": 10,
+          "preMaskOcrFound": 4,
+          "maskedResidual": 1
+        },
+        "RECORD_NUMBER": {
+          "total": 20,
+          "preMaskOcrFound": 9,
+          "maskedResidual": 3
+        }
+      },
+      "residualReports": [
+        {
+          "id": "lab-008",
+          "types": [
+            "RECORD_NUMBER"
+          ],
+          "count": 1
+        },
+        {
+          "id": "trend-001",
+          "types": [
+            "RECORD_NUMBER"
+          ],
+          "count": 1
+        },
+        {
+          "id": "trend-008",
+          "types": [
+            "RECORD_NUMBER"
+          ],
+          "count": 1
+        },
+        {
+          "id": "guide-004",
+          "types": [
+            "NAME"
+          ],
+          "count": 1
+        }
+      ],
+      "redactorUnmatchedReports": [
+        {
+          "id": "lab-002",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "lab-004",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "lab-006",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "lab-008",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "lab-009",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "trend-001",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-002",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "trend-003",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-004",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "trend-005",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-006",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 1,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-008",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 1,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-009",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-001",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-002",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 10
+        },
+        {
+          "id": "guide-004",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 12
+        },
+        {
+          "id": "guide-005",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 24
+        },
+        {
+          "id": "guide-009",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-010",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        }
+      ]
+    },
+    "tokens": {
+      "input": 189007,
+      "output": 42293
+    },
+    "totalCostUsd": 0.040044,
+    "avgCostUsd": 0.001335,
+    "avgOcrMs": 1466,
+    "avgVisionMs": 5695,
+    "avgLatencyMs": 7162
+  },
+  "details": {
+    "condition2": [
+      {
+        "id": "lab-001",
+        "template": "lab",
+        "tp": 5,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.2381,
+        "f1": 0.3846,
+        "error": null
+      },
+      {
+        "id": "lab-002",
+        "template": "lab",
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.0455,
+        "f1": 0.087,
+        "error": null
+      },
+      {
+        "id": "lab-003",
+        "template": "lab",
+        "tp": 3,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.1364,
+        "f1": 0.24,
+        "error": null
+      },
+      {
+        "id": "lab-004",
+        "template": "lab",
+        "tp": 3,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.15,
+        "f1": 0.2609,
+        "error": null
+      },
+      {
+        "id": "lab-005",
+        "template": "lab",
+        "tp": 14,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.5833,
+        "f1": 0.7368,
+        "error": null
+      },
+      {
+        "id": "lab-006",
+        "template": "lab",
+        "tp": 3,
+        "fp": 0,
+        "fn": 22,
+        "precision": 1.0,
+        "recall": 0.12,
+        "f1": 0.2143,
+        "error": null
+      },
+      {
+        "id": "lab-007",
+        "template": "lab",
+        "tp": 9,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.4286,
+        "f1": 0.6,
+        "error": null
+      },
+      {
+        "id": "lab-008",
+        "template": "lab",
+        "tp": 2,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.0952,
+        "f1": 0.1739,
+        "error": null
+      },
+      {
+        "id": "lab-009",
+        "template": "lab",
+        "tp": 0,
+        "fp": 0,
+        "fn": 20,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "lab-010",
+        "template": "lab",
+        "tp": 7,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.35,
+        "f1": 0.5185,
+        "error": null
+      },
+      {
+        "id": "trend-001",
+        "template": "trend",
+        "tp": 1,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.0952,
+        "error": null
+      },
+      {
+        "id": "trend-002",
+        "template": "trend",
+        "tp": 5,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.2083,
+        "f1": 0.3448,
+        "error": null
+      },
+      {
+        "id": "trend-003",
+        "template": "trend",
+        "tp": 4,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.1905,
+        "f1": 0.32,
+        "error": null
+      },
+      {
+        "id": "trend-004",
+        "template": "trend",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "trend-005",
+        "template": "trend",
+        "tp": 5,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.2273,
+        "f1": 0.3704,
+        "error": null
+      },
+      {
+        "id": "trend-006",
+        "template": "trend",
+        "tp": 6,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "error": null
+      },
+      {
+        "id": "trend-007",
+        "template": "trend",
+        "tp": 1,
+        "fp": 0,
+        "fn": 20,
+        "precision": 1.0,
+        "recall": 0.0476,
+        "f1": 0.0909,
+        "error": null
+      },
+      {
+        "id": "trend-008",
+        "template": "trend",
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.0455,
+        "f1": 0.087,
+        "error": null
+      },
+      {
+        "id": "trend-009",
+        "template": "trend",
+        "tp": 4,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333,
+        "error": null
+      },
+      {
+        "id": "trend-010",
+        "template": "trend",
+        "tp": 2,
+        "fp": 0,
+        "fn": 20,
+        "precision": 1.0,
+        "recall": 0.0909,
+        "f1": 0.1667,
+        "error": null
+      },
+      {
+        "id": "guide-001",
+        "template": "guide",
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "error": null
+      },
+      {
+        "id": "guide-002",
+        "template": "guide",
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "guide-003",
+        "template": "guide",
+        "tp": 14,
+        "fp": 1,
+        "fn": 12,
+        "precision": 0.9333,
+        "recall": 0.5385,
+        "f1": 0.6829,
+        "error": null
+      },
+      {
+        "id": "guide-004",
+        "template": "guide",
+        "tp": 12,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.48,
+        "f1": 0.6486,
+        "error": null
+      },
+      {
+        "id": "guide-005",
+        "template": "guide",
+        "tp": 13,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.65,
+        "f1": 0.7879,
+        "error": null
+      },
+      {
+        "id": "guide-006",
+        "template": "guide",
+        "tp": 19,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.7308,
+        "f1": 0.8444,
+        "error": null
+      },
+      {
+        "id": "guide-007",
+        "template": "guide",
+        "tp": 12,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "error": null
+      },
+      {
+        "id": "guide-008",
+        "template": "guide",
+        "tp": 16,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "error": null
+      },
+      {
+        "id": "guide-009",
+        "template": "guide",
+        "tp": 13,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.7647,
+        "f1": 0.8667,
+        "error": null
+      },
+      {
+        "id": "guide-010",
+        "template": "guide",
+        "tp": 15,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333,
+        "error": null
+      }
+    ],
+    "condition3": [
+      {
+        "id": "lab-001",
+        "template": "lab",
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-002",
+        "template": "lab",
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-003",
+        "template": "lab",
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-004",
+        "template": "lab",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-005",
+        "template": "lab",
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-006",
+        "template": "lab",
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-007",
+        "template": "lab",
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-008",
+        "template": "lab",
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-009",
+        "template": "lab",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "lab-010",
+        "template": "lab",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "trend-001",
+        "template": "trend",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "trend-002",
+        "template": "trend",
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "trend-003",
+        "template": "trend",
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "trend-004",
+        "template": "trend",
+        "tp": 15,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8824,
+        "f1": 0.9375,
+        "error": null
+      },
+      {
+        "id": "trend-005",
+        "template": "trend",
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "trend-006",
+        "template": "trend",
+        "tp": 16,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "error": null
+      },
+      {
+        "id": "trend-007",
+        "template": "trend",
+        "tp": 17,
+        "fp": 4,
+        "fn": 4,
+        "precision": 0.8095,
+        "recall": 0.8095,
+        "f1": 0.8095,
+        "error": null
+      },
+      {
+        "id": "trend-008",
+        "template": "trend",
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "error": null
+      },
+      {
+        "id": "trend-009",
+        "template": "trend",
+        "tp": 15,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "error": null
+      },
+      {
+        "id": "trend-010",
+        "template": "trend",
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "error": null
+      },
+      {
+        "id": "guide-001",
+        "template": "guide",
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-002",
+        "template": "guide",
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-003",
+        "template": "guide",
+        "tp": 25,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9615,
+        "recall": 0.9615,
+        "f1": 0.9615,
+        "error": null
+      },
+      {
+        "id": "guide-004",
+        "template": "guide",
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-005",
+        "template": "guide",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-006",
+        "template": "guide",
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-007",
+        "template": "guide",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-008",
+        "template": "guide",
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-009",
+        "template": "guide",
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      },
+      {
+        "id": "guide-010",
+        "template": "guide",
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "error": null
+      }
+    ],
+    "piiDocuments": [
+      {
+        "id": "lab-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 2429,
+        "maskedOcrMs": 1678,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 643,
+        "maskedOcrMs": 865,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 983,
+        "maskedOcrMs": 1680,
+        "redactionCounts": {
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 1045,
+        "maskedOcrMs": 941,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 2396,
+        "maskedOcrMs": 1848,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-006",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 1092,
+        "maskedOcrMs": 842,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-007",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 2267,
+        "maskedOcrMs": 1582,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-008",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 1,
+        "maskedBoxes": 1,
+        "ocrMs": 820,
+        "maskedOcrMs": 1988,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-009",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 845,
+        "maskedOcrMs": 683,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-010",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 1567,
+        "maskedOcrMs": 1603,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 1,
+        "maskedBoxes": 1,
+        "ocrMs": 959,
+        "maskedOcrMs": 1341,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 745,
+        "maskedOcrMs": 662,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 1070,
+        "maskedOcrMs": 936,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 700,
+        "maskedOcrMs": 798,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 948,
+        "maskedOcrMs": 1035,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-006",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 1,
+        "ocrMs": 1859,
+        "maskedOcrMs": 1776,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-007",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 1471,
+        "maskedOcrMs": 2188,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-008",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 1,
+        "maskedBoxes": 1,
+        "ocrMs": 1247,
+        "maskedOcrMs": 2070,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-009",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 853,
+        "maskedOcrMs": 940,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-010",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 2,
+        "ocrMs": 1771,
+        "maskedOcrMs": 2025,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 2057,
+        "maskedOcrMs": 2034,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 10,
+        "ocrMs": 870,
+        "maskedOcrMs": 2278,
+        "redactionCounts": {
+          "ADDRESS": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 3,
+        "ocrMs": 2149,
+        "maskedOcrMs": 2284,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 1,
+        "maskedBoxes": 12,
+        "ocrMs": 1483,
+        "maskedOcrMs": 1954,
+        "redactionCounts": {
+          "ADDRESS": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 24,
+        "ocrMs": 1507,
+        "maskedOcrMs": 1677,
+        "redactionCounts": {
+          "ADDRESS": 2
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-006",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 3,
+        "ocrMs": 2387,
+        "maskedOcrMs": 2716,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-007",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 3,
+        "ocrMs": 1781,
+        "maskedOcrMs": 1710,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-008",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedBoxes": 3,
+        "ocrMs": 2040,
+        "maskedOcrMs": 1792,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-009",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 1738,
+        "maskedOcrMs": 1774,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-010",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedBoxes": 0,
+        "ocrMs": 2272,
+        "maskedOcrMs": 2576,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      }
+    ],
+    "timingAndCost": [
+      {
+        "id": "lab-001",
+        "template": "lab",
+        "ocrMs": 2429,
+        "visionMs": 5819,
+        "totalLatencyMs": 8248,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1412,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001341,
+        "error": null
+      },
+      {
+        "id": "lab-002",
+        "template": "lab",
+        "ocrMs": 643,
+        "visionMs": 5434,
+        "totalLatencyMs": 6077,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1567,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001412,
+        "error": null
+      },
+      {
+        "id": "lab-003",
+        "template": "lab",
+        "ocrMs": 983,
+        "visionMs": 6201,
+        "totalLatencyMs": 7184,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1494,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001375,
+        "error": null
+      },
+      {
+        "id": "lab-004",
+        "template": "lab",
+        "ocrMs": 1045,
+        "visionMs": 5604,
+        "totalLatencyMs": 6649,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1349,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001309,
+        "error": null
+      },
+      {
+        "id": "lab-005",
+        "template": "lab",
+        "ocrMs": 2396,
+        "visionMs": 6149,
+        "totalLatencyMs": 8545,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1662,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001459,
+        "error": null
+      },
+      {
+        "id": "lab-006",
+        "template": "lab",
+        "ocrMs": 1092,
+        "visionMs": 6465,
+        "totalLatencyMs": 7557,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1736,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001496,
+        "error": null
+      },
+      {
+        "id": "lab-007",
+        "template": "lab",
+        "ocrMs": 2267,
+        "visionMs": 5907,
+        "totalLatencyMs": 8174,
+        "usage": {
+          "input_tokens": 6458,
+          "output_tokens": 1505,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001398,
+        "error": null
+      },
+      {
+        "id": "lab-008",
+        "template": "lab",
+        "ocrMs": 820,
+        "visionMs": 5755,
+        "totalLatencyMs": 6575,
+        "usage": {
+          "input_tokens": 6393,
+          "output_tokens": 1434,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001356,
+        "error": null
+      },
+      {
+        "id": "lab-009",
+        "template": "lab",
+        "ocrMs": 845,
+        "visionMs": 6658,
+        "totalLatencyMs": 7503,
+        "usage": {
+          "input_tokens": 6458,
+          "output_tokens": 1348,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.00132,
+        "error": null
+      },
+      {
+        "id": "lab-010",
+        "template": "lab",
+        "ocrMs": 1567,
+        "visionMs": 5410,
+        "totalLatencyMs": 6977,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1352,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001293,
+        "error": null
+      },
+      {
+        "id": "trend-001",
+        "template": "trend",
+        "ocrMs": 959,
+        "visionMs": 5511,
+        "totalLatencyMs": 6470,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1381,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001325,
+        "error": null
+      },
+      {
+        "id": "trend-002",
+        "template": "trend",
+        "ocrMs": 745,
+        "visionMs": 6009,
+        "totalLatencyMs": 6754,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1606,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.00142,
+        "error": null
+      },
+      {
+        "id": "trend-003",
+        "template": "trend",
+        "ocrMs": 1070,
+        "visionMs": 5528,
+        "totalLatencyMs": 6598,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1400,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001317,
+        "error": null
+      },
+      {
+        "id": "trend-004",
+        "template": "trend",
+        "ocrMs": 700,
+        "visionMs": 4487,
+        "totalLatencyMs": 5187,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1024,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001129,
+        "error": null
+      },
+      {
+        "id": "trend-005",
+        "template": "trend",
+        "ocrMs": 948,
+        "visionMs": 5764,
+        "totalLatencyMs": 6712,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1438,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001347,
+        "error": null
+      },
+      {
+        "id": "trend-006",
+        "template": "trend",
+        "ocrMs": 1859,
+        "visionMs": 4853,
+        "totalLatencyMs": 6712,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1085,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001177,
+        "error": null
+      },
+      {
+        "id": "trend-007",
+        "template": "trend",
+        "ocrMs": 1471,
+        "visionMs": 5613,
+        "totalLatencyMs": 7084,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1377,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001323,
+        "error": null
+      },
+      {
+        "id": "trend-008",
+        "template": "trend",
+        "ocrMs": 1247,
+        "visionMs": 5529,
+        "totalLatencyMs": 6776,
+        "usage": {
+          "input_tokens": 6458,
+          "output_tokens": 1196,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001244,
+        "error": null
+      },
+      {
+        "id": "trend-009",
+        "template": "trend",
+        "ocrMs": 853,
+        "visionMs": 4567,
+        "totalLatencyMs": 5420,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1025,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.00113,
+        "error": null
+      },
+      {
+        "id": "trend-010",
+        "template": "trend",
+        "ocrMs": 1771,
+        "visionMs": 5019,
+        "totalLatencyMs": 6790,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1210,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001233,
+        "error": null
+      },
+      {
+        "id": "guide-001",
+        "template": "guide",
+        "ocrMs": 2057,
+        "visionMs": 5802,
+        "totalLatencyMs": 7859,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1436,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001346,
+        "error": null
+      },
+      {
+        "id": "guide-002",
+        "template": "guide",
+        "ocrMs": 870,
+        "visionMs": 5818,
+        "totalLatencyMs": 6688,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1495,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001382,
+        "error": null
+      },
+      {
+        "id": "guide-003",
+        "template": "guide",
+        "ocrMs": 2149,
+        "visionMs": 6537,
+        "totalLatencyMs": 8686,
+        "usage": {
+          "input_tokens": 6458,
+          "output_tokens": 1746,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001519,
+        "error": null
+      },
+      {
+        "id": "guide-004",
+        "template": "guide",
+        "ocrMs": 1483,
+        "visionMs": 6740,
+        "totalLatencyMs": 8223,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1682,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001458,
+        "error": null
+      },
+      {
+        "id": "guide-005",
+        "template": "guide",
+        "ocrMs": 1507,
+        "visionMs": 5512,
+        "totalLatencyMs": 7019,
+        "usage": {
+          "input_tokens": 6346,
+          "output_tokens": 1311,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.00129,
+        "error": null
+      },
+      {
+        "id": "guide-006",
+        "template": "guide",
+        "ocrMs": 2387,
+        "visionMs": 6431,
+        "totalLatencyMs": 8818,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1738,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001497,
+        "error": null
+      },
+      {
+        "id": "guide-007",
+        "template": "guide",
+        "ocrMs": 1781,
+        "visionMs": 5614,
+        "totalLatencyMs": 7395,
+        "usage": {
+          "input_tokens": 6173,
+          "output_tokens": 1381,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001308,
+        "error": null
+      },
+      {
+        "id": "guide-008",
+        "template": "guide",
+        "ocrMs": 2040,
+        "visionMs": 5409,
+        "totalLatencyMs": 7449,
+        "usage": {
+          "input_tokens": 6282,
+          "output_tokens": 1322,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001289,
+        "error": null
+      },
+      {
+        "id": "guide-009",
+        "template": "guide",
+        "ocrMs": 1738,
+        "visionMs": 4945,
+        "totalLatencyMs": 6683,
+        "usage": {
+          "input_tokens": 6218,
+          "output_tokens": 1139,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.001191,
+        "error": null
+      },
+      {
+        "id": "guide-010",
+        "template": "guide",
+        "ocrMs": 2272,
+        "visionMs": 5769,
+        "totalLatencyMs": 8041,
+        "usage": {
+          "input_tokens": 6393,
+          "output_tokens": 1442,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        },
+        "costUsd": 0.00136,
+        "error": null
+      }
+    ]
+  }
+}
