@@ -7,20 +7,30 @@ import static org.mockito.Mockito.when;
 
 import com.checkupai.core.center.Center;
 import com.checkupai.core.center.CenterDirectory;
+import com.checkupai.core.center.CenterUnauthorizedException;
 import com.checkupai.core.center.CurrentCenter;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.json.ProblemDetailJacksonMixin;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.method.HandlerMethod;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 class CenterAuthConfigTest {
 
     private final CenterDirectory directory = mock(CenterDirectory.class);
-    private final CenterAuthConfig interceptor = new CenterAuthConfig(directory);
+    private final JsonMapper jsonMapper = JsonMapper.builder()
+            .addMixIn(ProblemDetail.class, ProblemDetailJacksonMixin.class)
+            .build();
+    private final CenterAuthConfig interceptor = new CenterAuthConfig(directory, jsonMapper);
 
     @AfterEach
     void tearDown() {
@@ -43,26 +53,53 @@ class CenterAuthConfigTest {
     }
 
     @Test
-    @DisplayName("키가 없거나 조회되지 않으면 401을 반환하고 CurrentCenter를 비워 둔다")
-    void rejectsMissingOrUnknownKey() throws Exception {
+    @DisplayName("키가 없거나 조회되지 않으면 401 application/problem+json ProblemDetail을 반환하고 키 값을 노출하지 않는다")
+    void rejectsMissingOrUnknownKeyWithProblemDetail() throws Exception {
         HandlerMethod api = apiHandler();
+        String secretInvalidKey = "ck_invalid_secret_key_value_999";
         when(directory.findByKey(null)).thenReturn(Optional.empty());
-        when(directory.findByKey("invalid-key")).thenReturn(Optional.empty());
+        when(directory.findByKey(secretInvalidKey)).thenReturn(Optional.empty());
 
+        MockHttpServletRequest missingRequest = new MockHttpServletRequest("POST", "/api/v1/prep/ask");
         MockHttpServletResponse missingResponse = new MockHttpServletResponse();
-        boolean allowedMissing = interceptor.preHandle(new MockHttpServletRequest(), missingResponse, api);
+        boolean allowedMissing = interceptor.preHandle(missingRequest, missingResponse, api);
         assertThat(allowedMissing).isFalse();
         assertThat(missingResponse.getStatus()).isEqualTo(401);
+        assertThat(missingResponse.getContentType()).startsWith(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
+        String missingBody = missingResponse.getContentAsString(StandardCharsets.UTF_8);
+        JsonNode missingJson = jsonMapper.readTree(missingBody);
+        assertThat(missingJson.get("status").asInt()).isEqualTo(401);
+        assertThat(missingJson.get("title").asString()).isEqualTo(CenterUnauthorizedException.TITLE);
+        assertThat(missingJson.get("detail").asString()).isNotBlank();
+        assertThat(missingJson.get("instance").asString()).isEqualTo("/api/v1/prep/ask");
         assertThat(CurrentCenter.get()).isEmpty();
 
-        MockHttpServletRequest wrongRequest = new MockHttpServletRequest();
-        wrongRequest.addHeader(CenterAuthConfig.HEADER_NAME, "invalid-key");
+        MockHttpServletRequest wrongRequest = new MockHttpServletRequest("POST", "/api/v1/prep/ask");
+        wrongRequest.addHeader(CenterAuthConfig.HEADER_NAME, secretInvalidKey);
         MockHttpServletResponse wrongResponse = new MockHttpServletResponse();
         boolean allowedWrong = interceptor.preHandle(wrongRequest, wrongResponse, api);
         assertThat(allowedWrong).isFalse();
         assertThat(wrongResponse.getStatus()).isEqualTo(401);
-        assertThat(wrongResponse.getErrorMessage()).isEqualTo(missingResponse.getErrorMessage());
+        assertThat(wrongResponse.getContentType()).startsWith(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
+        String wrongBody = wrongResponse.getContentAsString(StandardCharsets.UTF_8);
+        assertThat(wrongBody).isEqualTo(missingBody);
+        assertThat(wrongBody).doesNotContain(secretInvalidKey);
+        assertThat(wrongBody).doesNotContain("ck_invalid");
         assertThat(CurrentCenter.get()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("컨트롤러 방어 예외(CenterUnauthorizedException)도 인터셉터와 같은 401 ProblemDetail을 반환한다")
+    void adviceProducesSameUnauthorizedProblemDetail() {
+        var advice = new CenterAuthConfig.CenterUnauthorizedAdvice();
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/v1/results/check");
+
+        ProblemDetail problem = advice.handleUnauthorized(new CenterUnauthorizedException(), request);
+
+        assertThat(problem.getStatus()).isEqualTo(401);
+        assertThat(problem.getTitle()).isEqualTo(CenterUnauthorizedException.TITLE);
+        assertThat(problem.getDetail()).isEqualTo(CenterUnauthorizedException.DETAIL);
+        assertThat(problem.getInstance().toString()).isEqualTo("/api/v1/results/check");
     }
 
     @Test

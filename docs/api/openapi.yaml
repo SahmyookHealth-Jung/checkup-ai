@@ -268,6 +268,10 @@ components:
             $ref: '#/components/schemas/ValidationProblemDetail'
     Unauthorized:
       description: 인증 실패. X-Center-Key 헤더가 없거나, 유효하지 않거나, 폐기된 키다.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
     TooManyRequests:
       description: 센터의 하루 LLM 예산 한도를 초과함
       content:
@@ -748,7 +752,7 @@ components:
           type:
             - string
             - 'null'
-          description: PDF 결과지 원문 판정 표기 (API 경로에서는 null)
+          description: PDF 결과지 원문 판정 표기 (이 경로에서는 항상 null)
         unitNote:
           type:
             - string
@@ -1425,6 +1429,7 @@ components:
       additionalProperties: false
       required:
         - centerId
+        - examineeRef
         - outcome
         - answer
         - message
@@ -1436,6 +1441,11 @@ components:
         centerId:
           type: string
           description: 인증된 센터 ID
+        examineeRef:
+          type:
+            - string
+            - 'null'
+          description: 요청의 수검자 가명 키 (생략 시 null)
         outcome:
           type: string
           enum:

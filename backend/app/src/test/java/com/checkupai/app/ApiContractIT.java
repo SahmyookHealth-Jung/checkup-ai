@@ -3,6 +3,7 @@ package com.checkupai.app;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.checkupai.core.center.CenterApiKey;
@@ -308,8 +309,11 @@ class ApiContractIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(RESULT_SAMPLE_S1))
                 .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("센터 키가 없거나 올바르지 않습니다"))
                 .andReturn();
-        assertResponseMatchesContract(path, 401, null, unauth);
+        assertResponseMatchesContract(path, 401, "application/problem+json", unauth);
 
         MvcResult badReq = mockMvc.perform(post(path)
                         .header(CenterAuthConfig.HEADER_NAME, key)
@@ -341,8 +345,11 @@ class ApiContractIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(RESULT_SAMPLE_S1))
                 .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("센터 키가 없거나 올바르지 않습니다"))
                 .andReturn();
-        assertResponseMatchesContract(path, 401, null, unauth);
+        assertResponseMatchesContract(path, 401, "application/problem+json", unauth);
 
         MvcResult badReq = mockMvc.perform(post(path)
                         .header(CenterAuthConfig.HEADER_NAME, key)
@@ -374,8 +381,11 @@ class ApiContractIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(RESULT_SAMPLE_S1))
                 .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("센터 키가 없거나 올바르지 않습니다"))
                 .andReturn();
-        assertResponseMatchesContract(path, 401, null, unauth);
+        assertResponseMatchesContract(path, 401, "application/problem+json", unauth);
 
         MvcResult badReq = mockMvc.perform(post(path)
                         .header(CenterAuthConfig.HEADER_NAME, key)
@@ -407,8 +417,11 @@ class ApiContractIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(PREP_SCHEDULE_SAMPLE))
                 .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("센터 키가 없거나 올바르지 않습니다"))
                 .andReturn();
-        assertResponseMatchesContract(path, 401, null, unauth);
+        assertResponseMatchesContract(path, 401, "application/problem+json", unauth);
 
         MvcResult badReq = mockMvc.perform(post(path)
                         .header(CenterAuthConfig.HEADER_NAME, key)
@@ -433,6 +446,7 @@ class ApiContractIT {
                         .content(PREP_ASK_SAMPLE))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.examineeRef").value("P-001"))
                 .andReturn();
         assertResponseMatchesContract(path, 200, "application/json", ok);
 
@@ -440,8 +454,11 @@ class ApiContractIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(PREP_ASK_SAMPLE))
                 .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("센터 키가 없거나 올바르지 않습니다"))
                 .andReturn();
-        assertResponseMatchesContract(path, 401, null, unauth);
+        assertResponseMatchesContract(path, 401, "application/problem+json", unauth);
 
         MvcResult badReq = mockMvc.perform(post(path)
                         .header(CenterAuthConfig.HEADER_NAME, key)
@@ -449,8 +466,20 @@ class ApiContractIT {
                         .content("{\"examineeRef\":\"P-001\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.errors[0].field").value("question"))
                 .andReturn();
         assertResponseMatchesContract(path, 400, "application/problem+json", badReq);
+
+        // JSON 역직렬화 타입 오류도 필드 경로(examCodes[0])를 담아 400 ProblemDetail로 반환한다
+        MvcResult badJsonType = mockMvc.perform(post(path)
+                        .header(CenterAuthConfig.HEADER_NAME, key)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"examineeRef\":\"P-001\",\"examCodes\":[{}],\"question\":\"물 마셔도 되나요?\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.errors[0].field").value("examCodes[0]"))
+                .andReturn();
+        assertResponseMatchesContract(path, 400, "application/problem+json", badJsonType);
     }
 
     @Test

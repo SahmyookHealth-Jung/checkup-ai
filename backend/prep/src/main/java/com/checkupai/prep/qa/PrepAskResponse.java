@@ -5,6 +5,7 @@ import java.util.List;
 /** {@code POST /api/v1/prep/ask} 응답 (ADR 0016 결정 20~22). */
 public record PrepAskResponse(
         String centerId,
+        String examineeRef,
         Outcome outcome,
         List<Sentence> answer,
         String message,
