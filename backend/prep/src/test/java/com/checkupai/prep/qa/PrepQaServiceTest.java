@@ -40,6 +40,8 @@ class PrepQaServiceTest {
         PrepAskResponse response = service.ask(CENTER,
                 new PrepAskRequest("P-01", List.of("COLONOSCOPY_SEDATION"), "아스피린 며칠 전부터 끊어야 하나요?"));
 
+        assertThat(response.centerId()).isEqualTo("demo-a");
+        assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.HANDOFF_NURSE);
         assertThat(response.message()).contains("02-0000-0199");
         assertThat(response.nursePhone()).isEqualTo("02-0000-0199");
@@ -57,6 +59,8 @@ class PrepQaServiceTest {
         PrepAskResponse response = service.ask(CENTER,
                 new PrepAskRequest("P-01", List.of("GENERAL"), "매일 챙겨 먹는 것이 있는데 검진 날 쉬어야 할까요?"));
 
+        assertThat(response.centerId()).isEqualTo("demo-a");
+        assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.HANDOFF_NURSE);
         assertThat(response.metrics().intentSource()).isEqualTo("LLM");
         assertThat(model.calls).isEqualTo(1); // 분류기만 호출, 답변 생성 LLM 미호출
@@ -73,6 +77,8 @@ class PrepQaServiceTest {
         PrepAskResponse response = service.ask(CENTER,
                 new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?"));
 
+        assertThat(response.centerId()).isEqualTo("demo-a");
+        assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.HANDOFF_NURSE);
     }
 
@@ -87,6 +93,7 @@ class PrepQaServiceTest {
         PrepAskResponse response = service.ask(CENTER,
                 new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?"));
 
+        assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.ANSWERED);
         assertThat(response.answer()).singleElement().satisfies(s -> {
             assertThat(s.text()).contains("커피");
@@ -110,8 +117,26 @@ class PrepQaServiceTest {
         PrepAskResponse response = service.ask(CENTER,
                 new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?"));
 
+        assertThat(response.centerId()).isEqualTo("demo-a");
+        assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.HANDOFF_NURSE);
         assertThat(response.metrics().intentSource()).isEqualTo("ANSWER_GUARD");
+    }
+
+    @Test
+    @DisplayName("진단 거절과 범위 밖 응답도 요청의 examineeRef(생략 시 null)를 그대로 돌려준다")
+    void echoesExamineeRefOnDiagnosisRefusalAndOutOfScope() {
+        var diagModel = new QueueChatModel("{\"intent\":\"DIAGNOSIS\",\"reason\":\"진단 문의\"}");
+        PrepAskResponse diag = qaService(diagModel).ask(CENTER,
+                new PrepAskRequest("P-99", List.of("GENERAL"), "가슴이 아픈데 심근경색인가요?"));
+        assertThat(diag.outcome()).isEqualTo(Outcome.REFUSED_DIAGNOSIS);
+        assertThat(diag.examineeRef()).isEqualTo("P-99");
+
+        var oosModel = new QueueChatModel("{\"intent\":\"PREP_GUIDE\",\"reason\":\"기타 문의\"}");
+        PrepAskResponse oos = qaService(oosModel).ask(CENTER,
+                new PrepAskRequest(null, List.of("GENERAL"), "주차장 무료 시간은 몇 시간인가요?"));
+        assertThat(oos.outcome()).isEqualTo(Outcome.OUT_OF_SCOPE);
+        assertThat(oos.examineeRef()).isNull();
     }
 
     private PrepQaService qaService(ChatModel model) {

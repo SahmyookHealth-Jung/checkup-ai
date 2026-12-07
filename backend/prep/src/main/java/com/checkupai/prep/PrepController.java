@@ -1,7 +1,9 @@
 package com.checkupai.prep;
 
 import com.checkupai.core.center.Center;
+import com.checkupai.core.center.CenterUnauthorizedException;
 import com.checkupai.core.center.CurrentCenter;
+import com.checkupai.core.json.JsonFieldErrors;
 import com.checkupai.prep.qa.PrepAskRequest;
 import com.checkupai.prep.qa.PrepAskResponse;
 import com.checkupai.prep.qa.PrepQaService;
@@ -19,7 +21,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 /**
  * 검진 전 준비 코치 API (ADR 0016 결정 22).
@@ -44,14 +45,14 @@ public class PrepController {
     @PostMapping("/schedule")
     public PrepScheduleResponse schedule(@RequestBody PrepScheduleRequest request) {
         Center center = CurrentCenter.get()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+                .orElseThrow(CenterUnauthorizedException::new);
         return scheduleService.build(center, request);
     }
 
     @PostMapping("/ask")
     public PrepAskResponse ask(@RequestBody PrepAskRequest request) {
         Center center = CurrentCenter.get()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+                .orElseThrow(CenterUnauthorizedException::new);
         return qaService.ask(center, request);
     }
 
@@ -65,7 +66,8 @@ public class PrepController {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadable(HttpMessageNotReadableException e) {
-        FieldError error = new FieldError("request", "JSON 형식이 올바르지 않거나 비어 있습니다");
+        JsonFieldErrors.ErrorInfo info = JsonFieldErrors.describe(e.getCause());
+        FieldError error = new FieldError(info.field(), info.reason());
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST, error.field() + ": " + error.reason());
         problem.setTitle("요청 형식이 올바르지 않습니다");
