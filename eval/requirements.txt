@@ -1,3 +1,5 @@
 reportlab==5.1.0
 PyYAML==6.0.3
 anthropic==2.7.0
+PyMuPDF==1.28.2
+Pillow==13.0.0

@@ -43,6 +43,8 @@ frontend/dist/
 data/guidelines/raw/
 # 합성 결과지 PDF: macOS 폰트가 임베드되므로 커밋하지 않고 같은 시드로 다시 만든다 (eval/README.md)
 data/synthetic/**/*.pdf
+# 합성 스캔 이미지 PNG: PDF에서 시드 고정으로 다시 만든다 (eval/synth/scan.py)
+data/synthetic/**/*.png
 
 # --- Logs ---
 *.log
