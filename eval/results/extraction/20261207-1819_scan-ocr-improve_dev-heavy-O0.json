@@ -1,0 +1,686 @@
+{
+  "schema": "checkup-ai/eval-run@1",
+  "runId": "20261207-1819_scan-ocr-improve_dev-heavy-O0",
+  "kind": "scan-ocr-improve",
+  "label": "dev-heavy-O0",
+  "createdAt": "2026-12-07T18:19:23",
+  "git": {
+    "commit": "211993d",
+    "dirty": false
+  },
+  "dataset": {
+    "name": "heldout-scan-heavy",
+    "level": "heavy",
+    "split": "dev",
+    "documents": 15
+  },
+  "config": {
+    "variant": "O0",
+    "split": "dev",
+    "extraCode": false,
+    "visionSource": "/Users/jungseungwoo/dev/checkup-ai-015/eval/.cache/vision/heavy-r1/vision_run.json",
+    "modelCalls": 0
+  },
+  "summary": {
+    "level": "heavy",
+    "variant": "O0",
+    "split": "dev",
+    "extraCode": false,
+    "metric": "v2",
+    "documents": 15,
+    "modelCalls": 0,
+    "costUsd": 0.0,
+    "pii": {
+      "totalPii": 15,
+      "preMaskOcrFound": 4,
+      "preMaskOcrFoundRate": 0.2667,
+      "maskedResidual": 2,
+      "maskedResidualRate": 0.1333,
+      "maskedResidualO2": 2,
+      "maskedResidualO2Rate": 0.1333,
+      "rejectedReports": [
+        "trend-002",
+        "trend-004",
+        "guide-001"
+      ],
+      "rejectedCount": 3,
+      "note": "masked-ocr.txt 기반 포함 비교는 OCR이 못 읽은 것과 가린 것을 구분하지 못하는 근사치다",
+      "byType": {
+        "NAME": {
+          "total": 5,
+          "preMaskOcrFound": 1,
+          "maskedResidual": 1,
+          "maskedResidualO2": 1
+        },
+        "RECORD_NUMBER": {
+          "total": 10,
+          "preMaskOcrFound": 3,
+          "maskedResidual": 1,
+          "maskedResidualO2": 1
+        }
+      },
+      "residualReports": [
+        {
+          "id": "trend-001",
+          "types": [
+            "RECORD_NUMBER"
+          ],
+          "count": 1
+        },
+        {
+          "id": "guide-004",
+          "types": [
+            "NAME"
+          ],
+          "count": 1
+        }
+      ],
+      "residualO2Reports": [
+        {
+          "id": "trend-001",
+          "types": [
+            "RECORD_NUMBER"
+          ],
+          "count": 1
+        },
+        {
+          "id": "guide-005",
+          "types": [
+            "NAME"
+          ],
+          "count": 1
+        }
+      ],
+      "redactorUnmatchedReports": [
+        {
+          "id": "lab-002",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "lab-004",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-001",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-002",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "trend-003",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-004",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "trend-005",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "guide-001",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-002",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 10
+        },
+        {
+          "id": "guide-004",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 12
+        },
+        {
+          "id": "guide-005",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 24
+        }
+      ]
+    },
+    "rejectedReports": 3,
+    "valueLoss": {
+      "readableBefore": 100,
+      "lostAfter": 3,
+      "rate": 0.03,
+      "affectedReports": [
+        {
+          "id": "lab-004",
+          "readableBefore": 3,
+          "lostAfter": 3,
+          "lostCodes": [
+            "HEARING_RIGHT",
+            "GAMMA_GTP",
+            "CHEST_XRAY"
+          ]
+        }
+      ]
+    },
+    "condition2_replay": {
+      "itemF1": {
+        "tp": 94,
+        "fp": 1,
+        "fn": 234,
+        "precision": 0.9895,
+        "recall": 0.2866,
+        "f1": 0.4444
+      },
+      "byTemplate": {
+        "guide": {
+          "tp": 57,
+          "fp": 1,
+          "fn": 58,
+          "precision": 0.9828,
+          "recall": 0.4957,
+          "f1": 0.659
+        },
+        "lab": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 83,
+          "precision": 1.0,
+          "recall": 0.2385,
+          "f1": 0.3852
+        },
+        "trend": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 93,
+          "precision": 1.0,
+          "recall": 0.1058,
+          "f1": 0.1913
+        }
+      },
+      "fieldAccuracy": {
+        "unit": {
+          "accuracy": 0.5106,
+          "total": 94,
+          "correct": 48,
+          "invented": 0,
+          "dropped": 46,
+          "wrong": 0
+        },
+        "referenceRaw": {
+          "accuracy": 0.883,
+          "total": 94,
+          "correct": 83,
+          "invented": 2,
+          "dropped": 9,
+          "wrong": 0
+        },
+        "centerJudgment": {
+          "accuracy": 0.766,
+          "total": 94,
+          "correct": 72,
+          "invented": 0,
+          "dropped": 22,
+          "wrong": 0
+        }
+      },
+      "judgmentAccuracy": 0.766,
+      "needsReview": {
+        "extractedTotal": 326,
+        "ocrCheckFlagged": 226,
+        "rate": 0.6933,
+        "ungroundedValue": 226,
+        "outOfRangeNeedsReview": 0,
+        "otherNameValueApart": 5,
+        "otherValidatorDropped": 0,
+        "issueCounts": {
+          "OTHER_NAME_VALUE_APART": 5,
+          "RAW_NAME_NOT_IN_SOURCE": 63,
+          "UNGROUNDED_FIELD": 77,
+          "UNGROUNDED_VALUE": 226
+        }
+      }
+    },
+    "avgOcrMs": 1656
+  },
+  "details": {
+    "condition2": [
+      {
+        "id": "lab-001",
+        "template": "lab",
+        "tp": 5,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.2381,
+        "f1": 0.3846,
+        "error": null
+      },
+      {
+        "id": "lab-002",
+        "template": "lab",
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.0455,
+        "f1": 0.087,
+        "error": null
+      },
+      {
+        "id": "lab-003",
+        "template": "lab",
+        "tp": 3,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.1364,
+        "f1": 0.24,
+        "error": null
+      },
+      {
+        "id": "lab-004",
+        "template": "lab",
+        "tp": 3,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.15,
+        "f1": 0.2609,
+        "error": null
+      },
+      {
+        "id": "lab-005",
+        "template": "lab",
+        "tp": 14,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.5833,
+        "f1": 0.7368,
+        "error": null
+      },
+      {
+        "id": "trend-001",
+        "template": "trend",
+        "tp": 1,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.0952,
+        "error": null
+      },
+      {
+        "id": "trend-002",
+        "template": "trend",
+        "tp": 5,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.2083,
+        "f1": 0.3448,
+        "error": null
+      },
+      {
+        "id": "trend-003",
+        "template": "trend",
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "trend-004",
+        "template": "trend",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "trend-005",
+        "template": "trend",
+        "tp": 5,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.2273,
+        "f1": 0.3704,
+        "error": null
+      },
+      {
+        "id": "guide-001",
+        "template": "guide",
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8182,
+        "f1": 0.9,
+        "error": null
+      },
+      {
+        "id": "guide-002",
+        "template": "guide",
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "error": null
+      },
+      {
+        "id": "guide-003",
+        "template": "guide",
+        "tp": 14,
+        "fp": 1,
+        "fn": 12,
+        "precision": 0.9333,
+        "recall": 0.5385,
+        "f1": 0.6829,
+        "error": null
+      },
+      {
+        "id": "guide-004",
+        "template": "guide",
+        "tp": 12,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.48,
+        "f1": 0.6486,
+        "error": null
+      },
+      {
+        "id": "guide-005",
+        "template": "guide",
+        "tp": 13,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.65,
+        "f1": 0.7879,
+        "error": null
+      }
+    ],
+    "piiDocuments": [
+      {
+        "id": "lab-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 2760,
+        "maskedOcrMs": 2041,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1113,
+        "maskedOcrMs": 898,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1445,
+        "maskedOcrMs": 2171,
+        "redactionCounts": {
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1198,
+        "maskedOcrMs": 1091,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "lab-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 3196,
+        "maskedOcrMs": 2429,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 1,
+        "maskedResidualO2": 1,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1040,
+        "maskedOcrMs": 2186,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 966,
+        "maskedOcrMs": 1396,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1153,
+        "maskedOcrMs": 859,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 735,
+        "maskedOcrMs": 946,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 1345,
+        "maskedOcrMs": 1208,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 2592,
+        "maskedOcrMs": 2413,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 10,
+        "ocrMs": 963,
+        "maskedOcrMs": 2873,
+        "redactionCounts": {
+          "ADDRESS": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 3,
+        "ocrMs": 2483,
+        "maskedOcrMs": 2922,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 1,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 12,
+        "ocrMs": 1913,
+        "maskedOcrMs": 2516,
+        "redactionCounts": {
+          "ADDRESS": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 1,
+        "rejected": false,
+        "maskedBoxes": 24,
+        "ocrMs": 1940,
+        "maskedOcrMs": 2101,
+        "redactionCounts": {
+          "ADDRESS": 2
+        },
+        "suspectUnmasked": true
+      }
+    ]
+  }
+}
