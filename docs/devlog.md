@@ -1383,3 +1383,10 @@
 - **검사 라이브러리 확인:** 1순위 `com.atlassian.oai:openapi-request-validator-mockmvc:3.0.0`(`swagger-request-validator-mockmvc` 이전 아티팩트)은 `networknt 2.0.1`(Jackson 2)을 요구해 `spring-ai-client-chat:2.0.1`이 올려 둔 `com.networknt:json-schema-validator:3.0.1`(Jackson 3)과 충돌(`NoSuchMethodError`)했다. 2순위 `com.networknt:json-schema-validator:3.0.1`을 `:app` `testImplementation`으로 채택해 Jackson 3(`YAMLMapper` + Draft 2020-12)과 충돌 없이 연동했다.
 - **산출물:** `docs/api/openapi.yaml`(5개 `/api/v1/**` 경로, `additionalProperties: false`, nullable 타입 배열, 기존 합성 예시 재사용, `care-cards`는 LLM 미호출이므로 429 제외, 키 패턴 `grep` 0건), `ApiContractIT`(5개 경로 × 200·401·400 + `ask` 예산 초과 429 + 미선언 필드 음성 확인), `README.md`·`docs/SAAS_BRIEF.md`(5단계 완료) 연결.
 - **검증:** `./gradlew build` 통과, `./gradlew :app:integrationTest` 26건 통과(`ApiContractIT` 7건 포함), `CareCardResponse.Metrics.totalExams` 임시 개명 시 계약 테스트 실패 확인 후 원복.
+
+## 2026-12-07: 센터 API 오류 형식(401 ProblemDetail·필드 경로)과 준비 질문 응답 정리 (지시서 016, Gemini 구현)
+
+- 010 검토에서 나온 정리 4건을 `task/016` 브랜치(PR)로 반영했다. 인증 판단·키 해시·허용 목록·기존 응답 필드 이름은 바꾸지 않았다.
+- **401 `ProblemDetail` 통일:** `CenterAuthConfig`가 `JsonMapper`로 `application/problem+json` `ProblemDetail`(`status=401`, `title="센터 키가 없거나 올바르지 않습니다"`, 키 값 미포함)을 직접 직렬화하게 바꿨다. Spring Boot 4.1 기본 설정에서 `ResponseStatusException`은 `ProblemDetail`로 나가지 않으므로 `core.center.CenterUnauthorizedException`과 `CenterAuthConfig.CenterUnauthorizedAdvice`로 5개 컨트롤러 방어 경로도 동일 형식으로 통일했다.
+- **`PrepAskResponse.examineeRef` 및 400 필드 경로:** `PrepAskResponse`의 `centerId` 다음에 `examineeRef`를 추가했고(`center.html` 변경 불필요 확인), `core.json.JsonFieldErrors` 공용 도우미를 만들어 `ResultController`·`PrepController`·`CenterWebController`의 JSON 역직렬화 400 응답에 필드 경로(`examCodes[0]`, `examDateTime` 등)가 들어가게 했다.
+- **계약·검증:** `docs/api/openapi.yaml`과 `ApiContractIT`(5개 경로 401 스키마 검증 + `ask` 400 필드 경로 확인), 단위 테스트(`JsonFieldErrorsTest`, `CenterAuthConfigTest`, `PrepQaServiceTest`)를 갱신했고, `./gradlew build`, 9개 통합 테스트 클래스 26건, Python `saas` 10건, 실서버 `curl` 401 응답까지 전부 확인했다.
