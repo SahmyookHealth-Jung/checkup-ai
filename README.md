@@ -62,3 +62,7 @@ Java 21 · Spring Boot 4 · Spring AI 2 · PostgreSQL + pgvector · Claude Haiku
 - [설계 결정 기록(ADR)](docs/adr/) · [개발 일지](docs/devlog.md) · [평가 기록 화면](https://checkup-ai-pp8r.onrender.com/quality.html)
 - [센터 API 계약 (OpenAPI 3.1)](docs/api/openapi.yaml)
 - 함께 만든 기능: 관리자용 통계 질문(자연어 → 검사한 SQL, [ADR 0013](docs/adr/0013-Text-to-SQL-통계-어시스턴트-설계.md)), 센터별 수검자 검진 안내([ADR 0016](docs/adr/0016-수검자-검진-SaaS-전환.md))
+
+## 라이선스
+
+코드는 [MIT 라이선스](LICENSE)를 따릅니다. `data/guidelines/`의 근거 문서는 각 출처의 이용 조건을 따르며, 출처와 조건은 [sources.yaml](data/guidelines/sources.yaml)에 있습니다.
