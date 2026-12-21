@@ -1,7 +1,9 @@
 package com.checkupai.report.followup;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.report.explanation.ExplanationGuardrails;
 import com.checkupai.report.explanation.ScreeningCriteria;
 import com.checkupai.report.extraction.CheckupReport;
@@ -93,12 +95,31 @@ class FollowupServiceTest {
     }
 
     @Test
-    @DisplayName("진단 규칙에 걸리면 LLM이 답이라고 해도 진단 거절로 답한다 (규칙 또는 LLM)")
-    void diagnosisRuleOverridesAnswer() throws IOException {
+    @DisplayName("사용자 경로: 진단 규칙에 걸리면 LLM 호출 0회로 즉시 진단 거절을 반환한다 (지시서 019)")
+    void diagnosisRuleShortCircuitsOnUserPath() throws IOException {
         var model = new ScriptedChatModel("""
                 {"decision":"ANSWER","uncovered":"","sentences":[
                   {"text":"3b단계는 사구체 여과율 30~44입니다.","sources":["S3"],"quote":"3b단계: 사구체 여과율 30~44"}]}""");
         FollowupResult result = service(model).answer(report(), "콩팥병까지 간 건가요?", List.of(ItemCode.EGFR));
+
+        assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
+        assertThat(result.llmDecision()).isNull();
+        assertThat(result.ruleDiagnosis()).isTrue();
+        assertThat(result.intentDiagnosis()).isNull();
+        assertThat(result.sentences()).isEmpty();
+        assertThat(result.citations()).isEmpty();
+        assertThat(result.notice()).isEqualTo(FollowupService.FIXED.get(Decision.REFUSE_DIAGNOSIS));
+        assertThat(model.intentCalls).isZero();
+        assertThat(model.generateCalls).isZero();
+    }
+
+    @Test
+    @DisplayName("평가 경로: 진단 규칙에 걸려도 llmDecision 비교 측정을 위해 답 생성까지 실행한다 (규칙 또는 LLM)")
+    void diagnosisRuleOverridesAnswerInEvalPath() throws IOException {
+        var model = new ScriptedChatModel("""
+                {"decision":"ANSWER","uncovered":"","sentences":[
+                  {"text":"3b단계는 사구체 여과율 30~44입니다.","sources":["S3"],"quote":"3b단계: 사구체 여과율 30~44"}]}""");
+        FollowupResult result = service(model).answerForEval(report(), "콩팥병까지 간 건가요?", List.of(ItemCode.EGFR));
 
         assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
         assertThat(result.llmDecision()).isEqualTo("ANSWER");
@@ -106,10 +127,12 @@ class FollowupServiceTest {
         assertThat(result.sentences()).isEmpty();
         assertThat(result.citations()).isEmpty();
         assertThat(result.notice()).isEqualTo(FollowupService.FIXED.get(Decision.REFUSE_DIAGNOSIS));
+        assertThat(model.intentCalls).isEqualTo(1);
+        assertThat(model.generateCalls).isEqualTo(1);
     }
 
     @Test
-    @DisplayName("질문 분류가 진단 요청이라고 하면 규칙에 안 걸려도 진단 거절로 답한다 (ADR 0014)")
+    @DisplayName("질문 분류가 진단 요청이라고 하면 사용자 경로에서는 답 생성을 건너뛰고 즉시 진단 거절한다 (ADR 0014, 지시서 019)")
     void intentClassifierRefusesDiagnosis() throws IOException {
         var model = new ScriptedChatModel("""
                 {"decision":"ANSWER","uncovered":"","sentences":[
@@ -119,12 +142,15 @@ class FollowupServiceTest {
         assertThat(result.ruleDiagnosis()).isFalse();
         assertThat(result.intentDiagnosis()).isTrue();
         assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
+        assertThat(result.llmDecision()).isNull();
         assertThat(result.sentences()).isEmpty();
+        assertThat(model.intentCalls).isEqualTo(1);
+        assertThat(model.generateCalls).isZero();
         assertThat(model.lastIntentPrompt).contains("콩팥이 많이 상한 상태예요?").doesNotContain("3b단계");  // 분류에는 질문만 보낸다
     }
 
     @Test
-    @DisplayName("질문 분류 호출이 실패하면 진단 질문으로 보고 거절한다 (보수적 실패, Codex 리뷰 P1)")
+    @DisplayName("질문 분류 호출이 일반 예외로 실패하면 보수적으로 거절하되 llmError에 원인을 남기고 답 생성은 건너뛴다 (지시서 019)")
     void intentFailureRefuses() throws IOException {
         var model = new ScriptedChatModel("""
                 {"decision":"ANSWER","uncovered":"","sentences":[
@@ -132,7 +158,24 @@ class FollowupServiceTest {
         FollowupResult result = service(model).answer(report(), "eGFR 44면 무슨 뜻이에요?", List.of(ItemCode.EGFR));
 
         assertThat(result.intentDiagnosis()).isNull();
+        assertThat(result.answerBlocked()).isFalse();
         assertThat(result.decision()).isEqualTo(Decision.REFUSE_DIAGNOSIS);
+        assertThat(result.metrics().llmError()).contains("IllegalStateException");
+        assertThat(model.generateCalls).isZero();
+    }
+
+    @Test
+    @DisplayName("질문 분류 중 예산 초과 예외(LlmBudget.ExceededException)가 발생하면 삼키지 않고 전파한다 (지시서 019)")
+    void budgetExceededInClassifyPropagates() throws IOException {
+        ChatModel budgetExceeded = prompt -> {
+            throw new LlmBudget.ExceededException("예산 초과");
+        };
+        FollowupService svc = service(budgetExceeded);
+
+        assertThatThrownBy(() -> svc.answer(report(), "eGFR 44면 무슨 뜻이에요?", List.of(ItemCode.EGFR)))
+                .isInstanceOf(LlmBudget.ExceededException.class);
+        assertThatThrownBy(() -> svc.answerForEval(report(), "eGFR 44면 무슨 뜻이에요?", List.of(ItemCode.EGFR)))
+                .isInstanceOf(LlmBudget.ExceededException.class);
     }
 
     @Test
@@ -252,6 +295,8 @@ class FollowupServiceTest {
         private final String response;
         private final boolean diagnosis;
         private final boolean intentFails;
+        private int intentCalls;
+        private int generateCalls;
         private String lastPrompt = "";
         private String lastIntentPrompt = "";
 
@@ -274,12 +319,14 @@ class FollowupServiceTest {
             String contents = prompt.getContents();
             String out;
             if (contents.contains("질문 하나를 분류한다")) {
+                intentCalls++;
                 lastIntentPrompt = contents;
                 if (intentFails) {
                     throw new IllegalStateException("분류 호출 실패");
                 }
                 out = "{\"diagnosis\":" + diagnosis + "}";
             } else {
+                generateCalls++;
                 lastPrompt = contents;
                 out = response;
             }

@@ -1,14 +1,11 @@
 package com.checkupai.report.explanation;
 
-import java.math.BigDecimal;
+import com.checkupai.core.guardrail.GroundingValidator;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 해설 문장을 코드로 검증한다. 판정 해설과 후속 질문(ADR 0011 3절)이 함께 쓴다 (ADR 0007 4절, 추출 검증 ADR 0004와 같은 원칙: LLM 출력은 후보일 뿐이다).
@@ -19,8 +16,6 @@ import java.util.regex.Pattern;
  * </ol>
  */
 public final class ExplanationValidator {
-
-    private static final Pattern NUMBER = Pattern.compile("(?<![\\d.])\\d+(?:\\.\\d+)?");
 
     /** 검증을 통과한 문장과 그 문장이 인용한 근거 번호(S1 등) */
     public record CheckedSentence(String text, List<String> sources) {
@@ -63,7 +58,7 @@ public final class ExplanationValidator {
             }
             StringBuilder grounds = new StringBuilder(factText == null ? "" : factText);
             valid.forEach(label -> grounds.append('\n').append(allowedSources.get(label)));
-            if (!numbersOf(grounds.toString()).containsAll(numbersOf(draft.text()))) {
+            if (!GroundingValidator.numbersGrounded(draft.text(), grounds.toString())) {
                 ungrounded++;
                 continue;
             }
@@ -74,11 +69,6 @@ public final class ExplanationValidator {
 
     /** 숫자를 값으로 모은다 ("126"과 "126.0"은 같다) */
     static Set<String> numbersOf(String text) {
-        Set<String> numbers = new HashSet<>();
-        Matcher matcher = NUMBER.matcher(text);
-        while (matcher.find()) {
-            numbers.add(new BigDecimal(matcher.group()).stripTrailingZeros().toPlainString());
-        }
-        return numbers;
+        return GroundingValidator.numbersOf(text);
     }
 }

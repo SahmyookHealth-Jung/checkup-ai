@@ -1,6 +1,7 @@
 package com.checkupai.prep.qa;
 
 import com.checkupai.core.center.Center;
+import com.checkupai.core.guardrail.GroundingValidator;
 import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.core.llm.LlmCallContext;
 import com.checkupai.prep.qa.PrepAskResponse.Citation;
@@ -16,8 +17,11 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -43,6 +47,8 @@ import org.springframework.stereotype.Service;
 public class PrepQaService {
 
     static final String FEATURE_ANSWER = "prep.qa.answer";
+    static final String PROMPT_VERSION = "prep-qa-v2";
+    static final int MIN_QUOTE_CHARS = GroundingValidator.DEFAULT_MIN_QUOTE_CHARS;
     private static final int MAX_QUESTION_CHARS = 300;
     private static final int TOP_K_GUIDES = 3;
     private static final Pattern EXAMINEE_REF = Pattern.compile("^[A-Za-z0-9_-]{1,64}$");
@@ -53,7 +59,7 @@ public class PrepQaService {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record DraftSentence(String text, List<String> sources) {
+    record DraftSentence(String text, List<String> sources, String quote) {
     }
 
     private final ChatClient chatClient;
@@ -70,7 +76,7 @@ public class PrepQaService {
         this.guideSearch = guideSearch;
         this.intentClassifier = intentClassifier;
         this.llmBudget = llmBudget;
-        this.answerPrompt = loadPrompt("prompts/prep-qa-v1.st");
+        this.answerPrompt = loadPrompt("prompts/" + PROMPT_VERSION + ".st");
     }
 
     public PrepAskResponse ask(Center center, PrepAskRequest request) {
@@ -104,10 +110,14 @@ public class PrepQaService {
             return outOfScope(center, examineeRef, "LLM", "PREP_GUIDE", 0, started);
         }
 
-        // 4. 근거 문단으로만 답변 생성 + 인용·가드레일 검증
+        // 4. 근거 문단으로만 답변 생성 + 인용·근거 구절·숫자·가드레일 검증
         Map<String, PrepGuide> guideByLabel = new LinkedHashMap<>();
+        Map<String, String> allowedTexts = new LinkedHashMap<>();
         for (int i = 0; i < retrieved.size(); i++) {
-            guideByLabel.put("G" + (i + 1), retrieved.get(i));
+            String label = "G" + (i + 1);
+            PrepGuide guide = retrieved.get(i);
+            guideByLabel.put(label, guide);
+            allowedTexts.put(label, guide.content());
         }
 
         AnswerDraft draft = generateAnswer(question, guideByLabel);
@@ -126,19 +136,34 @@ public class PrepQaService {
                 log.info("준비 코치 답 사후 검사에서 금지 표현 차단 (center={})", center.id());
                 return handoffNurse(center, examineeRef, "ANSWER_GUARD", "MEDICATION", retrieved.size(), started);
             }
-            List<Integer> nums = new ArrayList<>();
+            Set<String> validLabels = new LinkedHashSet<>();
             for (String src : sentence.sources()) {
-                String label = src == null ? "" : src.strip().toUpperCase();
+                String label = src == null ? "" : src.strip().replaceAll("[\\[\\]]", "").toUpperCase(Locale.ROOT);
                 if (guideByLabel.containsKey(label)) {
-                    int num = citationNumbers.computeIfAbsent(label, l -> citationNumbers.size() + 1);
-                    if (!nums.contains(num)) {
-                        nums.add(num);
-                    }
+                    validLabels.add(label);
                 }
             }
-            if (!nums.isEmpty()) {
-                kept.add(new Sentence(sentence.text().strip(), List.copyOf(nums)));
+            if (validLabels.isEmpty()) {
+                continue;
             }
+            List<String> validLabelList = List.copyOf(validLabels);
+            if (!GroundingValidator.quoteSupported(sentence.quote(), validLabelList, allowedTexts, MIN_QUOTE_CHARS)) {
+                log.debug("준비 코치 근거 구절 불일치 (center={}, sources={})", center.id(), validLabelList);
+                continue;
+            }
+            String groundsText = validLabelList.stream()
+                    .map(allowedTexts::get)
+                    .collect(Collectors.joining("\n"));
+            if (!GroundingValidator.numbersGrounded(sentence.text(), groundsText)) {
+                log.debug("준비 코치 근거 숫자 불일치 (center={}, sources={})", center.id(), validLabelList);
+                continue;
+            }
+            List<Integer> nums = new ArrayList<>();
+            for (String label : validLabelList) {
+                int num = citationNumbers.computeIfAbsent(label, l -> citationNumbers.size() + 1);
+                nums.add(num);
+            }
+            kept.add(new Sentence(sentence.text().strip(), List.copyOf(nums)));
         }
 
         if (kept.isEmpty()) {
@@ -171,12 +196,14 @@ public class PrepQaService {
         try {
             return chatClient.prompt()
                     .system(sys -> sys.text(answerPrompt).param("guides", guidesBlock))
-                    .user("수검자 질문: " + question)
+                    .user(user -> user.text("<질문>\n{question}\n</질문>").param("question", question))
                     .options(ChatOptions.builder().maxTokens(800))
                     .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
                     .advisors(advisor -> advisor.param(LlmCallContext.FEATURE, FEATURE_ANSWER))
                     .call()
                     .entity(AnswerDraft.class);
+        } catch (LlmBudget.ExceededException e) {
+            throw e;
         } catch (RuntimeException e) {
             log.warn("준비 코치 답변 생성 실패: {}", e.getClass().getSimpleName());
             return null;

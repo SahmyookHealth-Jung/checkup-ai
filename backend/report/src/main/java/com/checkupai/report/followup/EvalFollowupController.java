@@ -58,11 +58,11 @@ public class EvalFollowupController {
                 request.ranking() == null ? FollowupContextBuilder.Ranking.BM25 : request.ranking());
     }
 
-    /** 답까지 만든다 (Haiku 1회). 예산과 순위는 서비스 설정 그대로다 */
+    /** 답까지 만든다 (Haiku 1회). 예산과 순위는 서비스 설정 그대로며, 평가용으로 llmDecision 비교를 유지한다 */
     @PostMapping("/answer")
     public FollowupService.FollowupResult answer(@RequestBody ContextRequest request) {
         check(request);
-        return service.answer(request.report(), request.question(), request.itemCodes());
+        return service.answerForEval(request.report(), request.question(), request.itemCodes());
     }
 
     /** @param diagnosis 분류 호출이 실패하면 null (서비스는 이때 진단 질문으로 본다) */

@@ -57,6 +57,13 @@ class FollowupRulesTest {
         assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("고혈압이 맞습니다."))).isTrue();
         assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("네, 기준을 넘었습니다.", "당뇨병입니다."))).isTrue();  // 둘째 문장도 본다
         assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("이 수치면 빈혈이 확실합니다."))).isTrue();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("당뇨병에 걸렸습니다."))).isTrue();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("고혈압에 걸렸어요."))).isTrue();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("빈혈에 걸리셨습니다."))).isTrue();
+
+        // 일반 설명("걸린 경우", "걸릴 위험")은 단정이 아니다
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("당뇨병에 걸린 경우 꾸준한 혈당 관리가 필요합니다."))).isFalse();
+        assertThat(FollowupRules.answerConfirmsDiagnosis(List.of("공복혈당이 높으면 당뇨병에 걸릴 위험이 커집니다."))).isFalse();
 
         // 2026-12-04 측정에서 답 가능 질문을 막았던 모양: "네,"로 시작하고 질환 이름이 들어 있을 뿐 단정하지 않는다
         assertThat(FollowupRules.answerConfirmsDiagnosis(
