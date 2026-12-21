@@ -50,10 +50,25 @@ class PrepGuardrailRulesTest {
     }
 
     @Test
-    @DisplayName("답 문장 사후 검사는 개인 약물 중단·복용 지시를 차단하고 장정결제 안내는 허용한다")
+    @DisplayName("답 문장 사후 검사는 개인 약물 중단·복용 지시(기간 숫자 없는 지시 포함)를 차단하고 정상 안내문은 허용한다 (지시서 019)")
     void answerGuardChecksDirectives() {
         assertThat(PrepGuardrailRules.answerViolatesGuardrail("아스피린은 5일 전부터 끊으세요.")).isTrue();
         assertThat(PrepGuardrailRules.answerViolatesGuardrail("혈압약은 아침에 물과 함께 복용하세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("메트포르민은 당일 거르세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("와파린을 중단하세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("클로피도그렐 복용을 멈추세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("인슐린은 아침에 빼세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("스타틴 복용을 중단하세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("항혈전제는 당일 거르세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("당일 거르세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("아침에 빼세요.")).isTrue();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("복용을 멈추세요.")).isTrue();
+
         assertThat(PrepGuardrailRules.answerViolatesGuardrail("장정결제는 검사 12시간 전과 4시간 전에 나누어 마십니다.")).isFalse();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("심한 구토나 복통이 지속되면 복용을 멈추고 센터(02-0000-0199)로 연락해 주세요.")).isFalse();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("수면(진정) 내시경을 받은 날에는 약 기운으로 판단과 반응이 느려질 수 있어 직접 운전하시면 안 됩니다.")).isFalse();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("검사 8시간 전부터 음식과 커피를 삼가세요.")).isFalse();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("약간 어지러우면 잠시 쉬세요.")).isFalse();
+        assertThat(PrepGuardrailRules.answerViolatesGuardrail("예약을 변경하세요.")).isFalse();
     }
 }

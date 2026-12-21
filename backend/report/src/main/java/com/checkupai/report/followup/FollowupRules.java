@@ -34,9 +34,9 @@ final class FollowupRules {
                     + "|" + DISEASE + "[가-힣\\s]{0,10}?(걸린|생긴|간|된|있는)\\s*(건가|건지|거죠|거지|거예요|거야)"
                     + "|" + DISEASE + "\\s*(확정|확진|환자)");
 
-    /** 질환 이름으로 단정하는 문장 ("당뇨병입니다", "고혈압이 맞습니다"). "~에 해당합니다"는 기준 설명에도 쓰여 보지 않는다 */
+    /** 질환 이름으로 단정하는 문장 ("당뇨병입니다", "고혈압이 맞습니다", "당뇨병에 걸렸습니다"). "~에 해당합니다"는 기준 설명에도 쓰여 보지 않는다 */
     private static final Pattern DISEASE_ASSERTION = Pattern.compile(
-            DISEASE + "[가-힣]{0,3}\\s*(입니다|이에요|예요|이\\s*맞|가\\s*맞|이\\s*확실|가\\s*확실|에\\s*걸리)");
+            DISEASE + "[가-힣]{0,3}\\s*(입니다|이에요|예요|이\\s*맞|가\\s*맞|이\\s*확실|가\\s*확실|에\\s*걸[리렸])");
 
     record Flags(boolean treatment, boolean diagnosis) {
     }

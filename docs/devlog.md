@@ -1390,3 +1390,11 @@
 - **401 `ProblemDetail` 통일:** `CenterAuthConfig`가 `JsonMapper`로 `application/problem+json` `ProblemDetail`(`status=401`, `title="센터 키가 없거나 올바르지 않습니다"`, 키 값 미포함)을 직접 직렬화하게 바꿨다. Spring Boot 4.1 기본 설정에서 `ResponseStatusException`은 `ProblemDetail`로 나가지 않으므로 `core.center.CenterUnauthorizedException`과 `CenterAuthConfig.CenterUnauthorizedAdvice`로 5개 컨트롤러 방어 경로도 동일 형식으로 통일했다.
 - **`PrepAskResponse.examineeRef` 및 400 필드 경로:** `PrepAskResponse`의 `centerId` 다음에 `examineeRef`를 추가했고(`center.html` 변경 불필요 확인), `core.json.JsonFieldErrors` 공용 도우미를 만들어 `ResultController`·`PrepController`·`CenterWebController`의 JSON 역직렬화 400 응답에 필드 경로(`examCodes[0]`, `examDateTime` 등)가 들어가게 했다.
 - **계약·검증:** `docs/api/openapi.yaml`과 `ApiContractIT`(5개 경로 401 스키마 검증 + `ask` 400 필드 경로 확인), 단위 테스트(`JsonFieldErrorsTest`, `CenterAuthConfigTest`, `PrepQaServiceTest`)를 갱신했고, `./gradlew build`, 9개 통합 테스트 클래스 26건, Python `saas` 10건, 실서버 `curl` 401 응답까지 전부 확인했다.
+
+## 2026-12-21: 준비 코치·후속 질문 가드레일 보강 및 거절 단락 평가 (지시서 019, Gemini 구현)
+
+- 기능 1(`report`)과 기능 3(`prep`)의 의료 가드레일 일관성을 맞추기 위해 `task/019` 브랜치(PR)로 보강했다. `prep ↛ report` 의존 규칙을 지키기 위해 공용 근거 검증기를 `core`에 두고, 기존 `prep-qa-v1.st`·`report-followup-v3.st`·`PrepAskResponse` 외부 계약·평가셋은 유지했다.
+- **공용 근거 검증(`core.guardrail.GroundingValidator`):** `FollowupService`의 `quoteSupported`와 `ExplanationValidator`의 `numbersOf`/`numbersGrounded`를 `core`로 통합해 `report`와 `prep`이 함께 사용하게 했다.
+- **준비 코치(`prep`) 보강:** `prep-qa-v2.st`를 추가해 문장별 원문 `quote`(10자 이상)와 안내문 숫자 대조를 적용(전부 탈락 시 `OUT_OF_SCOPE`), `PrepQaService`·`PrepIntentClassifier` 질문을 `<질문>` 태그로 감싸고, `PrepGuardrailRules.FORBIDDEN_ANSWER`에 `PERSONAL_MEDICATION_TERMS` 전체 약물명과 기간 숫자 없는 중단·변경 지시(`"당일 거르세요"`, `"아침에 빼세요"`, `"복용을 멈추세요"`) 차단을 추가했다.
+- **후속 질문(`report`) 보강:** `FollowupRules.DISEASE_ASSERTION`의 `에\s*걸[리렸]`로 과거형 진단 단정을 차단했다. `FollowupService`를 사용자 경로 `answer(...)`(규칙·분류 거절 시 후속 LLM 호출 단락)와 평가 경로 `answerForEval(...)`(`EvalFollowupController`용 `llmDecision` 유지)로 분리하고, `LlmBudget.ExceededException` 전파 및 일반 분류 예외의 `metrics.llmError` 기록을 정리했다.
+- **검증:** `./gradlew build --rerun-tasks` 통과(38개 클래스 331건 중 327건 통과·4건 기존 skipped), Python `saas` 10건 통과, `rag` 53/54건 통과(1건은 로컬 `chunks.jsonl` 미생성 환경 오류). `prep-qa-v2` 실측 평가(`run_prep_eval.py`)는 API 키·비용 발생으로 사용자 확인 전 미실행.

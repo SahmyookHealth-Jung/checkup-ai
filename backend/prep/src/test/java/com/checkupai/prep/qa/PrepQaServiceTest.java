@@ -1,6 +1,7 @@
 package com.checkupai.prep.qa;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -83,11 +84,12 @@ class PrepQaServiceTest {
     }
 
     @Test
-    @DisplayName("일반 준비 질문은 센터 안내문을 검색·인용해 답한다")
+    @DisplayName("일반 준비 질문은 센터 안내문을 검색·인용·근거 구절·숫자 검증을 거쳐 답하고 질문은 구분자 태그로 감싼다")
     void answersPrepQuestionWithCitations() {
         var model = new QueueChatModel(
                 "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}",
-                "{\"answered\":true,\"sentences\":[{\"text\":\"검사 8시간 전부터 커피를 삼가야 합니다.\",\"sources\":[\"G1\"]}]}");
+                "{\"answered\":true,\"sentences\":[{\"text\":\"검사 8시간 전부터 커피를 삼가야 합니다.\","
+                        + "\"sources\":[\"G1\"],\"quote\":\"검사 8시간 전부터 음식과 커피를 삼가세요\"}]}");
         PrepQaService service = qaService(model);
 
         PrepAskResponse response = service.ask(CENTER,
@@ -104,6 +106,53 @@ class PrepQaServiceTest {
             assertThat(c.guideKey()).isEqualTo("fasting-basic");
         });
         assertThat(model.calls).isEqualTo(2);
+        assertThat(model.prompts).allSatisfy(p ->
+                assertThat(p.replace("\r\n", "\n")).contains("<질문>\n검진 전날 커피 마셔도 되나요?\n</질문>"));
+    }
+
+    @Test
+    @DisplayName("근거 구절이 안내문 본문에 없거나 10자 미만이면 문장을 버리고 전부 탈락 시 OUT_OF_SCOPE를 반환한다 (지시서 019)")
+    void dropsFakeOrShortQuotesAndReturnsOutOfScopeWhenNoneRemain() {
+        var fakeQuoteModel = new QueueChatModel(
+                "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}",
+                "{\"answered\":true,\"sentences\":["
+                        + "{\"text\":\"검진 전날에는 우유 한 잔은 괜찮습니다.\",\"sources\":[\"G1\"],\"quote\":\"검진 전날에는 우유 한 잔 가능\"},"
+                        + "{\"text\":\"금식하세요.\",\"sources\":[\"G1\"],\"quote\":\"검사 8시간\"}]}");
+        PrepAskResponse response = qaService(fakeQuoteModel).ask(CENTER,
+                new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?"));
+
+        assertThat(response.outcome()).isEqualTo(Outcome.OUT_OF_SCOPE);
+        assertThat(response.answer()).isEmpty();
+        assertThat(response.citations()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("안내문에 없는 숫자(예: 8시간 → 4시간)를 지어낸 문장은 차단하고, 통과 문장만 남긴다 (지시서 019)")
+    void blocksUngroundedNumbersInPrepAnswer() {
+        var hallucinatedNumber = new QueueChatModel(
+                "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}",
+                "{\"answered\":true,\"sentences\":["
+                        + "{\"text\":\"검사 4시간 전부터 음식과 커피를 삼가야 합니다.\",\"sources\":[\"G1\"],\"quote\":\"검사 8시간 전부터 음식과 커피를 삼가세요\"}]}");
+        PrepAskResponse dropped = qaService(hallucinatedNumber).ask(CENTER,
+                new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?"));
+
+        assertThat(dropped.outcome()).isEqualTo(Outcome.OUT_OF_SCOPE);
+        assertThat(dropped.answer()).isEmpty();
+        assertThat(dropped.citations()).isEmpty();
+
+        var mixedModel = new QueueChatModel(
+                "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}",
+                "{\"answered\":true,\"sentences\":["
+                        + "{\"text\":\"검사 4시간 전부터 커피를 삼가야 합니다.\",\"sources\":[\"G1\"],\"quote\":\"검사 8시간 전부터 음식과 커피를 삼가세요\"},"
+                        + "{\"text\":\"맑은 생수는 검사 2시간 전까지 소량 가능합니다.\",\"sources\":[\"G1\"],\"quote\":\"맑은 생수는 검사 2시간 전까지 소량 가능합니다\"}]}");
+        PrepAskResponse partial = qaService(mixedModel).ask(CENTER,
+                new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피와 물 마셔도 되나요?"));
+
+        assertThat(partial.outcome()).isEqualTo(Outcome.ANSWERED);
+        assertThat(partial.answer()).singleElement().satisfies(s -> {
+            assertThat(s.text()).contains("2시간");
+            assertThat(s.citations()).containsExactly(1);
+        });
     }
 
     @Test
@@ -111,7 +160,7 @@ class PrepQaServiceTest {
     void postCheckBlocksRogueMedicationAdviceInAnswer() {
         var model = new QueueChatModel(
                 "{\"intent\":\"PREP_GUIDE\",\"reason\":\"오분류\"}",
-                "{\"answered\":true,\"sentences\":[{\"text\":\"아스피린은 5일 전부터 끊으세요.\",\"sources\":[\"G1\"]}]}");
+                "{\"answered\":true,\"sentences\":[{\"text\":\"아스피린은 5일 전부터 끊으세요.\",\"sources\":[\"G1\"],\"quote\":\"\"}]}");
         PrepQaService service = qaService(model);
 
         PrepAskResponse response = service.ask(CENTER,
@@ -121,6 +170,19 @@ class PrepQaServiceTest {
         assertThat(response.examineeRef()).isEqualTo("P-01");
         assertThat(response.outcome()).isEqualTo(Outcome.HANDOFF_NURSE);
         assertThat(response.metrics().intentSource()).isEqualTo("ANSWER_GUARD");
+    }
+
+    @Test
+    @DisplayName("분류기나 답변 생성에서 예산 초과 예외가 나면 삼키지 않고 그대로 전파한다")
+    void propagatesBudgetExceededException() {
+        ChatModel budgetExceeded = prompt -> {
+            throw new LlmBudget.ExceededException("예산 초과");
+        };
+        PrepQaService service = qaService(budgetExceeded);
+
+        assertThatThrownBy(() -> service.ask(CENTER,
+                new PrepAskRequest("P-01", List.of("GENERAL"), "검진 전날 커피 마셔도 되나요?")))
+                .isInstanceOf(LlmBudget.ExceededException.class);
     }
 
     @Test
@@ -150,6 +212,7 @@ class PrepQaServiceTest {
 
     private static final class QueueChatModel implements ChatModel {
         private final List<String> responses;
+        private final List<String> prompts = new ArrayList<>();
         private int calls;
 
         QueueChatModel(String... responses) {
@@ -158,6 +221,7 @@ class PrepQaServiceTest {
 
         @Override
         public ChatResponse call(Prompt prompt) {
+            prompts.add(prompt.getContents());
             String reply = responses.get(Math.min(calls, responses.size() - 1));
             calls++;
             return new ChatResponse(new ArrayList<>(List.of(new Generation(new AssistantMessage(reply)))));

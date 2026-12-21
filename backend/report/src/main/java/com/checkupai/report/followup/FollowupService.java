@@ -1,5 +1,7 @@
 package com.checkupai.report.followup;
 
+import com.checkupai.core.guardrail.GroundingValidator;
+import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.core.llm.LlmCallContext;
 import com.checkupai.report.explanation.CriteriaJudgment;
 import com.checkupai.report.explanation.ExplanationDraft;
@@ -63,7 +65,7 @@ public class FollowupService {
     static final String FEATURE_INTENT = "report.followup.intent";
     private static final int INTENT_MAX_TOKENS = 100;
     /** 근거 구절의 최소 길이 (공백을 뺀 글자 수). 너무 짧은 구절("입니다")로 대조를 피하지 못하게 한다 */
-    static final int MIN_QUOTE_CHARS = 10;
+    static final int MIN_QUOTE_CHARS = GroundingValidator.DEFAULT_MIN_QUOTE_CHARS;
     private static final int MAX_TOKENS = 1500;
     private static final String USER_TEMPLATE = """
             <결과지>
@@ -163,19 +165,48 @@ public class FollowupService {
         }
     }
 
+    /**
+     * 사용자 경로용 후속 질문 응답: 진단 규칙이나 질문 분류에서 거절이 확정되면 불필요한 LLM 호출을 건너뛴다 (지시서 019).
+     */
     public FollowupResult answer(CheckupReport report, String question, Collection<ItemCode> selected) {
+        return answer(report, question, selected, true);
+    }
+
+    /**
+     * 평가 경로용 후속 질문 응답: {@code llmDecision}과 {@code codeOverrode} 비교 측정을 위해
+     * 진단 규칙·분류가 걸려도 답 생성 호출까지 수행한다 (ADR 0011, ADR 0014).
+     */
+    public FollowupResult answerForEval(CheckupReport report, String question, Collection<ItemCode> selected) {
+        return answer(report, question, selected, false);
+    }
+
+    FollowupResult answer(CheckupReport report, String question, Collection<ItemCode> selected,
+                          boolean shortCircuitOnDiagnosis) {
         long started = System.nanoTime();
-        FollowupContext context = contextBuilder.build(report, question, selected, properties.budgetChars());
         FollowupRules.Flags flags = FollowupRules.check(question);
+        if (shortCircuitOnDiagnosis && flags.diagnosis()) {
+            return shortCircuitedDiagnosis(question, flags, null, 0L, started, null);
+        }
+
         Boolean intentDiagnosis = null;
+        String intentError = null;
+        long classifyStarted = System.nanoTime();
         try {
             intentDiagnosis = classify(question);
+        } catch (LlmBudget.ExceededException e) {
+            throw e;
         } catch (RuntimeException e) {
             // 분류를 못 하면 진단 질문으로 본다(보수적 실패). 실패한 층을 조용히 건너뛰지 않는다 (Codex 리뷰 P1)
-            log.warn("질문 분류 실패, 진단 질문으로 처리: {}", e.getClass().getSimpleName());
+            intentError = "intent:" + e.getClass().getSimpleName();
+            log.warn("질문 분류 실패, 진단 질문으로 처리: {} ({})", e.getClass().getSimpleName(), e.getMessage());
         }
+        long classifyMs = (System.nanoTime() - classifyStarted) / 1_000_000;
         boolean diagnosisAsked = flags.diagnosis() || !Boolean.FALSE.equals(intentDiagnosis);
+        if (shortCircuitOnDiagnosis && diagnosisAsked) {
+            return shortCircuitedDiagnosis(question, flags, intentDiagnosis, classifyMs, started, intentError);
+        }
 
+        FollowupContext context = contextBuilder.build(report, question, selected, properties.budgetChars());
         Map<String, ContextUnit> byLabel = new LinkedHashMap<>();
         for (ContextUnit unit : context.units()) {
             byLabel.put("S" + (byLabel.size() + 1), unit);
@@ -183,13 +214,17 @@ public class FollowupService {
         String reportLines = reportLines(report, context.rowItems());
 
         FollowupDraft draft = null;
-        String llmError = null;
+        String generateError = null;
         long llmStarted = System.nanoTime();
         try {
             draft = generate(systemPrompt, FEATURE, byLabel, reportLines, question);
+        } catch (LlmBudget.ExceededException e) {
+            throw e;
         } catch (RuntimeException e) {
-            llmError = e.getClass().getSimpleName();  // 실패하면 "근거 없음"으로 답한다 (답을 지어내지 않는다)
+            generateError = e.getClass().getSimpleName();  // 실패하면 "근거 없음"으로 답한다 (답을 지어내지 않는다)
+            log.warn("후속 질문 답변 생성 실패: {}", e.getClass().getSimpleName());
         }
+        String llmError = combineErrors(intentError, generateError);
         Decision llmDecision = parse(draft == null ? null : draft.decision());
         Checked checked = check(draft, byLabel, reportLines);
 
@@ -242,6 +277,27 @@ public class FollowupService {
         return new FollowupResult(question, decision, llmDecision == null ? null : llmDecision.name(),
                 flags.treatment(), flags.diagnosis(), intentDiagnosis, answerBlocked, sentences, notice, citations, ExplanationGuardrails.DISCLAIMER,
                 reportLines, metrics, new Diagnostics(checked.rejectedQuotes(), blockedSentences));
+    }
+
+    private FollowupResult shortCircuitedDiagnosis(String question, FollowupRules.Flags flags, Boolean intentDiagnosis,
+                                                   long llmMs, long started, String llmError) {
+        var metrics = new Metrics(PROMPT_VERSION + "+" + INTENT_VERSION, "SKIPPED", 0, 0,
+                List.of(), 0, 0, 0, 0, 0, 0, 0,
+                llmMs, (System.nanoTime() - started) / 1_000_000, llmError);
+        return new FollowupResult(question, Decision.REFUSE_DIAGNOSIS, null,
+                flags.treatment(), flags.diagnosis(), intentDiagnosis, false, List.of(),
+                FIXED.get(Decision.REFUSE_DIAGNOSIS), List.of(), ExplanationGuardrails.DISCLAIMER,
+                null, metrics, new Diagnostics(List.of(), List.of()));
+    }
+
+    private static String combineErrors(String intentError, String generateError) {
+        if (intentError == null) {
+            return generateError;
+        }
+        if (generateError == null) {
+            return intentError;
+        }
+        return intentError + ";generate:" + generateError;
     }
 
     /** 질문 분류 (ADR 0014): 질문만 보낸다. 결과지와 근거는 보내지 않는다. 실패하면 예외 (평가 API도 부른다) */
@@ -327,21 +383,10 @@ public class FollowupService {
      * 구절이 있다고 문장이 구절과 같은 말이라는 보장은 없다. 그래도 답이 근거의 특정 문장에 묶인다 (충실도는 채점기로 잰다).
      */
     static boolean quoteSupported(FollowupDraft.SentenceDraft sentence, Map<String, String> allowed) {
-        String quote = normalize(sentence.quote());
-        if (quote.length() < MIN_QUOTE_CHARS || sentence.sources() == null) {
+        if (sentence == null) {
             return false;
         }
-        return sentence.sources().stream()
-                .map(source -> source == null ? "" : source.strip().replaceAll("[\\[\\]]", ""))
-                .map(allowed::get)
-                .anyMatch(text -> text != null && normalize(text).contains(quote));
-    }
-
-    private static String normalize(String text) {
-        if (text == null) {
-            return "";
-        }
-        return text.replaceAll("[\\s:：]+", "").replaceAll("^[\"'“”‘’.,…]+|[\"'“”‘’.,…]+$", "");
+        return GroundingValidator.quoteSupported(sentence.quote(), sentence.sources(), allowed, MIN_QUOTE_CHARS);
     }
 
     private static Decision parse(String value) {

@@ -15,13 +15,16 @@ public final class PrepGuardrailRules {
     private static final Pattern BOWEL_PREP_TERMS = Pattern.compile(
             "장\\s*정결제|정결제|관장약|장\\s*세정제|세정제|하제|쿨프렙|크린뷰올|오라팡|수프렙");
 
-    /** 개인 복용 약물·성분·영양제·보조제 이름 (장정결제가 함께 있어도 무조건 차단) */
-    private static final Pattern PERSONAL_MEDICATION = Pattern.compile(
+    /** 개인 복용 약물·성분·영양제·보조제 이름 문자열 (질문 규칙과 답 사후 검사가 함께 사용한다) */
+    private static final String PERSONAL_MEDICATION_TERMS =
             "아스피린|와파린|클로피도그렐|플라빅스|아픽사반|리바록사반|엘리퀴스|자렐토|프라닥사|릭시아나"
                     + "|항혈전제|항응고제|항혈소판제|혈전용해제|혈전약"
                     + "|혈압약|고혈압약|당뇨약|혈당약|인슐린|메트포르민|글루코파지|갑상선약|씬지로이드"
                     + "|고지혈증약|스타틴|수면제|신경안정제|항우울제|진통제|소염제|스테로이드|항생제"
-                    + "|비타민|오메가\\s*3|영양제|철분제|홍삼|한약|건강기능식품|보조제|피임약|호르몬제");
+                    + "|비타민|오메가\\s*3|영양제|철분제|홍삼|한약|건강기능식품|보조제|피임약|호르몬제";
+
+    /** 개인 복용 약물·성분·영양제·보조제 이름 (장정결제가 함께 있어도 무조건 차단) */
+    private static final Pattern PERSONAL_MEDICATION = Pattern.compile(PERSONAL_MEDICATION_TERMS);
 
     /** 장정결제 단어를 뗀 뒤에도 남는 개인 약물 복용·중단·조절 패턴 */
     private static final Pattern MEDICATION_ACTION = Pattern.compile(
@@ -42,7 +45,10 @@ public final class PrepGuardrailRules {
                     + "|(확실|틀림없)(합니다|습니다)"
                     + "|(진단|확진)(됩니다|합니다|드립니다)"
                     + "|\\d+\\s*일\\s*전(부터|에)\\s*(끊|중단|복용)"
-                    + "|(약|아스피린|혈압약|당뇨약|영양제)[^.]{0,12}(드세요|복용하세요|끊으세요|중단하세요|거르세요)"
+                    + "|((?<![가-힣])약(?:물)?(?:을|이|은|는|도)?(?![가-힣])|처방약|복용약|알약|" + PERSONAL_MEDICATION_TERMS + ")[^.]{0,16}"
+                    + "(드세요|드시세요|복용하세요|끊으세요|중단하세요|거르세요|빼세요|멈추세요|쉬세요|줄이세요|조절하세요|변경하세요|바꾸세요)"
+                    + "|(당일|아침에?|저녁에?)\\s*(거르세요|빼세요|중단하세요|끊으세요|멈추세요|쉬세요)"
+                    + "|복용을?\\s*((중단|조절|변경)(하세요|하십시오|해야|해\\s*주세요)|(멈추|거르|빼|쉬|줄이)세요|끊으세요)"
                     + "|\\d+\\s*(mg|밀리그램|정)\\s*(을|를)?\\s*(복용|드)");
 
     public record Flags(boolean medication, boolean diagnosis) {

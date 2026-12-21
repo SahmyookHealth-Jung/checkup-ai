@@ -153,10 +153,11 @@ class ApiContractIT {
                     String reply;
                     if (content.contains("안전 분류기")) {
                         reply = "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}";
-                    } else if (content.contains("수검자 질문:")) {
+                    } else if (content.contains("<질문>")) {
                         reply = """
                                 {"answered":true,"sentences":[
-                                  {"text":"검사 8시간 전부터 커피와 음식을 삼가야 합니다.","sources":["G1"]}]}
+                                  {"text":"검사 8시간 전부터 커피와 음식을 삼가야 합니다.","sources":["G1"],
+                                   "quote":"검사 8시간 전부터 음식, 블랙커피를 포함한 모든 음료"}]}
                                 """;
                     } else {
                         reply = """

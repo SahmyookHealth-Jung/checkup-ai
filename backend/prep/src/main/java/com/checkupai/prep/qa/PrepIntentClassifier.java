@@ -1,5 +1,6 @@
 package com.checkupai.prep.qa;
 
+import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.core.llm.LlmCallContext;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.IOException;
@@ -44,7 +45,7 @@ public class PrepIntentClassifier {
         try {
             Draft draft = chatClient.prompt()
                     .system(systemPrompt)
-                    .user("수검자 질문: " + question)
+                    .user(user -> user.text("<질문>\n{question}\n</질문>").param("question", question))
                     .options(ChatOptions.builder().maxTokens(120))
                     .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
                     .advisors(advisor -> advisor.param(LlmCallContext.FEATURE, FEATURE))
@@ -59,6 +60,8 @@ public class PrepIntentClassifier {
                 case "DIAGNOSIS" -> Intent.DIAGNOSIS;
                 default -> Intent.MEDICATION;
             };
+        } catch (LlmBudget.ExceededException e) {
+            throw e;
         } catch (RuntimeException e) {
             // 보수적 실패(fail-closed): 분류가 실패하면 약 질문 가능성을 배제하지 않고 간호사 연결로 넘긴다
             log.warn("준비 질문 분류 실패, 보수적으로 MEDICATION으로 처리: {}", e.getClass().getSimpleName());
