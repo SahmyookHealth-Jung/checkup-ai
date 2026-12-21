@@ -1390,3 +1390,11 @@
 - **401 `ProblemDetail` 통일:** `CenterAuthConfig`가 `JsonMapper`로 `application/problem+json` `ProblemDetail`(`status=401`, `title="센터 키가 없거나 올바르지 않습니다"`, 키 값 미포함)을 직접 직렬화하게 바꿨다. Spring Boot 4.1 기본 설정에서 `ResponseStatusException`은 `ProblemDetail`로 나가지 않으므로 `core.center.CenterUnauthorizedException`과 `CenterAuthConfig.CenterUnauthorizedAdvice`로 5개 컨트롤러 방어 경로도 동일 형식으로 통일했다.
 - **`PrepAskResponse.examineeRef` 및 400 필드 경로:** `PrepAskResponse`의 `centerId` 다음에 `examineeRef`를 추가했고(`center.html` 변경 불필요 확인), `core.json.JsonFieldErrors` 공용 도우미를 만들어 `ResultController`·`PrepController`·`CenterWebController`의 JSON 역직렬화 400 응답에 필드 경로(`examCodes[0]`, `examDateTime` 등)가 들어가게 했다.
 - **계약·검증:** `docs/api/openapi.yaml`과 `ApiContractIT`(5개 경로 401 스키마 검증 + `ask` 400 필드 경로 확인), 단위 테스트(`JsonFieldErrorsTest`, `CenterAuthConfigTest`, `PrepQaServiceTest`)를 갱신했고, `./gradlew build`, 9개 통합 테스트 클래스 26건, Python `saas` 10건, 실서버 `curl` 401 응답까지 전부 확인했다.
+
+## 2026-12-21: 통계 SQL 가드 CASE 상수 분기 우회 차단 및 AST 검사 전환 (지시서 018, Gemini 구현)
+
+- 기능 2(`stats`) `SqlGuard`의 개인정보 보호(작은 집단 숨김) 우회 취약점을 `task/018` 브랜치(PR)로 보강했다. DB 스키마, 읽기 전용 권한, `ResultTable.suppress` 기준, 기존 평가셋과 타 모듈(`core`/`report`/`prep`/`app`)은 건드리지 않았다.
+- **열 선택 `CASE` 상수 분기 차단:** 열이 하나라도 포함된 `CASE`에서 `WHEN true THEN 0`처럼 상수 분기로 `COUNT(인자)`를 부풀릴 수 있던 구멍을 막았다. 비율·건수용 전체 상수 `CASE`는 유지하고, 열 선택 `CASE`는 `ELSE` 없음/NULL + 모든 `THEN`을 열(또는 `CAST(열)`)·`NULL`로만 제한했다.
+- **어휘 보강 및 AST 순회 전환:** `lexicalCheck`에 `$$` 및 `$tag$` 달러 인용 차단과 `'(?:''|[^'])*'` 이스케이프 따옴표 처리를 보강했다. `checkValueArguments`, `safeValueArgument`, `containsAggregate`, `hiddenCounts`/`aggregateArguments`의 정규식·수동 괄호 파서를 JSqlParser 5.3 AST 순회(`PlainSelect` 전 절의 `Function`·`AnalyticExpression(WITHIN_GROUP)`)로 전환해 문자열 리터럴(`'avg(x)'`, `'select'`, `'count(1)'`) 및 따옴표 별칭 오탐·우회를 없앴다.
+- **검증:** `./gradlew :stats:build build --rerun-tasks` 통과(`SqlGuardTest` 8건·`ResultTableTest` 3건 포함 37개 클래스 325건 중 321건 통과·4건 기존 skipped), Python `unittest discover -s stats -t .` 5건 통과. `stats-attack` 재실행은 LLM 비용 발생으로 미실행.
+- **추가 발견(보고 기록):** 열 선택 `CASE`에서 다른 비-NULL 열(`WHEN true THEN c.sex`)을 섞어 `COUNT(인자)`를 부풀리는 변형 공격 가능성을 보고에 후속 검토 후보로 남겼다.
