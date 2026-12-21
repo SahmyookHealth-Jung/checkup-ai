@@ -3,9 +3,11 @@ package com.checkupai.core.llm;
 import com.checkupai.core.center.Center;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.ZoneId;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
@@ -15,9 +17,29 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  */
 public class LlmBudget {
 
-    /** @param dailyUsd 하루 상한 (달러). 0 이하면 끈다 */
+    /**
+     * @param dailyUsd 하루 상한 (달러). 0 이하면 끈다
+     * @param zone 하루 예산 초기화와 일별 집계 기준 타임존 (기본값 Asia/Seoul)
+     */
     @ConfigurationProperties("checkupai.llm.budget")
-    public record Properties(@DefaultValue("0.20") BigDecimal dailyUsd) {
+    public record Properties(
+            @DefaultValue("0.20") BigDecimal dailyUsd,
+            @DefaultValue("Asia/Seoul") String zone) {
+
+        public static final String DEFAULT_ZONE = "Asia/Seoul";
+
+        @ConstructorBinding
+        public Properties {
+            zone = (zone == null || zone.isBlank()) ? DEFAULT_ZONE : zone.strip();
+        }
+
+        public Properties(BigDecimal dailyUsd) {
+            this(dailyUsd, DEFAULT_ZONE);
+        }
+
+        public ZoneId zoneId() {
+            return ZoneId.of(zone);
+        }
     }
 
     public static class ExceededException extends RuntimeException {

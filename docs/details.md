@@ -72,7 +72,7 @@
 
 ## 기술 스택
 
-Java 21 · Spring Boot 4 · Spring AI 2 · PostgreSQL 18 + pgvector 0.8 · Claude Haiku 5.5(기본) · Ollama(bge-m3 임베딩, qwen3:4b 오프라인 모드) · Python(평가 스크립트). Gradle 멀티모듈(`core`, `report`, `stats`, `app`) 구조는 [ADR 0002](adr/0002-저장소-모듈-구조.md)에 있다.
+Java 21 · Spring Boot 4 · Spring AI 2 · PostgreSQL 18 + pgvector 0.8 · Claude Haiku 5.5(기본) · Ollama(bge-m3 임베딩, qwen3:4b 오프라인 모드) · Python(평가 스크립트). Gradle 멀티모듈(`core`, `report`, `stats`, `prep`, `app`) 구조는 [ADR 0002](adr/0002-저장소-모듈-구조.md)에 있다.
 
 ## 빠른 시작
 

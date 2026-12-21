@@ -8,6 +8,10 @@ spring:
     # 로컬 CPU 모델은 자동 재시도를 하지 않는다. 시간 제한에 걸린 무거운 요청을 Ollama에 다시 쌓는다 (2026-11-09 실측)
     retry:
       max-attempts: 1
+  # 로컬 CPU Ollama(qwen3:4b)는 보고서당 약 5분 걸리므로 오프라인 프로필에서만 15m로 늘린다
+  http:
+    clients:
+      read-timeout: 15m
 
 checkupai:
   extraction:

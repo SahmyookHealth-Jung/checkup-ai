@@ -5,7 +5,6 @@ import com.checkupai.core.center.CenterDemoSample;
 import com.checkupai.core.center.CenterDirectory;
 import com.checkupai.core.center.CurrentCenter;
 import com.checkupai.core.json.JsonFieldErrors;
-import com.checkupai.core.llm.LlmBudget;
 import com.checkupai.prep.qa.PrepAskRequest;
 import com.checkupai.prep.qa.PrepAskResponse;
 import com.checkupai.prep.qa.PrepQaService;
@@ -117,7 +116,6 @@ public class CenterWebController {
     private final PrepQaService prepQaService;
     private final ResultCheckService resultCheckService;
     private final CareCardService careCardService;
-    private final LlmBudget llmBudget;
     private final ObjectMapper objectMapper;
 
     public CenterWebController(
@@ -127,7 +125,6 @@ public class CenterWebController {
             PrepQaService prepQaService,
             ResultCheckService resultCheckService,
             CareCardService careCardService,
-            LlmBudget llmBudget,
             ObjectMapper objectMapper) {
         this.centerDirectory = centerDirectory;
         this.prepRuleRepository = prepRuleRepository;
@@ -135,7 +132,6 @@ public class CenterWebController {
         this.prepQaService = prepQaService;
         this.resultCheckService = resultCheckService;
         this.careCardService = careCardService;
-        this.llmBudget = llmBudget;
         this.objectMapper = objectMapper;
     }
 
@@ -191,7 +187,7 @@ public class CenterWebController {
 
         CurrentCenter.set(center);
         try {
-            llmBudget.check(center);
+            // 예산 검사는 PrepQaService.ask가 1단계 결정적 규칙(LLM 0회) 뒤에서 수행한다 (지시서 020)
             PrepAskRequest serviceRequest = new PrepAskRequest(
                     WEB_EXAMINEE_REF,
                     request.examCodes(),

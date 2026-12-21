@@ -22,8 +22,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class OpsController {
 
+    /**
+     * @param todayCostUsd 오늘 전체 LLM 비용 합계 (메인 데모 + 센터 호출 포함)
+     * @param dailyBudgetUsd 메인 데모 하루 예산 상한 (센터별 예산과 분리)
+     * @param demoTodayCostUsd 오늘 메인 데모({@code center_id IS NULL}) 비용 합계 ({@code dailyBudgetUsd}와 비교되는 기준)
+     */
     public record UsageResponse(int days, Instant since, BigDecimal todayCostUsd, BigDecimal dailyBudgetUsd,
-                                List<LlmUsage.FeatureUsage> byFeature, List<LlmUsage.DailyUsage> daily) {
+                                List<LlmUsage.FeatureUsage> byFeature, List<LlmUsage.DailyUsage> daily,
+                                BigDecimal demoTodayCostUsd) {
     }
 
     private final LlmUsage usage;
@@ -38,8 +44,9 @@ public class OpsController {
     public UsageResponse llmUsage(@RequestParam(defaultValue = "14") int days) {
         int span = Math.clamp(days, 1, 90);
         Instant since = usage.startOfDaysAgo(span);
-        return new UsageResponse(span, since, usage.costSince(usage.startOfToday()), budget.dailyLimit(),
-                usage.byFeature(since), usage.daily(since));
+        Instant today = usage.startOfToday();
+        return new UsageResponse(span, since, usage.costSince(today), budget.dailyLimit(),
+                usage.byFeature(since), usage.daily(since), usage.demoCostSince(today));
     }
 
     /** 데모 하루 예산을 다 쓰면 429로 알린다 (ADR 0012 3절) */

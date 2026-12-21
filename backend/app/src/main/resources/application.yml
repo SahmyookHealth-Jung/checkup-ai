@@ -37,6 +37,8 @@ spring:
 
     anthropic:
       api-key: ${ANTHROPIC_API_KEY:}
+      # Spring AI 2.0.1 AnthropicChatAutoConfiguration은 공식 SDK(OkHttp)를 쓰므로 spring.http.clients가 아닌 이 키로 제한한다
+      timeout: ${ANTHROPIC_TIMEOUT:60s}
       chat:
         model: ${ANTHROPIC_CHAT_MODEL:claude-haiku-5-5}
         options:
@@ -61,12 +63,11 @@ spring:
         id-type: text
         dimensions: 1024                   # bge-m3 출력 차원
 
-  # 외부 HTTP 호출(Ollama, Anthropic) 시간 제한. API 응답이 무한정 묶이지 않게 하는 용도다.
-  # 주의 (2026-11-09 실측): 연결이 끊겨도 Ollama는 생성을 끝까지 계속한다(CPU를 아끼지 못함).
-  # 그래서 폭주를 막는 진짜 방어선은 아래 출력 상한(max-tokens)이다. CPU에서 정상 추출은 5분 안팎.
+  # 외부 HTTP 호출(RestClient/WebClient, Ollama 포함) 시간 제한. API 응답이 무한정 묶이지 않게 하는 용도다.
+  # 로컬 CPU Ollama(qwen3:4b, 약 5분 소요)용 15m 제한은 application-offline.yml에 분리해 둔다.
   http:
     clients:
-      read-timeout: 15m
+      read-timeout: 60s
 
 checkupai:
   privacy:
@@ -78,9 +79,13 @@ checkupai:
     pricing:
       claude-haiku-5-5: { input: 0.10, output: 0.50 }
       "[qwen3:4b]": { input: 0, output: 0 }
+    # 가격표에 없는 외부 모델로 교체됐을 때 비용이 $0으로 집계돼 예산 검사가 무력화되는 것을 막는 보수적 기본 단가 (Sonnet급)
+    fallback: { input: 2.00, output: 10.00 }
     budget:
-      # 데모 하루 예산 (ADR 0012 3절). 오늘 LLM 비용 합이 이 값 이상이면 데모 호출을 429로 막는다. 0이면 끈다
+      # 데모 하루 예산 (ADR 0012 3절). 오늘 메인 데모(center_id IS NULL) LLM 비용 합이 이 값 이상이면 막는다. 0이면 끈다
       daily-usd: ${DEMO_DAILY_BUDGET_USD:0.20}
+      # 하루 예산 초기화와 일별 집계 기준 타임존 (로컬 KST와 공개 컨테이너 UTC 차이를 없앤다)
+      zone: ${LLM_BUDGET_ZONE:Asia/Seoul}
   guidelines:
     # 해설 근거 청크 파일 (eval/rag/build_chunks.py가 만든다). bootRun의 작업 폴더는 backend/app이다
     chunks-file: ${GUIDELINE_CHUNKS_FILE:../../data/guidelines/chunks/chunks.jsonl}
