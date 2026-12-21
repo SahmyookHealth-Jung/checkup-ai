@@ -60,7 +60,8 @@ class PrepApiIT {
                     String content = prompt.getContents();
                     String reply = content.contains("안전 분류기")
                             ? "{\"intent\":\"PREP_GUIDE\",\"reason\":\"금식 문의\"}"
-                            : "{\"answered\":true,\"sentences\":[{\"text\":\"검사 8시간 전부터 커피와 음식을 삼가야 합니다.\",\"sources\":[\"G1\"]}]}";
+                            : "{\"answered\":true,\"sentences\":[{\"text\":\"검사 8시간 전부터 커피와 음식을 삼가야 합니다.\",\"sources\":[\"G1\"],"
+                                    + "\"quote\":\"검사 8시간 전부터 음식, 블랙커피를 포함한 모든 음료\"}]}";
                     return new ChatResponse(List.of(new Generation(new AssistantMessage(reply))), metadata);
                 }
 

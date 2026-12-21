@@ -61,7 +61,8 @@ class CenterWebApiIT {
                     String content = prompt.getContents();
                     String reply = content.contains("안전 분류기")
                             ? "{\"intent\":\"PREP_GUIDE\",\"reason\":\"물 섭취 문의\"}"
-                            : "{\"answered\":true,\"sentences\":[{\"text\":\"검사 2시간 전부터는 물도 드시지 마세요.\",\"sources\":[\"G1\"]}]}";
+                            : "{\"answered\":true,\"sentences\":[{\"text\":\"검사 2시간 전부터는 물도 드시지 마세요.\",\"sources\":[\"G1\"],"
+                                    + "\"quote\":\"맑은 물은 검사 2시간 전까지만 조금 드실 수 있고\"}]}";
                     return new ChatResponse(List.of(new Generation(new AssistantMessage(reply))), metadata);
                 }
 
