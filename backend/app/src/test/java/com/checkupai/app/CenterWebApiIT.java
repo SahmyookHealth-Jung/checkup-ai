@@ -204,4 +204,33 @@ class CenterWebApiIT {
         assertThat(calls).isEqualTo(2); // intent + answer
         assertThat(CurrentCenter.get()).isEmpty();
     }
+
+    @Test
+    @DisplayName("센터 예산이 소진돼도 RULE 차단 질문은 200 안전 안내를 돌려주고, LLM이 필요한 일반 질문은 429를 반환한다 (지시서 020)")
+    void exhaustedCenterBudgetAllowsRuleGuardrailButBlocksLlmAsk() throws Exception {
+        // demo-b의 하루 예산($0.30)을 채워 넣는다
+        jdbc.update("""
+                INSERT INTO llm_call_log (called_at, feature, model, input_tokens, output_tokens, latency_ms, cost_usd, status, center_id)
+                VALUES (?, 'prep.qa.answer', 'claude-haiku-5-5', 1000, 500, 100, 0.30000000, 'SUCCESS', 'demo-b')
+                """, Timestamp.from(Instant.now()));
+
+        // 1. 1단계 결정적 규칙(RULE, LLM 호출 0회)으로 막히는 약물 질문은 예산 소진 시에도 200 안전 안내 응답
+        mockMvc.perform(post("/api/web/demo-b/prep/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "examCodes": ["chk_basic"], "question": "아스피린 며칠 전부터 끊어야 하나요?" }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.outcome").value("HANDOFF_NURSE"))
+                .andExpect(jsonPath("$.metrics.intentSource").value("RULE"))
+                .andExpect(jsonPath("$.nursePhone").value("02-0000-0299"));
+
+        // 2. LLM 호출이 필요한 일반 준비 질문은 429 반환
+        mockMvc.perform(post("/api/web/demo-b/prep/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "examCodes": ["chk_basic"], "question": "검사 몇 시간 전부터 물을 마시면 안 되나요?" }
+                                """))
+                .andExpect(status().isTooManyRequests());
+    }
 }

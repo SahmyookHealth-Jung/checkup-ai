@@ -6,6 +6,8 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Map;
 import java.util.TreeMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClientRequest;
 import org.springframework.ai.chat.client.ChatClientResponse;
 import org.springframework.ai.chat.client.advisor.api.CallAdvisor;
@@ -22,6 +24,7 @@ public class LlmCallLoggingAdvisor implements CallAdvisor {
 
     /** 식별정보 제거 Advisor 다음(안쪽)에 돌아, 제거 결과를 함께 남긴다 */
     public static final int ORDER = Ordered.HIGHEST_PRECEDENCE + 2000;
+    private static final Logger log = LoggerFactory.getLogger(LlmCallLoggingAdvisor.class);
 
     private final LlmCallRecorder recorder;
     private final LlmPricingProperties pricing;
@@ -50,6 +53,12 @@ public class LlmCallLoggingAdvisor implements CallAdvisor {
             Integer input = usage == null ? null : usage.getPromptTokens();
             Integer output = usage == null ? null : usage.getCompletionTokens();
             BigDecimal cost = pricing.cost(model, input, output);
+            if (cost == null) {
+                log.warn("비용 미산정 LLM 호출 (가격표 누락 또는 토큰 정보 없음): model={}, feature={}, inputTokens={}, outputTokens={}",
+                        model, feature, input, output);
+            } else if (!pricing.isKnown(model)) {
+                log.warn("가격표에 없는 모델에 보수적 기본 단가 적용: model={}, feature={}, costUsd={}", model, feature, cost);
+            }
             recorder.record(new LlmCallRecord(calledAt, feature, model, input, output, latencyMs, cost,
                     LlmCallRecord.Status.SUCCESS, null, redactions, centerId));
             return response;

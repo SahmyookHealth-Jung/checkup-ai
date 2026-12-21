@@ -30,6 +30,10 @@ public class LlmUsage {
         this.zone = zone;
     }
 
+    public ZoneId zone() {
+        return zone;
+    }
+
     public Instant startOfToday() {
         return LocalDate.now(zone).atStartOfDay(zone).toInstant();
     }
@@ -45,11 +49,27 @@ public class LlmUsage {
                 .single();
     }
 
+    /** 메인 데모(센터 외, {@code center_id IS NULL})의 {@code since} 이후 LLM 비용 합계 (데모 하루 예산 검사에 쓴다) */
+    public BigDecimal demoCostSince(Instant since) {
+        return jdbc.sql("SELECT COALESCE(SUM(cost_usd), 0) FROM llm_call_log WHERE center_id IS NULL AND called_at >= ?")
+                .param(Timestamp.from(since))
+                .query(BigDecimal.class)
+                .single();
+    }
+
     /** 특정 센터의 {@code since} 이후 LLM 비용 합계 (센터 하루 예산 검사에 쓴다) */
     public BigDecimal costSince(String centerId, Instant since) {
         return jdbc.sql("SELECT COALESCE(SUM(cost_usd), 0) FROM llm_call_log WHERE center_id = ? AND called_at >= ?")
                 .params(centerId, Timestamp.from(since))
                 .query(BigDecimal.class)
+                .single();
+    }
+
+    /** {@code since} 이후 성공했지만 비용이 미산정({@code cost_usd IS NULL})된 호출 건수 */
+    public long unpricedCallsSince(Instant since) {
+        return jdbc.sql("SELECT COUNT(*) FROM llm_call_log WHERE status = 'SUCCESS' AND cost_usd IS NULL AND called_at >= ?")
+                .param(Timestamp.from(since))
+                .query(Long.class)
                 .single();
     }
 

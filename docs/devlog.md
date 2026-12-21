@@ -1390,3 +1390,11 @@
 - **401 `ProblemDetail` 통일:** `CenterAuthConfig`가 `JsonMapper`로 `application/problem+json` `ProblemDetail`(`status=401`, `title="센터 키가 없거나 올바르지 않습니다"`, 키 값 미포함)을 직접 직렬화하게 바꿨다. Spring Boot 4.1 기본 설정에서 `ResponseStatusException`은 `ProblemDetail`로 나가지 않으므로 `core.center.CenterUnauthorizedException`과 `CenterAuthConfig.CenterUnauthorizedAdvice`로 5개 컨트롤러 방어 경로도 동일 형식으로 통일했다.
 - **`PrepAskResponse.examineeRef` 및 400 필드 경로:** `PrepAskResponse`의 `centerId` 다음에 `examineeRef`를 추가했고(`center.html` 변경 불필요 확인), `core.json.JsonFieldErrors` 공용 도우미를 만들어 `ResultController`·`PrepController`·`CenterWebController`의 JSON 역직렬화 400 응답에 필드 경로(`examCodes[0]`, `examDateTime` 등)가 들어가게 했다.
 - **계약·검증:** `docs/api/openapi.yaml`과 `ApiContractIT`(5개 경로 401 스키마 검증 + `ask` 400 필드 경로 확인), 단위 테스트(`JsonFieldErrorsTest`, `CenterAuthConfigTest`, `PrepQaServiceTest`)를 갱신했고, `./gradlew build`, 9개 통합 테스트 클래스 26건, Python `saas` 10건, 실서버 `curl` 401 응답까지 전부 확인했다.
+
+## 2026-12-21: 예산 집계 분리·타임존 고정·HTTP 타임아웃 분리 및 문서 정리 (지시서 020, Gemini 구현)
+
+- 운영·안정성 항목 6건을 `task/020` 브랜치(PR)로 정리했다. Flyway 스키마, `OpsController` 기존 JSON 필드, `PublicDemoConfig` 허용 목록은 건드리지 않았다.
+- **타임존 고정·예산 집계 분리:** `LlmBudget.Properties`에 `zone`(기본 `Asia/Seoul`, `${LLM_BUDGET_ZONE:Asia/Seoul}`)을 추가해 `CoreConfiguration.llmUsage`가 컨테이너 OS 타임존 대신 설정 타임존을 쓰도록 했다. `LlmUsage.demoCostSince(center_id IS NULL)`를 추가해 메인 데모 예산과 센터별 예산을 분리했고, `OpsController.UsageResponse`에 기존 `todayCostUsd`를 유지한 채 `demoTodayCostUsd`를 추가했다.
+- **조기 예산 검사 제거·미등록 모델 가격 방어:** `CenterWebController.ask`의 중복 `llmBudget.check(center)`를 제거해 예산 소진 시에도 1단계 `RULE` 약·진단 안전 안내가 200으로 반환되게 했다. `LlmPricingProperties`에 보수적 기본 단가(`fallback: { input: 2.00, output: 10.00 }`)와 `LlmCallLoggingAdvisor` `WARN` 로그, `LlmUsage.unpricedCallsSince`를 추가해 미등록 외부 모델이 `$0`으로 집계되는 예산 우회를 막았다.
+- **타임아웃 분리(메타데이터·바이트코드 확인):** Spring AI 2.0.1에서 `OllamaApiAutoConfiguration`은 `spring.http.clients.read-timeout`을 쓰고, `AnthropicChatAutoConfiguration`은 공식 SDK용 `spring.ai.anthropic.timeout`을 쓰는 것을 jar 메타데이터·바이트코드로 확인했다. `application.yml`에 두 키를 모두 `60s`로 두고 `15m`는 `application-offline.yml`로 분리했으며, `docs/details.md` 모듈 목록에 `prep`을 추가했다.
+- **검증:** `./gradlew build` 통과(40개 클래스 333건 중 329건 통과·4건 기존 skipped). 로컬 DB(`localhost:5433`) 미기동으로 `:app:integrationTest`는 미실행(컴파일 확인 + `CenterWebControllerTest` 단위 테스트로 보완).

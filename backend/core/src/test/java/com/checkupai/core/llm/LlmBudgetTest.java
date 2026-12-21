@@ -1,10 +1,12 @@
 package com.checkupai.core.llm;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.checkupai.core.center.Center;
 import java.math.BigDecimal;
+import java.time.ZoneId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -35,5 +37,30 @@ class LlmBudgetTest {
         assertThatThrownBy(() -> over.check(centerA))
                 .isInstanceOf(LlmBudget.ExceededException.class).hasMessageContaining("0.50");
         assertThatCode(() -> over.check(unlimited)).doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("Properties.zone 기본값은 Asia/Seoul이고 빈 값이면 기본값으로 복구하며 지정 타임존을 반영한다 (지시서 020)")
+    void budgetPropertiesDefaultAndCustomZone() {
+        var defaultProps = new LlmBudget.Properties(new BigDecimal("0.20"));
+        assertThat(defaultProps.zone()).isEqualTo("Asia/Seoul");
+        assertThat(defaultProps.zoneId()).isEqualTo(ZoneId.of("Asia/Seoul"));
+
+        var blankZoneProps = new LlmBudget.Properties(new BigDecimal("0.20"), "  ");
+        assertThat(blankZoneProps.zoneId()).isEqualTo(ZoneId.of("Asia/Seoul"));
+
+        var utcProps = new LlmBudget.Properties(new BigDecimal("0.20"), "UTC");
+        assertThat(utcProps.zoneId()).isEqualTo(ZoneId.of("UTC"));
+    }
+
+    @Test
+    @DisplayName("데모 예산과 센터 예산은 서로 독립적으로 판단한다 (지시서 020)")
+    void separatesDemoAndCenterChecks() {
+        var props = new LlmBudget.Properties(new BigDecimal("0.20"), "Asia/Seoul");
+        var centerA = new Center("demo-a", "새온길 (가상)", "#2F6F62", "ko", new BigDecimal("0.50"));
+        var budget = new LlmBudget(() -> new BigDecimal("0.10"), id -> new BigDecimal("0.50"), props);
+
+        assertThatCode(budget::check).doesNotThrowAnyException();
+        assertThatThrownBy(() -> budget.check(centerA)).isInstanceOf(LlmBudget.ExceededException.class);
     }
 }

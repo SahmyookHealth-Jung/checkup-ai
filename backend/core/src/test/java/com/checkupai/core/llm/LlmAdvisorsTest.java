@@ -106,6 +106,26 @@ class LlmAdvisorsTest {
     }
 
     @Test
+    @DisplayName("가격표에 없는 모델이 보수적 기본 단가(fallback)와 함께 호출되면 $0 대신 기본 단가로 기록한다 (지시서 020)")
+    void recordsConservativeFallbackCostForUnregisteredModel() {
+        var pricingWithFallback = new LlmPricingProperties(
+                Map.of("claude-haiku-5-5", new Price(new BigDecimal("0.10"), new BigDecimal("0.50"))),
+                new Price(new BigDecimal("2.00"), new BigDecimal("10.00")));
+        var model = new FakeChatModel("claude-sonnet-9-0", 1_000, 500);
+        ChatClient chat = ChatClient.builder(model)
+                .defaultAdvisors(new LlmCallLoggingAdvisor(records::add, pricingWithFallback))
+                .build();
+
+        chat.prompt().user("테스트").call().content();
+
+        // (1000 * 2.00 + 500 * 10.00) / 1_000_000 = 0.007
+        assertThat(records).singleElement().satisfies(call -> {
+            assertThat(call.model()).isEqualTo("claude-sonnet-9-0");
+            assertThat(call.costUsd()).isEqualByComparingTo("0.007");
+        });
+    }
+
+    @Test
     @DisplayName("지운 개수는 종류 이름 순서의 JSON으로 저장한다")
     void serializesRedactionCounts() {
         assertThat(JdbcLlmCallRecorder.toJson(Map.of("RECORD_NUMBER", 1, "NAME", 2))).isEqualTo("{\"NAME\":2,\"RECORD_NUMBER\":1}");

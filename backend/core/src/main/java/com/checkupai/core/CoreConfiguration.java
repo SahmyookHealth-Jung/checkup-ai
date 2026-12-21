@@ -10,7 +10,6 @@ import com.checkupai.core.llm.LlmUsage;
 import com.checkupai.core.privacy.PersonalInfoRedactionAdvisor;
 import com.checkupai.core.privacy.PersonalInfoRedactor;
 import com.checkupai.core.privacy.PrivacyProperties;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import javax.sql.DataSource;
@@ -41,14 +40,14 @@ public class CoreConfiguration {
     }
 
     @Bean
-    LlmUsage llmUsage(DataSource dataSource) {
-        return new LlmUsage(dataSource, ZoneId.systemDefault());
+    LlmUsage llmUsage(DataSource dataSource, LlmBudget.Properties properties) {
+        return new LlmUsage(dataSource, properties.zoneId());
     }
 
     @Bean
     LlmBudget llmBudget(LlmUsage usage, LlmBudget.Properties properties) {
         return new LlmBudget(
-                () -> usage.costSince(usage.startOfToday()),
+                () -> usage.demoCostSince(usage.startOfToday()),
                 centerId -> usage.costSince(centerId, usage.startOfToday()),
                 properties);
     }
