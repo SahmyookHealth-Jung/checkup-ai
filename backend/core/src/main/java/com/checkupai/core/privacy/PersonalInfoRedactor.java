@@ -1,6 +1,9 @@
 package com.checkupai.core.privacy;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +71,41 @@ public final class PersonalInfoRedactor {
         public int total() {
             return counts.values().stream().mapToInt(Integer::intValue).sum();
         }
+    }
+
+    /**
+     * 원문에서 식별정보로 걸린 글자 범위 ({@code [start, end)}).
+     */
+    public record Span(PersonalInfoType type, int start, int end) {
+    }
+
+    /**
+     * 원문 기준 식별정보 글자 범위를 돌려준다. {@link #redact(String)}와 같은 규칙 순서로 찾되,
+     * 이미 걸린 구간은 같은 길이의 자리표시자({@code '\0'})로 가려 원문 인덱스를 보존한다.
+     */
+    public List<Span> findSpans(String text) {
+        if (text == null || text.isEmpty()) {
+            return List.of();
+        }
+        char[] working = text.toCharArray();
+        List<Span> spans = new ArrayList<>();
+        for (Rule rule : RULES) {
+            Matcher matcher = rule.pattern().matcher(new String(working));
+            List<Span> ruleHits = new ArrayList<>();
+            while (matcher.find()) {
+                int start = matcher.start(rule.group());
+                int end = matcher.end(rule.group());
+                if (start < end) {
+                    ruleHits.add(new Span(rule.type(), start, end));
+                }
+            }
+            for (Span hit : ruleHits) {
+                Arrays.fill(working, hit.start(), hit.end(), '\0');
+                spans.add(hit);
+            }
+        }
+        spans.sort(Comparator.comparingInt(Span::start).thenComparingInt(Span::end));
+        return List.copyOf(spans);
     }
 
     public Redaction redact(String text) {

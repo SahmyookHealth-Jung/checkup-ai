@@ -44,6 +44,20 @@ python3 -m venv .venv
 
 - 이 양식의 결과를 보고 검증 규칙을 고치면 더는 처음 보는 양식이 아닙니다. 규칙을 고쳤다면 다음 일반화 시험에는 새 양식을 씁니다.
 
+### 합성 스캔 결과지 이미지 (`synth.scan`, ADR 0018)
+
+`heldout-v1`·`v2`·`v3` PDF 30개를 150dpi PNG로 렌더링한 뒤 기울기·흐림·잡음·JPEG 압축으로 열화해 스캔 평가셋을 만듭니다. PNG는 gitignore 대상이며 같은 시드(기본 `20261207`)로 바이트 단위 동일하게 재생성됩니다.
+
+```bash
+.venv/bin/python -m synth.scan --level light   # → ../data/synthetic/extraction/heldout-scan-light/
+.venv/bin/python -m synth.scan --level heavy   # → ../data/synthetic/extraction/heldout-scan-heavy/
+```
+
+| 강도 | 기울기 | 흐림 | 잡음 | JPEG 품질 | 그 밖 |
+|---|---|---|---|---|---|
+| `light` | ±1° | 약하게 (`r=0.5`) | 없음 | 85 | |
+| `heavy` | ±3° | 중간 (`r=1.1`) | 가우시안 (`σ=10`) | 50 | 밝기 불균일 |
+
 ## extraction: 추출 평가
 
 대표 지표는 항목 F1(code + value)입니다. 결과는 `results/extraction/history.md`에 한 줄씩 쌓입니다.

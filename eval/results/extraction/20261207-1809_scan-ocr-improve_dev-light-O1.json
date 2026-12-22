@@ -1,0 +1,702 @@
+{
+  "schema": "checkup-ai/eval-run@1",
+  "runId": "20261207-1809_scan-ocr-improve_dev-light-O1",
+  "kind": "scan-ocr-improve",
+  "label": "dev-light-O1",
+  "createdAt": "2026-12-07T18:09:38",
+  "git": {
+    "commit": "211993d",
+    "dirty": false
+  },
+  "dataset": {
+    "name": "heldout-scan-light",
+    "level": "light",
+    "split": "dev",
+    "documents": 15
+  },
+  "config": {
+    "variant": "O1",
+    "split": "dev",
+    "extraCode": true,
+    "visionSource": "/Users/jungseungwoo/dev/checkup-ai-015/eval/.cache/vision/light-r1/vision_run.json",
+    "modelCalls": 0
+  },
+  "summary": {
+    "level": "light",
+    "variant": "O1",
+    "split": "dev",
+    "extraCode": true,
+    "metric": "v2",
+    "documents": 15,
+    "modelCalls": 0,
+    "costUsd": 0.0,
+    "pii": {
+      "totalPii": 15,
+      "preMaskOcrFound": 9,
+      "preMaskOcrFoundRate": 0.6,
+      "maskedResidual": 0,
+      "maskedResidualRate": 0.0,
+      "maskedResidualO2": 0,
+      "maskedResidualO2Rate": 0.0,
+      "rejectedReports": [
+        "guide-001",
+        "guide-002",
+        "guide-005"
+      ],
+      "rejectedCount": 3,
+      "note": "masked-ocr.txt 기반 포함 비교는 OCR이 못 읽은 것과 가린 것을 구분하지 못하는 근사치다",
+      "byType": {
+        "NAME": {
+          "total": 5,
+          "preMaskOcrFound": 1,
+          "maskedResidual": 0,
+          "maskedResidualO2": 0
+        },
+        "RECORD_NUMBER": {
+          "total": 10,
+          "preMaskOcrFound": 8,
+          "maskedResidual": 0,
+          "maskedResidualO2": 0
+        }
+      },
+      "residualReports": [],
+      "residualO2Reports": [],
+      "redactorUnmatchedReports": [
+        {
+          "id": "trend-002",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "trend-003",
+          "missingTypes": [
+            "RECORD_NUMBER"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 1
+        },
+        {
+          "id": "guide-001",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-002",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        },
+        {
+          "id": "guide-004",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 12
+        },
+        {
+          "id": "guide-005",
+          "missingTypes": [
+            "NAME"
+          ],
+          "ocrReadablePii": 0,
+          "totalPii": 1,
+          "maskedBoxes": 0
+        }
+      ]
+    },
+    "rejectedReports": 3,
+    "valueLoss": {
+      "readableBefore": 308,
+      "lostAfter": 31,
+      "rate": 0.1006,
+      "affectedReports": [
+        {
+          "id": "lab-001",
+          "readableBefore": 20,
+          "lostAfter": 7,
+          "lostCodes": [
+            "HEMOGLOBIN",
+            "FASTING_GLUCOSE",
+            "SERUM_CREATININE",
+            "AST",
+            "ALT",
+            "GAMMA_GTP",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "lab-003",
+          "readableBefore": 20,
+          "lostAfter": 2,
+          "lostCodes": [
+            "SYSTOLIC_BP",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "lab-004",
+          "readableBefore": 20,
+          "lostAfter": 1,
+          "lostCodes": [
+            "WAIST_CIRCUMFERENCE"
+          ]
+        },
+        {
+          "id": "lab-005",
+          "readableBefore": 20,
+          "lostAfter": 8,
+          "lostCodes": [
+            "FASTING_GLUCOSE",
+            "TOTAL_CHOLESTEROL",
+            "HDL_CHOLESTEROL",
+            "LDL_CHOLESTEROL",
+            "SERUM_CREATININE",
+            "AST",
+            "GAMMA_GTP",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "trend-001",
+          "readableBefore": 18,
+          "lostAfter": 6,
+          "lostCodes": [
+            "TRIGLYCERIDES",
+            "LDL_CHOLESTEROL",
+            "EGFR",
+            "AST",
+            "GAMMA_GTP",
+            "CHEST_XRAY"
+          ]
+        },
+        {
+          "id": "trend-002",
+          "readableBefore": 23,
+          "lostAfter": 1,
+          "lostCodes": [
+            "AST"
+          ]
+        },
+        {
+          "id": "trend-003",
+          "readableBefore": 18,
+          "lostAfter": 2,
+          "lostCodes": [
+            "OTHER",
+            "CHEST_XRAY"
+          ]
+        },
+        {
+          "id": "trend-004",
+          "readableBefore": 15,
+          "lostAfter": 2,
+          "lostCodes": [
+            "SERUM_CREATININE",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "guide-004",
+          "readableBefore": 25,
+          "lostAfter": 2,
+          "lostCodes": [
+            "URINE_PROTEIN",
+            "CHEST_XRAY"
+          ]
+        }
+      ]
+    },
+    "condition2_replay": {
+      "itemF1": {
+        "tp": 284,
+        "fp": 0,
+        "fn": 44,
+        "precision": 1.0,
+        "recall": 0.8659,
+        "f1": 0.9281
+      },
+      "byTemplate": {
+        "guide": {
+          "tp": 103,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.8957,
+          "f1": 0.945
+        },
+        "lab": {
+          "tp": 92,
+          "fp": 0,
+          "fn": 17,
+          "precision": 1.0,
+          "recall": 0.844,
+          "f1": 0.9154
+        },
+        "trend": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.8558,
+          "f1": 0.9223
+        }
+      },
+      "fieldAccuracy": {
+        "unit": {
+          "accuracy": 0.6972,
+          "total": 284,
+          "correct": 198,
+          "invented": 0,
+          "dropped": 86,
+          "wrong": 0
+        },
+        "referenceRaw": {
+          "accuracy": 0.9789,
+          "total": 284,
+          "correct": 278,
+          "invented": 3,
+          "dropped": 3,
+          "wrong": 0
+        },
+        "centerJudgment": {
+          "accuracy": 0.8697,
+          "total": 284,
+          "correct": 247,
+          "invented": 0,
+          "dropped": 37,
+          "wrong": 0
+        }
+      },
+      "judgmentAccuracy": 0.8697,
+      "needsReview": {
+        "extractedTotal": 323,
+        "ocrCheckFlagged": 21,
+        "rate": 0.065,
+        "ungroundedValue": 21,
+        "outOfRangeNeedsReview": 0,
+        "otherNameValueApart": 17,
+        "otherValidatorDropped": 1,
+        "issueCounts": {
+          "CONFLICT": 1,
+          "OTHER_NAME_VALUE_APART": 17,
+          "RAW_NAME_NOT_IN_SOURCE": 105,
+          "UNGROUNDED_FIELD": 126,
+          "UNGROUNDED_VALUE": 21
+        }
+      }
+    },
+    "avgOcrMs": 2999
+  },
+  "details": {
+    "condition2": [
+      {
+        "id": "lab-001",
+        "template": "lab",
+        "tp": 18,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "error": null
+      },
+      {
+        "id": "lab-002",
+        "template": "lab",
+        "tp": 19,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8636,
+        "f1": 0.9268,
+        "error": null
+      },
+      {
+        "id": "lab-003",
+        "template": "lab",
+        "tp": 17,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.7727,
+        "f1": 0.8718,
+        "error": null
+      },
+      {
+        "id": "lab-004",
+        "template": "lab",
+        "tp": 19,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9744,
+        "error": null
+      },
+      {
+        "id": "lab-005",
+        "template": "lab",
+        "tp": 19,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.7917,
+        "f1": 0.8837,
+        "error": null
+      },
+      {
+        "id": "trend-001",
+        "template": "trend",
+        "tp": 18,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "error": null
+      },
+      {
+        "id": "trend-002",
+        "template": "trend",
+        "tp": 23,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9583,
+        "f1": 0.9787,
+        "error": null
+      },
+      {
+        "id": "trend-003",
+        "template": "trend",
+        "tp": 13,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.619,
+        "f1": 0.7647,
+        "error": null
+      },
+      {
+        "id": "trend-004",
+        "template": "trend",
+        "tp": 14,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8235,
+        "f1": 0.9032,
+        "error": null
+      },
+      {
+        "id": "trend-005",
+        "template": "trend",
+        "tp": 21,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9545,
+        "f1": 0.9767,
+        "error": null
+      },
+      {
+        "id": "guide-001",
+        "template": "guide",
+        "tp": 20,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "error": null
+      },
+      {
+        "id": "guide-002",
+        "template": "guide",
+        "tp": 17,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.7727,
+        "f1": 0.8718,
+        "error": null
+      },
+      {
+        "id": "guide-003",
+        "template": "guide",
+        "tp": 23,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8846,
+        "f1": 0.9388,
+        "error": null
+      },
+      {
+        "id": "guide-004",
+        "template": "guide",
+        "tp": 24,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9796,
+        "error": null
+      },
+      {
+        "id": "guide-005",
+        "template": "guide",
+        "tp": 19,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9744,
+        "error": null
+      }
+    ],
+    "piiDocuments": [
+      {
+        "id": "lab-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 3024,
+        "maskedOcrMs": 2333,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 3039,
+        "maskedOcrMs": 2636,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 2992,
+        "maskedOcrMs": 2598,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 2983,
+        "maskedOcrMs": 2051,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "lab-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 3152,
+        "maskedOcrMs": 2416,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 3122,
+        "maskedOcrMs": 2624,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 2945,
+        "maskedOcrMs": 2764,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 1,
+        "ocrMs": 2778,
+        "maskedOcrMs": 2386,
+        "redactionCounts": {
+          "PHONE": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "trend-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 2581,
+        "maskedOcrMs": 2537,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "trend-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 2,
+        "ocrMs": 2741,
+        "maskedOcrMs": 2165,
+        "redactionCounts": {
+          "PHONE": 1,
+          "RECORD_NUMBER": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-001",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 2969,
+        "maskedOcrMs": 2560,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-002",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 3029,
+        "maskedOcrMs": 2576,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-003",
+        "totalPii": 1,
+        "preMaskOcrFound": 1,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 3,
+        "ocrMs": 3557,
+        "maskedOcrMs": 2909,
+        "redactionCounts": {
+          "NAME": 1
+        },
+        "suspectUnmasked": false
+      },
+      {
+        "id": "guide-004",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": false,
+        "maskedBoxes": 12,
+        "ocrMs": 3372,
+        "maskedOcrMs": 2615,
+        "redactionCounts": {
+          "ADDRESS": 1
+        },
+        "suspectUnmasked": true
+      },
+      {
+        "id": "guide-005",
+        "totalPii": 1,
+        "preMaskOcrFound": 0,
+        "maskedResidual": 0,
+        "maskedResidualO2": 0,
+        "rejected": true,
+        "maskedBoxes": 0,
+        "ocrMs": 2703,
+        "maskedOcrMs": 2447,
+        "redactionCounts": {},
+        "suspectUnmasked": true
+      }
+    ]
+  }
+}

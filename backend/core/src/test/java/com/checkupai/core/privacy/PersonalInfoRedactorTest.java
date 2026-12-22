@@ -81,4 +81,33 @@ class PersonalInfoRedactorTest {
         assertThat(result.counts()).isEmpty();
         assertThat(result.total()).isZero();
     }
+
+    @Test
+    @DisplayName("findSpans는 원문 기준 식별정보 시작·끝 위치를 순서대로 돌려준다")
+    void findSpansReturnsOriginalOffsetsInOrder() {
+        String text = "등록번호: SYN-50520    이름: 최*준 (F/42)    문의 010-1234-5678";
+
+        var spans = redactor.findSpans(text);
+
+        assertThat(spans).hasSize(3);
+        assertThat(spans.stream().map(PersonalInfoRedactor.Span::type))
+                .containsExactly(PersonalInfoType.RECORD_NUMBER, PersonalInfoType.NAME, PersonalInfoType.PHONE);
+        assertThat(spans.stream().map(s -> text.substring(s.start(), s.end())))
+                .containsExactly("SYN-50520", "최*준", "010-1234-5678");
+    }
+
+    @Test
+    @DisplayName("findSpans는 호칭 앞 가린 이름을 중복 매칭하지 않고, 도로명 주소와 빈 입력을 처리한다")
+    void findSpansAvoidsDoubleMatchAndHandlesAddressAndEmpty() {
+        String text = "강*지 님 (여, 1965-**-**) · 가상시 가상구 가상로 123, 4층";
+
+        var spans = redactor.findSpans(text);
+
+        assertThat(spans.stream().map(PersonalInfoRedactor.Span::type))
+                .containsExactly(PersonalInfoType.NAME, PersonalInfoType.BIRTH_DATE, PersonalInfoType.ADDRESS);
+        assertThat(spans.stream().map(s -> text.substring(s.start(), s.end())))
+                .containsExactly("강*지", "1965-**-**", "가상시 가상구 가상로 123, 4층");
+        assertThat(redactor.findSpans(null)).isEmpty();
+        assertThat(redactor.findSpans("")).isEmpty();
+    }
 }
