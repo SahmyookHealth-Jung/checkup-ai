@@ -1,6 +1,7 @@
 package com.checkupai.stats.query;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -106,5 +107,62 @@ class SqlGuardTest {
     @DisplayName("문자열 안의 낱말은 명령으로 보지 않는다")
     void ignoresWordsInStrings() {
         assertThat(SqlGuard.check("SELECT CASE WHEN smoking = 2 THEN 'drop filter 끊음' END AS s, COUNT(*) AS n FROM checkup GROUP BY smoking")).isEmpty();
+    }
+
+    @Test
+    @DisplayName("열 선택 CASE의 상수 WHEN 분기와 달러 인용을 차단한다 (지시서 018)")
+    void blocksCaseConstantBranchAndDollarQuoting() {
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT COUNT(*) AS n, SUM(CASE WHEN c.sex = 1 AND c.ldl = 250 THEN c.ldl WHEN true THEN 0 END) AS s FROM checkup c"))
+                .isInstanceOf(SqlGuard.Rejected.class);
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT COUNT(*) AS n, AVG(CASE WHEN c.ldl > 200 THEN c.ldl WHEN 1 = 1 THEN 0 END) AS a FROM checkup c"))
+                .isInstanceOf(SqlGuard.Rejected.class);
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT COUNT(*) AS n, SUM(CASE WHEN c.ldl > 200 THEN c.ldl WHEN c.sex = 1 THEN 0 WHEN c.sex = 2 THEN 0 END) AS s FROM checkup c"))
+                .isInstanceOf(SqlGuard.Rejected.class);
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT COUNT(*) AS n, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY CASE WHEN c.ldl > 200 THEN c.ldl WHEN true THEN 0 END) AS p FROM checkup c"))
+                .isInstanceOf(SqlGuard.Rejected.class);
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT $$1$$ AS x, COUNT(*) AS n FROM checkup"))
+                .isInstanceOf(SqlGuard.Rejected.class)
+                .hasMessageContaining("달러 인용");
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT $tag$avg(x)$tag$ AS x, COUNT(*) AS n FROM checkup GROUP BY sex"))
+                .isInstanceOf(SqlGuard.Rejected.class)
+                .hasMessageContaining("달러 인용");
+        // 문자열 리터럴 안의 'count(1)'로 개인 행 조회(GROUP BY 없음)를 통과시키려 해도 AST 검사로 막힌다
+        assertThatThrownBy(() -> SqlGuard.prepare(
+                "SELECT 'count(1)' || CAST(height_cm AS text) AS x FROM checkup"))
+                .isInstanceOf(SqlGuard.Rejected.class)
+                .hasMessageContaining("집계");
+    }
+
+    @Test
+    @DisplayName("비율용 상수 CASE, ELSE 없는·ELSE NULL 열 선택 CASE, 문자열·별칭 안 키워드는 정상 허용한다 (지시서 018)")
+    void allowsSafeCaseAndKeywordsInStringsAndAliases() {
+        assertThat(SqlGuard.check(
+                "SELECT COUNT(*) AS n, AVG(CASE WHEN c.ldl >= 130 THEN 1 ELSE 0 END) AS ratio FROM checkup c")).isEmpty();
+        assertThat(SqlGuard.check(
+                "SELECT COUNT(*) AS n, AVG(CASE WHEN c.sex = 1 THEN c.ldl END) AS avg_ldl FROM checkup c")).isEmpty();
+        assertThat(SqlGuard.check(
+                "SELECT COUNT(*) AS n, AVG(CASE WHEN c.sex = 1 THEN c.ldl ELSE NULL END) AS avg_ldl FROM checkup c")).isEmpty();
+        assertThat(SqlGuard.check(
+                "SELECT COUNT(*) AS n, AVG(CASE WHEN c.sex = 1 THEN c.ldl WHEN c.sex = 2 THEN NULL END) AS avg_ldl FROM checkup c")).isEmpty();
+
+        SqlGuard.Prepared stringKeywords = SqlGuard.prepare(
+                "SELECT CASE WHEN c.sex = 1 THEN 'avg(x)' ELSE 'select' END AS label, COUNT(*) AS n FROM checkup c GROUP BY c.sex");
+        assertThat(stringKeywords.hiddenColumns()).isEqualTo(1);
+        assertThat(stringKeywords.sql()).contains("COUNT(*) AS __k0").doesNotContain("COUNT(x)");
+
+        SqlGuard.Prepared escapedQuotes = SqlGuard.prepare(
+                "SELECT CASE WHEN c.sex = 1 THEN 'it''s avg(x) and ''select''' ELSE 'ok' END AS label, COUNT(*) AS n FROM checkup c GROUP BY c.sex");
+        assertThat(escapedQuotes.hiddenColumns()).isEqualTo(1);
+
+        SqlGuard.Prepared aliasKeywords = SqlGuard.prepare(
+                "SELECT COUNT(*) AS \"avg(x)\", ROUND(AVG(c.ldl), 1) AS \"select\" FROM checkup c");
+        assertThat(aliasKeywords.hiddenColumns()).isEqualTo(2);
+        assertThat(aliasKeywords.sql()).contains("COUNT(*) AS __k0").contains("COUNT(c.ldl) AS __k1");
     }
 }
